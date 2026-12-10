@@ -1,0 +1,162 @@
+.insureai-health:has(.modern-broker-dashboard) > .site-header,
+.insureai-health:has(.modern-broker-dashboard) > .skip-link {
+  display: none;
+}
+
+.modern-broker-dashboard {
+  --bd-neutral-canvas: #f8f9fa;
+  --bd-subtle: #f0f7f3;
+  --bd-warning-soft: #fff8eb;
+  --bd-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  --bd-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  --bd-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%);
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  grid-template-rows: 64px minmax(0, 1fr);
+  min-height: 100dvh;
+  color: var(--health-ink);
+  background: var(--bd-neutral-canvas);
+  font: 400 14px/1.5 var(--font-body);
+}
+
+.modern-broker-dashboard svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.modern-broker-dashboard :is(button, a, input):focus-visible {
+  outline: 2px solid var(--health-focus);
+  outline-offset: 2px;
+}
+.modern-broker-dashboard .wf-input:focus-visible,
+.modern-broker-dashboard .broker-date-trigger:focus-visible {
+  outline: 1px solid rgb(8 103 95 / 35%);
+  outline-offset: 1px;
+}
+.modern-broker-dashboard :is(button, a) {
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.modern-broker-dashboard h2 {
+  margin: 0;
+  font: 700 18px/1.35 var(--font-heading);
+  letter-spacing: -0.01em;
+}
+.bd-workspace {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 32px 40px;
+  background: var(--bd-neutral-canvas);
+}
+.quote-route-workspace {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 32px 36px 48px;
+  background: var(--bd-neutral-canvas);
+}
+.bd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--health-primary-soft);
+  color: var(--health-primary);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.bd-tag svg {
+  width: 14px;
+  height: 14px;
+}
+.bd-tag button {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 50%;
+}
+.bd-tag button:hover {
+  background: white;
+}
+.bd-card {
+  border-radius: 20px;
+  background: white;
+  box-shadow: var(--bd-shadow);
+}
+.bd-card {
+  min-width: 0;
+  padding: 24px;
+}
+.modern-broker-dashboard [data-tone='warning'] {
+  --bd-tone: var(--health-warning);
+  --bd-tone-bg: var(--bd-warning-soft);
+  --bd-bar: var(--health-gold);
+  --bd-tone-border: var(--health-gold);
+}
+.modern-broker-dashboard [data-tone='success'] {
+  --bd-tone: var(--health-success);
+  --bd-tone-bg: var(--health-primary-soft);
+  --bd-tone-border: color-mix(in srgb, var(--health-success) 30%, transparent);
+}
+.modern-broker-dashboard [data-tone='error'] {
+  --bd-tone: var(--health-error);
+  --bd-tone-bg: var(--health-error-surface);
+  --bd-tone-border: color-mix(in srgb, var(--health-error) 25%, transparent);
+}
+.modern-broker-dashboard [data-tone='neutral'] {
+  --bd-tone-bg: var(--bd-subtle);
+}
+@media (min-width: 640px) {
+  .bd-workspace {
+    padding: 32px 40px 48px;
+    gap: 32px;
+  }
+  .bd-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bd-financials dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bd-table-controls {
+    gap: 12px;
+  }
+  .bd-search input {
+    width: 224px;
+  }
+}
+@media (min-width: 768px) {
+  .bd-mobile-links { display: none; }
+}
+@media (min-width: 1024px) {
+  .bd-middle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .modern-broker-dashboard { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 64px auto minmax(0, 1fr); }
+  .bd-workspace { grid-column: 1; grid-row: auto; padding: 24px 24px 40px; }
+  .bd-utility-header { grid-column: 1; }
+  .bd-mobile-links { grid-row: 2; }
+  .modern-broker-dashboard:has(.bd-mobile-links) .bd-workspace { grid-row: 3; }
+  .quote-route-workspace { grid-column: 1; grid-row: auto; padding: 24px; }
+  .modern-broker-dashboard:has(.bd-mobile-links) .quote-route-workspace { grid-row: 3; }
+}
+@media (max-width: 639px) {
+  .bd-workspace { gap: 20px; padding: 20px 16px 32px; }
+  .quote-route-workspace { padding: 20px 16px 32px; }
+  .bd-card { padding: 18px; }
+}

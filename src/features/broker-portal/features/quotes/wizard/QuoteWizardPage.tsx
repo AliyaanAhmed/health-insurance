@@ -1,0 +1,656 @@
+import { useBroker } from '../../../state/BrokerProvider'
+import type { AssistantContext, BrokerQuote } from '../../../state/BrokerProvider'
+import type { QuoteCategory, QuoteDraft, UpdateQuoteDraft } from '../../../model/types'
+import * as React from 'react'
+import {
+  addDays,
+  addYears,
+  formatAed,
+  formatDate,
+  formatNumber,
+  fromIsoDate,
+  relativeTime,
+} from '../../../lib/formatters'
+import { categoryLetters, demoBroker } from '../../../data/demoQuotes'
+import { categoryDefaults, createBenefits, defaultFees, formatTpa, getPlan, pricingFactors } from '../../../data/planCatalog'
+import { CompanyStep, companyErrors } from './CompanyStep'
+import { validateCensus } from '../../../model/census'
+import { useBlocker, useLocation, useNavigate, useNavigationType, useParams, useSearchParams } from 'react-router-dom'
+import { readQuotePrefill } from '../../../model/quotePrefill'
+import { useToast } from '../../../components/ui/ToastProvider'
+import { calculatePricing } from '../../../model/pricing'
+import { EmptyState } from '../../../components/ui/Feedback'
+import { Button } from '../../../components/ui/Button'
+import { CensusStep } from './CensusStep'
+import { PlanStep } from './PlanStep'
+import { PlanComparisonPage } from './components/PlanComparison/PlanComparisonPage'
+import { PricingStep } from './PricingStep'
+import { ReviewStep } from './ReviewStep'
+import { focusReviewField, ReviewChecks } from './components/ReviewWorkspace/ReviewChecks'
+import { Breadcrumb } from '../../../components/ui/Navigation'
+import {
+  OptionCard,
+  PageHeading,
+  QuoteSummary,
+  WizardFooter,
+} from '../../../components/ui/PageLayout'
+import { ConfirmDialog, Dialog } from '../../../components/ui/Overlay'
+import { SearchInput } from '../../../components/ui/Fields'
+import { QuoteWizardProgress } from './components/QuoteWizardProgress/QuoteWizardProgress'
+import { CensusSidebar } from './components/CensusWorkspace/CensusSidebar'
+import { CensusSummary } from './components/CensusWorkspace/CensusSummary'
+import { CensusFixes } from './components/CensusWorkspace/CensusFixes'
+import censusWorkspaceStyles from './components/CensusWorkspace/styles/census-workspace.css?inline'
+import {
+  BuildingComplexIcon,
+  CalendarDaysIcon,
+  FileTextIcon,
+  LayersIcon,
+  SaveIcon,
+  ShieldCheckIcon,
+  StethoscopeIcon,
+  UsersIcon,
+  WalletIcon,
+} from '../../../components/icons'
+export function useAssistantContext(e: AssistantContext, t: React.DependencyList) {
+  const { setAssistantCtx } = useBroker()
+  React.useEffect(() => {
+    setAssistantCtx(e)
+  }, t)
+}
+const wizardSteps = [
+  'Company info',
+  'Census',
+  'Plan selection',
+  'Benefits & pricing',
+  'Review & submit',
+]
+function createQuoteDraft(): QuoteDraft {
+  const e = addDays(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1), 0)
+  return {
+    company: '',
+    tradeLicence: '',
+    licenceExpiry: null,
+    industry: '',
+    website: '',
+    regEmirate: 'Dubai',
+    address: { line: '', area: '', emirate: 'Dubai', poBox: '' },
+    contact: { name: '', title: '', email: '', phone: '' },
+    startDate: e,
+    endDate: addDays(addYears(e, 1), -1),
+    categoryCount: 1,
+    totalEmployees: '',
+    eligibleEmployees: '',
+    lines: ['Medical'],
+    previouslyInsured: false,
+    previousInsurer: '',
+    previousPolicyEnd: null,
+    salesAgent: '',
+    commissionPct: demoBroker.defaultCommission,
+    dependantContribution: { mode: '%', value: 0 },
+    census: [],
+    censusFile: null,
+    categories: [
+      { letter: 'A', emirate: 'Dubai', planId: '', benefits: createBenefits(), optional: {} },
+    ],
+    notes: '',
+    attachments: [],
+    declaration: false,
+    step: 1,
+    maxStep: 1,
+  }
+}
+const resizeCategories = (e: QuoteCategory[], t: number, r = 'Dubai') =>
+  categoryLetters.slice(0, t).map(
+    (a) =>
+      e.find((s) => s.letter === a) ?? {
+        letter: a,
+        emirate: r,
+        planId: '',
+        benefits: createBenefits(),
+        optional: {},
+      },
+  )
+function canContinue(e: number, t: QuoteDraft) {
+  return e === 0
+    ? Object.keys(companyErrors(t)).length === 0
+    : e === 1
+      ? t.census.length > 0 && validateCensus(t.census, t.categoryCount).blocking === 0
+      : e === 2
+        ? t.categories.every((r) => r.planId)
+        : e === 3
+          ? true
+          : t.declaration
+}
+export function QuoteWizardPage() {
+  const [planRecommendationsTarget, setPlanRecommendationsTarget] = React.useState<HTMLDivElement | null>(null)
+  const comparisonOpenedHere = React.useRef(false)
+  const { id } = useParams()
+  const { state } = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [compareIds, setCompareIds] = React.useState<string[]>([])
+  const navigationType = useNavigationType()
+  const prefill = id ? undefined : readQuotePrefill(state)
+  const { getQuote, saveQuote, submitQuote, quotes, t, activeUserEmail } = useBroker()
+  const activeDraftKey = `insureai-broker-active-draft:${activeUserEmail.toLowerCase()}`
+  let activeDraftId: string | null = null
+  try {
+    if (navigationType === 'POP') activeDraftId = window.localStorage.getItem(activeDraftKey)
+  } catch {
+    // The saved quote remains available from the Quotes page if browser storage is disabled.
+  }
+  const recoverableDraft = !id && activeDraftId ? getQuote(activeDraftId) : undefined
+  const [companyPickerOpen, setCompanyPickerOpen] = React.useState(false)
+  const [companySearch, setCompanySearch] = React.useState('')
+  const existingCompanies = React.useMemo(() => {
+    const L: Record<string, BrokerQuote> = {}
+    quotes.forEach((J) => {
+      if (!L[J.tradeLicence] && !J.company.includes('(copy)')) {
+        L[J.tradeLicence] = J
+      }
+    })
+    return Object.values(L)
+  }, [quotes])
+  const notify = useToast()
+  const navigate = useNavigate()
+  const savedQuote = id ? getQuote(id) : recoverableDraft ?? null
+  const [draft, setDraft] = React.useState<QuoteDraft>(() => {
+    if (!savedQuote) {
+      const initialDraft = createQuoteDraft()
+      if (!prefill) return initialDraft
+      const startDate = fromIsoDate(prefill.startDate)
+      if (!startDate) return initialDraft
+      return {
+        ...initialDraft,
+        company: prefill.company,
+        regEmirate: prefill.emirate,
+        address: { ...initialDraft.address, emirate: prefill.emirate },
+        categories: resizeCategories([], initialDraft.categoryCount, prefill.emirate),
+        startDate,
+        endDate: addDays(addYears(startDate, 1), -1),
+      }
+    }
+    const L = savedQuote.status === 'draft' ? (savedQuote.step ?? 1) : 4
+    const J =
+      typeof savedQuote.address == 'string'
+        ? { line: '', area: savedQuote.address, emirate: savedQuote.emirate ?? 'Dubai', poBox: '' }
+        : savedQuote.address
+    const he =
+      savedQuote.census.filter((We) => We.relation === 'Employee').length || savedQuote.estMembers
+    const Ga = savedQuote.categories.some((We) => {
+      var Yt
+      return (
+        ((Yt = We.benefits) == null ? undefined : Yt.dental) && We.benefits.dental !== 'Not covered'
+      )
+    })
+    const Ge = savedQuote.categories.some((We) => {
+      var Yt
+      return (
+        ((Yt = We.benefits) == null ? undefined : Yt.optical) &&
+        We.benefits.optical !== 'Not covered'
+      )
+    })
+    return {
+      ...createQuoteDraft(),
+      totalEmployees: he,
+      eligibleEmployees: he,
+      lines: ['Medical', ...(Ga ? ['Dental'] : []), ...(Ge ? ['Optical'] : [])],
+      ...savedQuote,
+      address: J,
+      maxStep: Math.max(savedQuote.maxStep ?? 1, L),
+      step: L,
+      newVersion: savedQuote.status !== 'draft',
+    }
+  })
+  const [step, setStep] = React.useState(() =>
+    draft.categories.some((category) => category.letter === searchParams.get('compare'))
+      ? 2
+      : (draft.step ?? 1) - 1,
+  )
+  const [showErrorsByStep, setShowErrorsByStep] = React.useState<Partial<Record<number, boolean>>>(
+    {},
+  )
+  const [dirty, setDirty] = React.useState(false)
+  const [saving, setSaving] = React.useState(false)
+  const [savedAt, setSavedAt] = React.useState(savedQuote ? savedQuote.updatedAt : null)
+  const [, refreshRelativeTime] = React.useState(0)
+  const canLeave = React.useRef(false)
+  React.useEffect(() => {
+    if (!id && navigationType === 'PUSH') {
+      try {
+        window.localStorage.removeItem(activeDraftKey)
+      } catch {
+        // Continue creating the quote without a resume pointer.
+      }
+    }
+  }, [])
+  React.useEffect(() => {
+    const L = setInterval(() => refreshRelativeTime((J) => J + 1), 3e4)
+    return () => clearInterval(L)
+  }, [])
+  const editDraft = React.useCallback<UpdateQuoteDraft>((L) => {
+    setDraft((J) => {
+      const he = typeof L == 'function' ? L(J) : { ...J, ...L }
+      if (he.categoryCount !== J.categoryCount) {
+        he.categories = resizeCategories(he.categories, he.categoryCount)
+      }
+      return he
+    })
+    setDirty(true)
+  }, [])
+  const persistDraft = React.useCallback(
+    (L: QuoteDraft, J = false) => {
+      var Yt
+      const he = L.categories[0]
+      const Ga =
+        ((Yt = categoryDefaults.find((ra) => {
+          var sn
+          return (
+            ra.tpa ===
+            ((sn = getPlan(he == null ? undefined : he.planId)) == null ? undefined : sn.tpa)
+          )
+        })) == null
+          ? undefined
+          : Yt.id) ??
+        L.productGroup ??
+        categoryDefaults[0].id
+      const Ge = {
+        ...L,
+        censusImport: undefined,
+        mappingConfirmed: undefined,
+        productGroup: Ga,
+        emirate: he?.emirate ?? L.address.emirate,
+        estMembers: L.census.length,
+        status: L.newVersion ? 'in_progress' : (L.status ?? 'draft'),
+        version: L.newVersion && !L.versionBumped ? (L.version ?? 1) + 1 : L.version,
+      }
+      const We = saveQuote(Ge)
+      try {
+        window.localStorage.setItem(activeDraftKey, We.id)
+      } catch {
+        // The draft itself is persisted by BrokerProvider.
+      }
+      setDraft((ra) => ({
+        ...ra,
+        id: We.id,
+        status: We.status,
+        version: We.version,
+        versionBumped: L.newVersion ? true : ra.versionBumped,
+      }))
+      setDirty(false)
+      setSavedAt(new Date())
+      if (!J) {
+        notify(L.newVersion && !L.versionBumped ? `Saved as version ${We.version}` : 'Draft saved')
+      }
+      return We
+    },
+    [saveQuote, notify],
+  )
+  React.useEffect(() => {
+    if (!dirty) return
+    setSaving(true)
+    const L = setTimeout(() => {
+      persistDraft(draft, true)
+      setSaving(false)
+    }, 300)
+    return () => clearTimeout(L)
+  }, [draft, dirty, persistDraft])
+  const navigationBlocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      dirty && !canLeave.current && currentLocation.pathname !== nextLocation.pathname,
+  )
+  const pricing = React.useMemo(
+    () => (draft.census.length ? calculatePricing(draft, draft.census) : null),
+    [draft],
+  )
+  useAssistantContext({ page: 'wizard', draft: draft, pricing: pricing }, [draft, pricing])
+  wizardSteps.map((L, J) => ({
+    label: L,
+    state:
+      J === step
+        ? 'current'
+        : J < draft.maxStep - 1 || J < step
+          ? canContinue(J, draft)
+            ? 'complete'
+            : 'error'
+          : 'upcoming',
+  }))
+  const goToStep = (L: number) => {
+    setStep(L)
+    editDraft((J) => ({ ...J, step: L + 1, maxStep: Math.max(J.maxStep, L + 1) }))
+    window.scrollTo({ top: 0 })
+  }
+  const continueWizard = () => {
+    if (!canContinue(step, draft)) {
+      setShowErrorsByStep((L) => ({ ...L, [step]: true }))
+      const message = step !== 1
+        ? 'Fix the highlighted fields to continue'
+        : draft.census.length
+            ? 'Fix the census rows needing attention before continuing'
+            : 'Upload a census or enter at least one member'
+      notify(message, 'error')
+      return
+    }
+    if (step === 0 && !draft.id) {
+      persistDraft({ ...draft, step: 2, maxStep: Math.max(draft.maxStep, 2) }, true)
+    }
+    goToStep(step + 1)
+  }
+  const submitWizard = () => {
+    if (!draft.declaration) {
+      setShowErrorsByStep((J) => ({ ...J, 4: true }))
+      focusReviewField('review-declaration')
+      return
+    }
+    if (canLeave.current) return
+    const L = persistDraft({ ...draft, step: 5 }, true)
+    submitQuote(L.id, { attachments: draft.attachments, notes: draft.notes })
+    try {
+      window.localStorage.removeItem(activeDraftKey)
+    } catch {
+      // The submitted quote remains saved in the broker workspace.
+    }
+    canLeave.current = true
+    navigate(`/quotes/${L.id}/submitted`, { replace: true })
+    window.scrollTo({ top: 0 })
+  }
+  if (id && !savedQuote)
+    return (
+      <EmptyState
+        title="Quote not found"
+        body="It may have been archived or the link is wrong."
+        action={<Button onClick={() => navigate('/quotes')}>{'Back to quotes'}</Button>}
+      />
+    )
+  const StepComponent = [CompanyStep, CensusStep, PlanStep, PricingStep, ReviewStep][step]
+  const comparisonCategory = step === 2
+    ? draft.categories.find((category) => category.letter === searchParams.get('compare'))
+    : undefined
+  const comparisonIds = [...new Set((searchParams.get('plans') ?? '').split(','))]
+    .filter((planId) => !!getPlan(planId)).slice(0, 4)
+  const changeComparison = (category: string, ids: string[], replace = false) => {
+    const params = new URLSearchParams(searchParams)
+    params.set('compare', category)
+    params.set('plans', ids.join(','))
+    setSearchParams(params, { replace, state })
+    if (!replace) {
+      comparisonOpenedHere.current = true
+      window.scrollTo({ top: 0 })
+    }
+  }
+  const closeComparison = (returnToPreviousEntry = false) => {
+    setCompareIds(comparisonIds)
+    if (returnToPreviousEntry && comparisonOpenedHere.current) {
+      comparisonOpenedHere.current = false
+      navigate(-1)
+      window.scrollTo({ top: 0 })
+      return
+    }
+    comparisonOpenedHere.current = false
+    const params = new URLSearchParams(searchParams)
+    params.delete('compare')
+    params.delete('plans')
+    setSearchParams(params, { replace: true, state })
+    window.scrollTo({ top: 0 })
+  }
+  const pricedCategories = pricing?.categories.filter((category) => category.plan) ?? []
+  const selectedAnnual = pricedCategories.reduce(
+    (total, category) => total + category.premium + category.members * pricingFactors, 0,
+  ) * (1 + defaultFees)
+  const hasSelectedPlan = selectedAnnual > 0
+  const roundToThousands = (L: number) => Math.round(L / 1e3) * 1e3
+  const stepDescriptions = [
+    'Details as shown on the trade licence, plus who we should contact.',
+    'Add everyone to be insured. We check every row before pricing.',
+    'Choose one plan for each category. Prices update with your census.',
+    'Fine-tune benefits per category and check the premium.',
+    'Check everything, attach documents and send to underwriting.',
+  ]
+  const employeeCount = draft.census.filter((L) => L.relation === 'Employee').length
+  const selectedTpas = [
+    ...new Set(
+      draft.categories
+        .map((L) => {
+          var J
+          return formatTpa((J = getPlan(L.planId)) == null ? undefined : J.tpa)
+        })
+        .filter((L) => L !== '—'),
+    ),
+  ]
+  return (
+    <div className={`quote-wizard${step === 1 ? ' census-wizard' : step === 4 ? ' review-wizard' : ''}`}>
+      <style>{censusWorkspaceStyles}</style>
+      {comparisonCategory && (
+        <PlanComparisonPage
+          draft={draft}
+          category={comparisonCategory}
+          planIds={comparisonIds}
+          onChangePlans={(ids) => {
+            setCompareIds(ids)
+            changeComparison(comparisonCategory.letter, ids, true)
+          }}
+          onSelect={(plan) => editDraft((current) => ({
+            ...current,
+            categories: current.categories.map((category) => category.letter === comparisonCategory.letter
+              ? {
+                  ...category,
+                  planId: plan.id,
+                  emirate: plan.emirates.includes(category.emirate) ? category.emirate : plan.emirates[0],
+                }
+              : category),
+          }))}
+          onBack={() => closeComparison(true)}
+          onContinue={() => {
+            closeComparison()
+            continueWizard()
+          }}
+        />
+      )}
+      <div hidden={!!comparisonCategory}>
+      <Breadcrumb
+        items={[
+          { label: t('Quotes'), to: '/quotes' },
+          ...(step >= 1
+            ? [{ label: t('Create quote') }, { label: t(step === 1 ? 'Census' : step === 2 ? 'Plans' : step === 3 ? 'Benefits & pricing' : 'Review & submit') }]
+            : [{ label: draft.id ? `${draft.company || 'Quote'} · ${draft.id}` : t('Create quote') }]),
+        ]}
+      />
+      <PageHeading
+        eyebrow={draft.id ? (draft.newVersion ? 'Edit quote' : step === 1 || step === 2 ? `Draft quote · ${draft.id}` : 'Draft quote') : 'New request'}
+        title={
+          step === 4 ? t('Review & submit') : step === 3 ? t('Benefits & pricing') : step === 2 ? t('Plan selection') : draft.id
+            ? draft.newVersion
+              ? `New version ${(draft.version ?? 1) + (draft.versionBumped ? 0 : 1)}`
+              : draft.company || 'Continue quote'
+            : t('Create quote')
+        }
+        subtitle={
+          draft.id
+              ? `${step >= 1 ? stepDescriptions[step] : `Quote ${draft.id}`} · effective ${formatDate(draft.startDate)}`
+            : 'Five steps: company, census, plans, benefits and pricing, review.'
+        }
+        actions={
+          step !== 1 && !draft.id && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="ghost" onClick={() => setCompanyPickerOpen(true)}>
+                Import existing client
+              </Button>
+            </div>
+          )
+        }
+      />
+      <QuoteWizardProgress
+        labels={wizardSteps.map(t)}
+        current={step}
+        completed={wizardSteps.map((_, index) => index).filter((index) => index < draft.maxStep - 1)}
+        onJump={(next) => {
+          if (step === 1 && next > step && !canContinue(step, draft)) {
+            continueWizard()
+            return
+          }
+          goToStep(next)
+        }}
+        helper={stepDescriptions[step]}
+      />
+      <Dialog
+        open={companyPickerOpen}
+        onClose={() => setCompanyPickerOpen(false)}
+        title="Import from existing client"
+        size="lg"
+      >
+        <SearchInput
+          value={companySearch}
+          onChange={setCompanySearch}
+          placeholder="Search company or trade licence"
+          label="Search clients"
+        />
+        <ul className="mt-4 max-h-[420px] space-y-2 overflow-y-auto">
+          {existingCompanies
+            .filter((quote) => `${quote.company} ${quote.tradeLicence}`.toLowerCase().includes(companySearch.toLowerCase()))
+            .map((quote) => (
+              <li key={quote.tradeLicence}>
+                <OptionCard
+                  compact
+                  icon={BuildingComplexIcon}
+                  title={quote.company}
+                  description={`${quote.tradeLicence} · ${quote.industry} · ${quote.contact?.name ?? ''}`}
+                  selected={false}
+                  onSelect={() => {
+                    editDraft({
+                      company: quote.company,
+                      tradeLicence: quote.tradeLicence,
+                      industry: quote.industry,
+                      contact: { ...quote.contact },
+                      address:
+                        typeof quote.address === 'string'
+                          ? { line: '', area: quote.address, emirate: 'Dubai', poBox: '' }
+                          : quote.address,
+                    })
+                    setCompanyPickerOpen(false)
+                    notify(`Imported ${quote.company}`)
+                  }}
+                />
+              </li>
+            ))}
+        </ul>
+      </Dialog>
+      {step === 3 ? (
+        <PricingStep draft={draft} update={editDraft} />
+      ) : (
+      <div className="quote-wizard-columns">
+        <div className={step === 1 ? 'census-main-column' : 'min-w-0 space-y-6'}>
+          <StepComponent
+            recommendationsTarget={planRecommendationsTarget}
+            compareIds={compareIds}
+            onCompareChange={setCompareIds}
+            onCompareOpen={(category) => changeComparison(category, compareIds)}
+            draft={draft}
+            update={editDraft}
+            showErrors={!!showErrorsByStep[step]}
+            pricing={pricing}
+            goTo={goToStep}
+          />
+          {step === 1 && <CensusSummary draft={draft} />}
+        </div>
+        <div className={step === 1 ? 'census-right-column' : step === 2 ? 'quote-plan-rail' : step === 4 ? 'review-rail' : 'min-w-0 space-y-4 lg:self-start'}>
+        {step === 1 && <CensusFixes draft={draft} update={editDraft} />}
+        {step === 2 && <div ref={setPlanRecommendationsTarget} />}
+        <QuoteSummary
+          headingIcon={step === 4 ? FileTextIcon : undefined}
+          sticky={step !== 2 && step !== 4}
+          live={step === 1}
+          title={t('Your quote so far')}
+          cover={{ icon: BuildingComplexIcon, label: 'Cover for', value: draft.company }}
+          premium={{
+            label: 'Premium range (annual)',
+            value: hasSelectedPlan
+              ? `${formatAed(roundToThousands(selectedAnnual * 0.95), { dp: 0 })} – ${formatNumber(roundToThousands(selectedAnnual * 1.05))}`
+              : '',
+            note: hasSelectedPlan
+              ? `Estimate for selected plans: ${formatAed(selectedAnnual, { dp: 0 })} incl. Basmah fee and VAT.`
+              : 'Fills in once you add a census and choose plans.',
+          }}
+          rows={[
+            {
+              icon: UsersIcon,
+              label: 'Employees',
+              value: draft.census.length ? `${employeeCount} (${draft.census.length} lives)` : '',
+            },
+            {
+              icon: CalendarDaysIcon,
+              label: 'Effective date',
+              value: draft.startDate ? formatDate(draft.startDate) : '',
+            },
+            {
+              icon: LayersIcon,
+              label: 'Categories',
+              value: draft.categoryCount ? String(draft.categoryCount) : '',
+            },
+            { icon: StethoscopeIcon, label: 'TPA', value: selectedTpas.join(', ') },
+            {
+              icon: ShieldCheckIcon,
+              label: 'Plans',
+              value: draft.categories.some((L) => L.planId)
+                ? draft.categories
+                    .map((L) => {
+                      var J
+                      return `${L.letter}: ${((J = getPlan(L.planId)) == null ? undefined : J.name) ?? '—'}`
+                    })
+                    .join(' · ')
+                : '',
+            },
+            {
+              icon: WalletIcon,
+              label: 'Est. monthly',
+              value: hasSelectedPlan ? formatAed(selectedAnnual / 12, { dp: 0 }) : '',
+            },
+          ]}
+        />
+        {step === 1 && <CensusSidebar draft={draft} />}
+        {step === 4 && (
+          <>
+            <ReviewChecks draft={draft} pricing={pricing} goTo={goToStep} />
+            <section className="review-card review-quick-actions" aria-label="Review actions">
+              <Button onClick={submitWizard}>Submit quote</Button>
+              <Button variant="secondary" icon={SaveIcon} onClick={() => persistDraft(draft)}>Save as draft</Button>
+            </section>
+          </>
+        )}
+        </div>
+      </div>
+      )}
+      <div className="quote-wizard-actions" role="group" aria-label="Quote actions">
+        <WizardFooter
+          sticky={false}
+          onBack={step > 0 ? () => goToStep(step - 1) : undefined}
+          backLabel={t('Back')}
+          stepName={t(wizardSteps[step])}
+          extra={
+            <Button variant="ghost" icon={SaveIcon} onClick={() => persistDraft(draft)}>
+              {t('Save as draft')}
+            </Button>
+          }
+          onContinue={step < 4 ? continueWizard : submitWizard}
+          continueLabel={step === 1 ? 'Continue to plans' : step === 2 ? 'Continue to benefits' : step === 3 ? 'Continue to review' : step < 4 ? t('Continue') : t('Submit quote')}
+          note={saving ? 'Saving…' : savedAt ? `Auto-saved · ${relativeTime(savedAt)}` : 'Autosave on'}
+        />
+      </div>
+      </div>
+      <ConfirmDialog
+        open={navigationBlocker.state === 'blocked'}
+        onClose={() => {
+          var L
+          return (L = navigationBlocker.reset) == null ? undefined : L.call(navigationBlocker)
+        }}
+        danger
+        confirmLabel="Leave without saving"
+        title="Leave this quote?"
+        body="You have unsaved changes. If you leave now they will be lost. Use “Save as draft” to keep them."
+        onConfirm={() => {
+          var L
+          return (L = navigationBlocker.proceed) == null ? undefined : L.call(navigationBlocker)
+        }}
+      />
+    </div>
+  )
+}

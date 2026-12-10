@@ -14,6 +14,7 @@ Open `http://localhost:5173`. Live Dataverse calls require the hosted Power Page
 ## Current experience
 
 - Landing with three coverage choices and healthcare hero.
+- **Dashboard** opens the InsureAI Broker Portal demo at `#/dashboard`. Use the demo credentials shown on its sign-in screen.
 - Guided Cover → Your/Sponsor details → optional Family → Review flow; no OTP, documents or left stepper.
 - Person icons, custom calendar/dropdowns, English/Arabic, RTL and reduced motion.
 - **Your quote so far** shows answered-field editing and one dynamically calculated AED reference premium.
@@ -24,25 +25,32 @@ Open `http://localhost:5173`. Live Dataverse calls require the hosted Power Page
 
 ## Integration
 
-See [Health Dataverse Integration](docs/health-dataverse-integration.md) for endpoints, live JSON model, calculation, rounding, settings and access limitations. The supplied [table/API guide](DATAVERSE-TABLES-AND-WEB-API.md) describes original Motor patterns; the Health integration document records this implementation.
+See [Health Dataverse Integration](docs/integration/health-dataverse-integration.md) for endpoints, live JSON model, calculation, rounding, settings and access limitations. The supplied [table/API guide](docs/integration/DATAVERSE-TABLES-AND-WEB-API.md) describes original Motor patterns; the Health integration document records this implementation.
 
 The required API enable/field settings in `.powerpages-site/site-settings` were uploaded with the app on October 16, 2026. The user confirmed that this internal POC will retain its existing anonymous web-role permissions; no permission changes or extra authentication flow are required. The account menu remains a preview identity. Live write verification has not been performed.
 
-## Main files
+## Source layout
 
-| File                                         | Responsibility                                  |
-| -------------------------------------------- | ----------------------------------------------- |
-| `src/health.ts`                              | Form model, options, age helpers and validation |
-| `src/healthPricing.ts`                       | Live customer JSON, rate matching and totals    |
-| `src/powerPagesApi.ts`                       | Token, catalog, contact and quote operations    |
-| `src/useHealthCatalog.ts`                    | Catalog loading and derived JSON                |
-| `src/Inquiry.tsx`                            | Guided form and family editing                  |
-| `src/Summary.tsx`, `src/PremiumRange.tsx`    | Compact answers and live premium                |
-| `src/InquiryList.tsx`, `src/InquiryView.tsx` | Request cards and summary modal                 |
-| `src/PageLoader.tsx`                         | Animated operation loader                       |
-| `src/SimpleExperience.css`                   | Current customer UI and integration states      |
+| Directory | Responsibility |
+| --- | --- |
+| `src/app` | App composition and hash routing |
+| `src/components` | Site header, account menu, and shared UI controls |
+| `src/features/health` | Landing, guided inquiry, identity intake, and saved requests with their models and Dataverse service |
+| `src/features/broker-portal` | Broker routes, React screens, shared controls, demo state, and scoped styles |
+| `src/i18n` | Language provider, translation dictionaries, and locale context |
+| `src/styles` and `src/assets` | Health theme, app styles, and artwork |
 
-The [Technical and Design Guide](TECHNICAL-AND-DESIGN-GUIDE.md) records packages, fonts, sizes and theme. The latest integration sections in `DESIGN.md` and `UX-CONTRACT.md` supersede earlier fixture behavior. Dormant upload utilities and sample fixtures remain outside the active flow.
+The dashboard renders React components inside the Health shell and uses React Router for navigation within the broker demo. `BrokerRoutes.tsx` maps the screens. React components use `.tsx`, and modules without JSX use `.ts`. `features/quotes/wizard` owns the five quote steps, `features/member-forms` owns member application flows, and `components` contains the broker layout and shared controls. `state`, `data`, and `model` hold demo state, fixtures, and calculation rules.
+
+`features/dashboard/DashboardPage.tsx` composes the dashboard. Its `components/` folder holds the navigation, summary metrics, pipeline, follow-ups, recent quote table, and drawers with their styles. `dashboardModel.ts` derives dashboard figures and filters from broker quotes.
+
+## Documentation
+
+- [Technical and Design Guide](docs/TECHNICAL-AND-DESIGN-GUIDE.md) covers the stack, source ownership, and theme.
+- [Design](docs/design/DESIGN.md) and [Design Reference](docs/design/DESIGN-REFERENCE.md) cover the UI and visual specifications.
+- [Interaction Contract](docs/product/UX-CONTRACT.md) covers routes and product behavior. The same folder contains [Emirates ID intake](docs/product/EMIRATES-ID-INTAKE.md) and [KYC questions](docs/product/HEALTH-KYC-QUESTIONS.md).
+- [Dataverse Integration](docs/integration/health-dataverse-integration.md) and [Field Map](docs/integration/health-field-map.md) cover the live data contract.
+- [Design QA](docs/qa/design-qa.md) records the earlier design checks.
 
 ## Build and release
 

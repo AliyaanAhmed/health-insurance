@@ -1,0 +1,4 @@
+.plan-details { display: grid; margin: 0; }
+.plan-details > div { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--health-border); }
+.plan-details dt { color: var(--health-muted); }
+.plan-details dd { margin: 0; overflow-wrap: anywhere; }

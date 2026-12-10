@@ -69,10 +69,10 @@ function load(path) {
   )
   return module.exports
 }
-const health = load('src/health.ts')
-const identity = load('src/identity.ts')
-const pricing = load('src/healthPricing.ts')
-const api = load('src/powerPagesApi.ts')
+const health = load('src/features/health/model/healthInquiry.ts')
+const identity = load('src/features/health/model/identity.ts')
+const pricing = load('src/features/health/model/healthPricing.ts')
+const api = load('src/features/health/services/powerPagesApi.ts')
 const plain = (value) => JSON.parse(JSON.stringify(value))
 const idText =
   'United Arab Emirates\nIdentity Card\nName: Test Person\nDate of Birth: 11/08/2000\nNationality: Pakistan\nSex: Male'

@@ -10,13 +10,15 @@
     "preview": "vite preview",
     "assets:optimize": "node scripts/optimize-assets.mjs",
     "test:ui": "playwright test",
-    "format": "prettier --write src scripts tests playwright.config.ts vite.config.ts DESIGN.md UX-CONTRACT.md docs/health-field-map.md",
-    "format:check": "prettier --check src scripts tests playwright.config.ts vite.config.ts DESIGN.md UX-CONTRACT.md docs/health-field-map.md"
+    "format": "prettier --write src scripts tests playwright.config.ts vite.config.ts docs/design/DESIGN.md docs/product/UX-CONTRACT.md docs/integration/health-field-map.md",
+    "format:check": "prettier --check src scripts tests playwright.config.ts vite.config.ts docs/design/DESIGN.md docs/product/UX-CONTRACT.md docs/integration/health-field-map.md"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "react-router-dom": "6.30.6",
+    "read-excel-file": "^5.8.8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

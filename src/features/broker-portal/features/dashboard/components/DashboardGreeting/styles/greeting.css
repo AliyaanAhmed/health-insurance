@@ -1,0 +1,41 @@
+.bd-greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.bd-greeting > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bd-eyebrow {
+  color: var(--health-primary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.bd-greeting h1 {
+  font: 800 28px/1.2 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+.bd-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--health-muted);
+}
+@media (min-width: 640px) {
+  .bd-greeting {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+  }
+  .bd-greeting h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+}

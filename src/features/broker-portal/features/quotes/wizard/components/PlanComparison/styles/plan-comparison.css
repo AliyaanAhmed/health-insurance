@@ -1,0 +1,51 @@
+.plan-comparison { display: grid; gap: 16px; min-width: 0; }
+.compare-header, .compare-heading, .compare-controls, .compare-slots, .compare-footer, .compare-ai-heading, .compare-ai-foot {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+}
+.compare-header, .compare-slots, .compare-footer, .compare-ai-heading, .compare-ai-foot { justify-content: space-between; }
+.compare-heading h1 { margin: 0; }
+.compare-controls { min-width: 0; }
+.compare-eyebrow { color: var(--health-primary); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.compare-switch, .compare-pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; }
+.compare-switch { padding: 5px 10px; background: white; border: 1px solid var(--health-border); }
+.compare-pill { padding: 4px 9px; background: var(--health-primary-soft); color: var(--health-primary); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.compare-pill[data-selected='true'] { box-shadow: inset 0 0 0 1px var(--health-primary); }
+.compare-pill button { display: grid; place-items: center; border-radius: 50%; width: 21px; height: 21px; }
+.compare-pill button:hover:enabled { background: white; }
+.compare-pill button:disabled { opacity: .45; }
+.compare-pill svg { width: 13px; height: 13px; }
+.compare-card { min-width: 0; border-radius: 20px; border: 1px solid var(--health-border); background: white; box-shadow: 0 1px 2px #103b360d; }
+.compare-slots, .compare-footer, .compare-empty { padding: 12px 15px; }
+.compare-slots .broker-choice { min-width: 185px; }
+.compare-slots .broker-choice-trigger { border-radius: 999px; }
+.compare-slots .broker-choice-options { min-width: min(250px, calc(100vw - 44px)); inset-inline-start: auto; }
+.plan-comparison .compare-heading button, .plan-comparison .compare-footer button,
+.compare-ai button, .compare-plan-head button { border-radius: 999px; }
+.compare-ai { display: grid; gap: 10px; }
+.compare-ai ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; list-style: disc; }
+.compare-ai button[aria-pressed='true'] { border-color: var(--health-primary); background: var(--health-primary-soft); color: var(--health-primary); }
+.compare-ai-foot { padding-top: 8px; border-top: 1px solid var(--health-border); color: var(--health-muted); font-size: 11px; }
+.compare-ai-foot strong { color: var(--health-primary); }
+.compare-matrix { overflow: hidden; }
+.compare-scroll { width: 100%; overflow: auto; }
+.compare-scroll table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
+.compare-scroll th, .compare-scroll td { padding: 9px 13px; border-bottom: 1px solid var(--health-border); text-align: start; overflow-wrap: anywhere; }
+.compare-scroll tr > * + * { border-inline-start: 1px solid var(--health-border); }
+.compare-scroll thead th { padding-block: 14px; vertical-align: top; }
+.compare-scroll tr > :first-child { width: 170px; }
+.compare-scroll thead tr > :first-child, .compare-scroll tfoot, .compare-group { background: var(--health-canvas); }
+.compare-scroll [data-selected='true'] { background: #ecf7f1; }
+.compare-scroll tbody, .compare-scroll tfoot { font-size: 13px; }
+.compare-scroll tbody th { font-weight: 600; }
+.compare-scroll .compare-group th { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--health-primary); }
+.compare-plan-head { display: grid; justify-items: start; gap: 5px; }
+.compare-plan-head button { width: 100%; margin-top: 4px; }
+.compare-plan-head strong { font-size: 16px; }
+.compare-price { font: 800 19px/1.3 var(--font-heading); font-variant-numeric: tabular-nums; }
+.compare-plan-head small, .compare-subtitle, .compare-footer span { color: var(--health-muted); font-size: 12px; font-weight: 400; }
+.compare-subtitle { display: block; margin-top: 4px; }
+.compare-difference { display: inline-block; width: 6px; height: 6px; margin-inline-start: 6px; border-radius: 50%; background: var(--health-primary); vertical-align: middle; }
+@media (max-width: 600px) {
+  .compare-ai ul { grid-template-columns: minmax(0, 1fr); }
+  .compare-slots .broker-choice-options { inset-inline-start: 0; inset-inline-end: auto; }
+}

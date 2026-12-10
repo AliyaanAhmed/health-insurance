@@ -1,0 +1,46 @@
+.quote-table-frame { min-width: 0; }
+.quote-table-scroll-controls { display: flex; justify-content: flex-end; gap: 6px; padding: 8px 12px 0; }
+.quote-table-scroll-controls button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--health-border);
+  border-radius: 50%;
+  color: var(--health-primary);
+  background: white;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+}
+.quote-table-scroll-controls button:hover { border-color: var(--health-primary); background: var(--health-primary-soft); transform: translateY(-1px); }
+.quote-table-scroll-controls button svg { width: 16px; height: 16px; }
+.quote-table-scroll { overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain; }
+.quote-table-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.quote-id-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #07564f;
+  background: #e6f4ee;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+  text-decoration-color: #07564f;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+}
+.quote-id-pill:hover,
+.quote-id-pill:focus-visible {
+  border-color: #b8d9ce;
+  color: #07564f;
+  background: #e6f4ee;
+  text-decoration: underline;
+  text-decoration-color: #07564f;
+  text-underline-offset: 2px;
+}
+.quote-toolbar button > svg { color: var(--health-primary); }
+@media (prefers-reduced-motion: reduce) {
+  .quote-table-scroll-controls button, .quote-id-pill { transition: none; }
+}

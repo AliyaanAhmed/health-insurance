@@ -1,0 +1,27 @@
+.custom-plan-upload-dialog label > span.font-semibold > .text-primary {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--health-primary);
+  color: white;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.custom-plan-upload-dialog label:hover > span.font-semibold > .text-primary {
+  background: var(--health-primary-hover, #07564f);
+  transform: translateY(-1px);
+}
+
+.custom-plan-upload-dialog label:focus-within > span.font-semibold > .text-primary {
+  outline: 2px solid var(--health-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-plan-upload-dialog label > span.font-semibold > .text-primary {
+    transition: none;
+  }
+}

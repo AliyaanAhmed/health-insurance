@@ -1,0 +1,146 @@
+.quote-wizard-progress {
+  position: relative;
+  padding: 12px 20px;
+  border: 1px solid var(--health-border);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 1px 2px rgb(16 59 54 / 4%);
+}
+.quote-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--health-border);
+}
+.quote-progress-heading > div { min-width: 0; }
+.quote-progress-heading > div > p {
+  margin: 0 0 1px;
+  color: var(--health-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.quote-progress-heading h2 {
+  margin: 0;
+  color: var(--health-ink);
+  font: 700 16px/1.35 var(--font-heading);
+}
+.quote-progress-helper {
+  margin: 0;
+  color: var(--health-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: end;
+}
+.quote-progress-timeline { position: relative; }
+.quote-progress-timeline ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quote-step-track {
+  position: absolute;
+  z-index: 0;
+  inset-inline: 10%;
+  top: 20px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--health-border);
+}
+.quote-step-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--health-primary);
+  transition: width 220ms ease-out;
+}
+.quote-step-button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px;
+  color: var(--health-muted);
+  background: transparent;
+  text-align: center;
+}
+.quote-step-button:not(:disabled) { cursor: pointer; }
+.quote-step-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 5px;
+  border: 1px solid var(--health-border);
+  border-radius: 50%;
+  color: var(--health-muted);
+  background: white;
+  transition: border-color 160ms ease-out, color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out;
+}
+.quote-step-node > .quote-step-symbol {
+  position: relative;
+  z-index: 1;
+  width: 19px;
+  height: 19px;
+}
+.quote-wizard-progress .quote-step-ring {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.quote-step-ring circle { fill: none; stroke: rgb(8 103 95 / 18%); stroke-width: 2.5; }
+.quote-step-ring .quote-step-ring-progress {
+  stroke: var(--health-primary);
+  stroke-dasharray: 97.4;
+  stroke-dashoffset: 32;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 220ms ease-out;
+}
+.quote-step-button:not(:disabled):hover .quote-step-node { transform: translateY(-1px); }
+.quote-step-title { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.quote-step-subtitle { margin-top: 1px; font-size: 11px; line-height: 1.3; }
+.quote-step-button.is-current { color: var(--health-primary); }
+.quote-step-button.is-current .quote-step-node {
+  border-color: transparent;
+  color: var(--health-primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgb(8 103 95 / 8%);
+}
+.quote-step-button.is-current .quote-step-title { font-weight: 700; }
+.quote-step-button.is-done .quote-step-node {
+  border-color: #b8d9ce;
+  color: var(--health-primary);
+  background: var(--health-primary-soft);
+}
+.quote-step-button.is-done .quote-step-subtitle { color: var(--health-muted); }
+.quote-step-button:focus-visible { border-radius: 12px; outline: 1px solid rgb(8 103 95 / 35%); outline-offset: 2px; }
+@media (max-width: 639px) {
+  .quote-wizard-progress { padding: 10px 8px; border-radius: 16px; }
+  .quote-progress-heading { align-items: flex-start; flex-direction: column; gap: 2px; margin-bottom: 8px; padding-bottom: 7px; }
+  .quote-progress-helper { text-align: start; }
+  .quote-progress-timeline ol { gap: 2px; }
+  .quote-step-track { inset-inline: 11%; top: 17px; }
+  .quote-step-node { width: 36px; height: 36px; margin-bottom: 4px; }
+  .quote-step-node > .quote-step-symbol { width: 17px; height: 17px; }
+  .quote-step-title { font-size: 11px; }
+  .quote-step-subtitle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote-step-track > span, .quote-step-node, .quote-step-ring-progress { transition: none; }
+}
