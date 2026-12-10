@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   CheckCircle,
-  File,
   IdentificationCard,
   SpinnerGap,
   Trash,
   UploadSimple,
+  User,
   WarningCircle,
 } from '@phosphor-icons/react'
 import type { Inquiry } from './health'
@@ -13,6 +13,7 @@ import { Modal } from './ui'
 import { useLanguage } from './language-context'
 import { FilePreview } from './FilePreview'
 import { fileSize } from './DocumentUpload'
+import { identityPeople } from './identity'
 import idIllustration from './assets/Emirates ID.png'
 import alternateIdIllustration from './assets/EMIRATESID(2).png'
 import {
@@ -20,16 +21,15 @@ import {
   FOLLOW_UP_STATUS,
   getHealthRequest,
   identityFileError,
-  MAX_ID_FILES,
   uploadEmiratesFile,
 } from './powerPagesApi'
 
 type UploadItem = {
-  id: string
   file: File
   state: 'selected' | 'uploading' | 'uploaded' | 'failed'
   error?: string
 }
+const snapshot = (r: Inquiry) => JSON.stringify([r.draft.applicant, r.draft.members])
 export function EmiratesIdModal({
   record,
   onClose,
@@ -40,97 +40,91 @@ export function EmiratesIdModal({
   onUpdated: (record: Inquiry) => void
 }) {
   const { t } = useLanguage()
-  const queues = useRef<Record<string, UploadItem[]>>({})
-  const [, rerender] = useState(0)
-  const input = useRef<HTMLInputElement>(null)
-  const scrollArea = useRef<HTMLDivElement>(null)
-  const fileList = useRef<HTMLDivElement>(null)
-  const [revealFileId, setRevealFileId] = useState<string | null>(null)
+  const queues = useRef<Record<string, Record<string, UploadItem>>>({})
+  const [, render] = useState(0)
   const inFlight = useRef(false)
   const [busy, setBusy] = useState(false)
-  const [dragging, setDragging] = useState(false)
   const [error, setError] = useState('')
   const [stage, setStage] = useState('')
-  const [previewId, setPreviewId] = useState<string | null>(null)
-  const files = record ? (queues.current[record.id] ?? []) : []
-  const uploaded = files.filter((item) => item.state === 'uploaded').length
-  const preview = files.find((item) => item.id === previewId)
+  const [preview, setPreview] = useState<File | null>(null)
+  const scroll = useRef<HTMLDivElement>(null)
+  const [reveal, setReveal] = useState<string | null>(null)
+  const people = record && !record.unreadable ? identityPeople(record.draft) : []
+  const queue = record ? (queues.current[record.id] ?? {}) : {}
+  const uploaded = people.filter((p) => queue[p.id]?.state === 'uploaded').length
+  const allAttached = people.length > 0 && people.every((p) => queue[p.id])
+  const update = (id: string, values: Record<string, UploadItem>) => {
+    queues.current[id] = values
+    render((n) => n + 1)
+  }
   useEffect(() => {
-    if (!revealFileId) return
+    setError('')
+    setPreview(null)
+    setStage('')
+  }, [record?.id])
+  useEffect(() => {
+    if (!reveal) return
     const frame = requestAnimationFrame(() => {
-      const container = scrollArea.current
-      const row = fileList.current?.querySelector<HTMLElement>(
-        `[data-file-id="${revealFileId}"]`,
-      )
-      if (!container || !row) return
-      const viewport = container.getBoundingClientRect()
-      const bounds = row.getBoundingClientRect()
-      const distance =
-        bounds.bottom > viewport.bottom - 16
-          ? bounds.bottom - viewport.bottom + 16
-          : bounds.top < viewport.top + 16
-            ? bounds.top - viewport.top - 16
-            : 0
-      if (distance)
-        container.scrollBy({
-          top: distance,
+      const area = scroll.current,
+        row = document.getElementById(`followup-id-${reveal}`)
+      if (!area || !row) return
+      const bounds = row.getBoundingClientRect(),
+        viewport = area.getBoundingClientRect()
+      if (bounds.bottom > viewport.bottom - 16)
+        area.scrollBy({
+          top: bounds.bottom - viewport.bottom + 16,
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
             ? 'instant'
             : 'smooth',
         })
     })
     return () => cancelAnimationFrame(frame)
-  }, [revealFileId])
-  const update = (id: string, next: UploadItem[]) => {
-    queues.current[id] = next
-    rerender((value) => value + 1)
-  }
-  const close = () => {
-    if (!inFlight.current) {
-      setError('')
-      setStage('')
-      setPreviewId(null)
-      onClose()
+  }, [reveal])
+  const add = (personId: string, file?: File) => {
+    if (!record || !file || inFlight.current || queue[personId]?.state === 'uploaded') return
+    const error = identityFileError(file)
+    if (error) {
+      setError(t(error))
+      return
     }
-  }
-  const add = (list: File[]) => {
-    if (!record || inFlight.current) return
-    const next = [...(queues.current[record.id] ?? [])]
-    const previousCount = next.length
-    const errors: string[] = []
-    for (const file of list) {
-      const validation = identityFileError(file)
-      const duplicate = next.some(
-        (item) =>
+    if (
+      Object.entries(queue).some(
+        ([id, item]) =>
+          id !== personId &&
           item.file.name === file.name &&
           item.file.size === file.size &&
           item.file.lastModified === file.lastModified,
       )
-      if (validation) errors.push(file.name + ': ' + t(validation))
-      else if (duplicate) errors.push(file.name + ': ' + t('This file has already been added.'))
-      else if (next.length >= MAX_ID_FILES) errors.push(t('You can add up to 10 files.'))
-      else next.push({ id: crypto.randomUUID(), file, state: 'selected' })
+    ) {
+      setError(t('This file has already been assigned to another person.'))
+      return
     }
-    update(record.id, next)
-    if (next.length > previousCount) setRevealFileId(next[next.length - 1].id)
-    setError(errors.join('\n'))
-    if (input.current) input.current.value = ''
+    update(record.id, { ...queue, [personId]: { file, state: 'selected' } })
+    setReveal(`${personId}-${file.lastModified}`)
+    setError('')
+  }
+  const close = () => {
+    if (!inFlight.current) {
+      setPreview(null)
+      setError('')
+      onClose()
+    }
   }
   const upload = async () => {
-    if (!record || inFlight.current || !files.length) return
+    if (!record || !allAttached || inFlight.current) return
     inFlight.current = true
     setBusy(true)
     setError('')
-    setPreviewId(null)
-    const id = record.id
-    let working = [...files]
+    setPreview(null)
+    const id = record.id,
+      working = { ...queue }
     try {
-      setStage('Checking your request')
+      setStage(t('Checking your request'))
       const latest = await getHealthRequest(id)
       if (latest.dataverseStatus === FOLLOW_UP_STATUS.ipcVerification) {
-        delete queues.current[id]
         onUpdated(latest)
-        closeAfterSuccess()
+        delete queues.current[id]
+        onClose()
         return
       }
       if (latest.dataverseStatus !== FOLLOW_UP_STATUS.emiratesIdRequired) {
@@ -139,32 +133,31 @@ export function EmiratesIdModal({
           t('This request no longer needs Emirates ID documents. Refresh your requests.'),
         )
       }
-      for (let index = 0; index < working.length; index++) {
-        if (working[index].state === 'uploaded') continue
-        setStage(t('Uploading file') + ' ' + (index + 1) + ' / ' + working.length)
-        working = working.map((item, i) =>
-          i === index ? { ...item, state: 'uploading', error: '' } : item,
-        )
-        update(id, working)
+      if (snapshot(latest) !== snapshot(record))
+        throw new Error(t('The people in this request changed. Refresh before uploading.'))
+      for (const [index, p] of people.entries()) {
+        if (working[p.id].state === 'uploaded') continue
+        setStage(`${t('Uploading')} ${p.name || t(p.role)} · ${index + 1}/${people.length}`)
+        working[p.id] = { ...working[p.id], state: 'uploading', error: '' }
+        update(id, { ...working })
         try {
-          await uploadEmiratesFile(id, working[index].file)
-          working = working.map((item, i) => (i === index ? { ...item, state: 'uploaded' } : item))
-          update(id, working)
+          await uploadEmiratesFile(id, working[p.id].file)
+          working[p.id] = { ...working[p.id], state: 'uploaded' }
+          update(id, { ...working })
         } catch (failure) {
-          const message =
-            failure instanceof Error ? failure.message : t('This upload could not be confirmed.')
-          working = working.map((item, i) =>
-            i === index ? { ...item, state: 'failed', error: message } : item,
-          )
-          update(id, working)
+          working[p.id] = {
+            ...working[p.id],
+            state: 'failed',
+            error: failure instanceof Error ? failure.message : t('Upload not confirmed'),
+          }
+          update(id, { ...working })
           throw failure
         }
       }
-      setStage('Finishing verification')
-      const updated = await finishEmiratesUpload(id)
-      onUpdated(updated)
+      setStage(t('Finishing verification'))
+      onUpdated(await finishEmiratesUpload(id, record))
       delete queues.current[id]
-      closeAfterSuccess()
+      onClose()
     } catch (failure) {
       setError(
         failure instanceof Error ? failure.message : t('Your documents could not be submitted.'),
@@ -175,11 +168,6 @@ export function EmiratesIdModal({
       setStage('')
     }
   }
-  const closeAfterSuccess = () => {
-    setPreviewId(null)
-    setError('')
-    onClose()
-  }
   return (
     <Modal
       title="Upload Emirates ID"
@@ -188,15 +176,17 @@ export function EmiratesIdModal({
       dismissible={!busy}
       className="followup-dialog identity-dialog"
     >
-      <div className="followup-scroll" ref={scrollArea}>
+      <div className="followup-scroll" ref={scroll}>
         <div className="followup-intro">
           <span className="followup-icon">
             <IdentificationCard size={25} />
           </span>
           <div>
-            <h3>{t('A clear copy, a simple next step.')}</h3>
+            <h3>{t('One ID for each person.')}</h3>
             <p>
-              {t('Add Emirates ID documents for the people in this request.')}
+              {t(
+                'Attach an Emirates ID for the applicant and every member below. We’ll confirm each upload as it completes.',
+              )}
             </p>
           </div>
         </div>
@@ -207,113 +197,132 @@ export function EmiratesIdModal({
             </figure>
           ))}
         </div>
-        <div
-          className={`identity-dropzone ${dragging ? 'is-dragging' : ''}`}
-          onDragOver={(event) => {
-            event.preventDefault()
-            if (!busy) setDragging(true)
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(event) => {
-            event.preventDefault()
-            setDragging(false)
-            add(Array.from(event.dataTransfer.files))
-          }}
-        >
-          <UploadSimple size={26} aria-hidden="true" />
-          <strong>{t('Drop your ID copies here')}</strong>
-          <span>{t('PDF, JPG, PNG or WEBP · 10 MB per file · up to 10 files')}</span>
-          <button
-            className="button secondary"
-            type="button"
-            disabled={busy}
-            onClick={() => input.current?.click()}
-          >
-            {t('Browse files')}
-          </button>
-          <input
-            ref={input}
-            type="file"
-            hidden
-            multiple
-            accept=".pdf,.jpg,.jpeg,.png,.webp"
-            disabled={busy}
-            aria-label={t('Choose Emirates ID files')}
-            onChange={(event) => add(Array.from(event.target.files ?? []))}
-          />
-        </div>
-        {files.length > 0 && (
-          <div className="identity-file-list" ref={fileList}>
-            {files.map((item) => (
-              <div className={`identity-file ${item.state}`} key={item.id} data-file-id={item.id}>
-                <span className="identity-file-icon">
-                  {item.state === 'uploaded' ? (
-                    <CheckCircle size={23} weight="fill" />
-                  ) : item.state === 'uploading' ? (
-                    <SpinnerGap className="integration-spinner" size={23} />
-                  ) : (
-                    <File size={23} />
-                  )}
-                </span>
-                <div>
-                  <button
-                    type="button"
-                    className="identity-file-name"
-                    disabled={busy}
-                    onClick={() => setPreviewId(previewId === item.id ? null : item.id)}
-                  >
-                    {item.file.name}
-                  </button>
-                  <small>
-                    {fileSize(item.file.size)} ·{' '}
-                    {t(
-                      item.state === 'uploaded'
-                        ? 'Uploaded'
-                        : item.state === 'uploading'
-                          ? 'Uploading'
-                          : item.state === 'failed'
-                            ? 'Not confirmed'
-                            : 'Ready to upload',
-                    )}
-                  </small>
-                  {item.error && <p className="followup-error-copy">{item.error}</p>}
-                </div>
-                {item.state !== 'uploaded' && (
-                  <button
-                    className="icon-button"
-                    type="button"
-                    aria-label={t('Remove') + ' ' + item.file.name}
-                    disabled={busy}
-                    onClick={() =>
-                      record &&
-                      update(
-                        record.id,
-                        files.filter((file) => file.id !== item.id),
-                      )
-                    }
-                  >
-                    <Trash size={17} />
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
+        {record?.unreadable && (
+          <p role="alert">{t('The saved member details could not be read.')}</p>
         )}
+        <div className="identity-person-grid">
+          {people.map((p) => {
+            const item = queue[p.id]
+            return (
+              <article
+                className={`identity-person-slot ${item?.state ?? ''}`}
+                key={p.id}
+                id={`followup-id-${p.id}-${item?.file.lastModified ?? ''}`}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault()
+                  if (e.dataTransfer.files.length === 1) add(p.id, e.dataTransfer.files[0])
+                  else setError(t('Choose one ID file for this person.'))
+                }}
+              >
+                <div className="identity-person-heading">
+                  <span className="identity-person-icon">
+                    {item?.state === 'uploaded' ? (
+                      <CheckCircle className="identity-confirmed" size={24} weight="fill" />
+                    ) : item?.state === 'uploading' ? (
+                      <SpinnerGap className="integration-spinner" size={22} />
+                    ) : (
+                      <User size={22} />
+                    )}
+                  </span>
+                  <div>
+                    <small>
+                      {t(p.role)}
+                      {p.id === 'applicant' && record?.draft.coverageTarget === 'dependents_only'
+                        ? ` · ${t('Sponsor')}`
+                        : ''}
+                    </small>
+                    <h3>{p.name || t(p.role)}</h3>
+                  </div>
+                </div>
+                <label
+                  className={`identity-slot-upload ${busy || item?.state === 'uploaded' ? 'disabled' : ''}`}
+                >
+                  <UploadSimple size={21} />
+                  <strong>{item ? item.file.name : t('Choose or drop an ID')}</strong>
+                  <span>
+                    {item ? fileSize(item.file.size) : t('PDF, JPG, PNG or WEBP · up to 10 MB')}
+                  </span>
+                  <input
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png,.webp"
+                    disabled={busy || item?.state === 'uploaded'}
+                    onChange={(e) => {
+                      add(p.id, e.target.files?.[0])
+                      e.target.value = ''
+                    }}
+                    aria-label={t('Choose Emirates ID') + ' ' + (p.name || t(p.role))}
+                  />
+                </label>
+                {item && (
+                  <>
+                    <div className="identity-slot-actions">
+                      <button
+                        type="button"
+                        className="text-link"
+                        disabled={busy}
+                        onClick={() => setPreview(item.file)}
+                      >
+                        {t('Preview')}
+                      </button>
+                      {item.state !== 'uploaded' && (
+                        <button
+                          className="icon-button"
+                          type="button"
+                          disabled={busy}
+                          aria-label={t('Remove file') + ' ' + p.name}
+                          onClick={() => {
+                            const next = { ...queue }
+                            delete next[p.id]
+                            update(record!.id, next)
+                            setPreview(null)
+                          }}
+                        >
+                          <Trash size={17} />
+                        </button>
+                      )}
+                    </div>
+                    <div className={`identity-read-status ${item.state}`} role="status">
+                      {item.state === 'uploaded' && <CheckCircle size={17} weight="fill" />}
+                      <span>
+                        {t(
+                          item.state === 'uploaded'
+                            ? 'Uploaded'
+                            : item.state === 'uploading'
+                              ? 'Uploading'
+                              : item.state === 'failed'
+                                ? 'Not confirmed'
+                                : 'Ready to upload',
+                        )}
+                      </span>
+                    </div>
+                    {item.error && <p className="followup-error-copy">{item.error}</p>}
+                  </>
+                )}
+              </article>
+            )
+          })}
+        </div>
         {preview && (
           <div className="identity-preview">
-            <FilePreview file={preview.file} />
+            <FilePreview file={preview} />
           </div>
         )}
-        {files.length > 0 && (
-          <div className="identity-progress">
-            <div>
-              <span>
-                {uploaded} / {files.length} {t('files uploaded')}
-              </span>
-              {busy && <span role="status">{t(stage)}</span>}
-            </div>
-            <progress max={files.length} value={uploaded} aria-label={t('Files uploaded')} />
+        <div className="identity-progress">
+          <div>
+            <span>
+              {uploaded}/{people.length} {t('files uploaded')}
+            </span>
+            {busy && <span role="status">{stage}</span>}
           </div>
+          <progress
+            max={Math.max(1, people.length)}
+            value={uploaded}
+            aria-label={t('Files uploaded')}
+          />
+        </div>
+        {!allAttached && (
+          <p className="followup-note">{t('Add one file for every person to enable upload.')}</p>
         )}
         {error && (
           <div className="followup-error" role="alert">
@@ -335,7 +344,7 @@ export function EmiratesIdModal({
           type="button"
           className="button primary"
           disabled={
-            busy || !files.length || record?.dataverseStatus !== FOLLOW_UP_STATUS.emiratesIdRequired
+            busy || !allAttached || record?.dataverseStatus !== FOLLOW_UP_STATUS.emiratesIdRequired
           }
           aria-busy={busy}
           onClick={() => void upload()}
@@ -348,11 +357,9 @@ export function EmiratesIdModal({
           {t(
             busy
               ? 'Uploading documents'
-              : uploaded === files.length && files.length
+              : uploaded === people.length && people.length
                 ? 'Finish verification'
-                : files.some((item) => item.state === 'failed')
-                  ? 'Retry unconfirmed files'
-                  : 'Upload documents',
+                : 'Upload documents',
           )}
         </button>
       </div>

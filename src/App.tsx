@@ -19,6 +19,8 @@ import { InquiryList } from './InquiryList'
 import { InquiryView } from './InquiryView'
 import { EmiratesIdModal } from './EmiratesIdModal'
 import { KycModal } from './KycModal'
+import { IdentityEntry } from './IdentityEntry'
+import { useBackgroundIdentityUploads } from './BackgroundIdentityUploads'
 import { loadHealthProduct, loadHealthRequests, submitHealthRequest } from './powerPagesApi'
 import type { SubmissionCheckpoint } from './powerPagesApi'
 import { useHealthCatalog } from './useHealthCatalog'
@@ -30,6 +32,7 @@ import './App.css'
 import './InquiryRecords.css'
 import './SimpleExperience.css'
 import './FollowUps.css'
+import './IdentityEntry.css'
 
 function initialTarget(): CoverageTarget {
   const value = new URLSearchParams(window.location.hash.split('?')[1]).get('for')
@@ -39,6 +42,7 @@ function initialTarget(): CoverageTarget {
 }
 function HealthApp() {
   const { t, locale } = useLanguage()
+  const identityUploads = useBackgroundIdentityUploads()
   const route = useRoute()
   const [draft, setDraft] = useState<Draft>(() => createDraft(initialTarget()))
   const [hasStarted, setHasStarted] = useState(() => route.startsWith('/inquiry/'))
@@ -93,7 +97,7 @@ function HealthApp() {
   }, [route, inquiryPage])
   useEffect(() => {
     if (initialRoute.current.startsWith('/inquiry/'))
-      navigate(stepPath('cover', 0) + `?for=${initialTarget()}`)
+      navigate('/inquiry/start/0' + `?for=${initialTarget()}`)
     const onHashChange = () => {
       const next = window.location.hash.slice(1)
       if (!next.startsWith('/inquiry/')) return
@@ -109,7 +113,7 @@ function HealthApp() {
         setDraftVersion((version) => version + 1)
         setActiveMemberId(null)
         setNotice(null)
-        const firstStep = stepPath('cover', 0) + `?for=${target}`
+        const firstStep = '/inquiry/start/0' + `?for=${target}`
         setLastPath(firstStep)
         navigate(firstStep)
       }
@@ -126,7 +130,7 @@ function HealthApp() {
     if (!undo) timer.current = setTimeout(() => setNotice(null), 4500)
   }, [])
   const applyTarget = (target: CoverageTarget) => {
-    const firstStep = stepPath('cover', 0) + `?for=${target}`
+    const firstStep = '/inquiry/start/0' + `?for=${target}`
     currentTarget.current = target
     setDraft(createDraft(target))
     setDraftVersion((version) => version + 1)
@@ -233,6 +237,7 @@ function HealthApp() {
     let completed = false
     try {
       const record = await submitHealthRequest(data, submission.current, setCreationLabel)
+      identityUploads.start(record.id, draft)
       setCreationLabel('Loading your requests')
       let records: InquiryRecord[] = []
       try {
@@ -275,6 +280,7 @@ function HealthApp() {
         <Header
           page={path.startsWith('/inquiries') ? 'inquiries' : inquiryPage ? 'inquiry' : 'home'}
         />
+        {identityUploads.panel}
         {!creating && inquiryPage && submitError && (
           <div className="request-operation-error" role="alert">
             <strong>{t('Request not completed')}</strong>
@@ -286,6 +292,14 @@ function HealthApp() {
             label={creationLabel}
             allowBack={false}
             description="Bringing your cover details together."
+          />
+        ) : inquiryPage && parts[2] === 'start' ? (
+          <IdentityEntry
+            key={`${draftVersion}-${draft.coverageTarget}`}
+            draft={draft}
+            setDraft={setDraft}
+            onContinue={() => go('cover', 0)}
+            onHome={() => navigate('/')}
           />
         ) : inquiryPage ? (
           <Inquiry

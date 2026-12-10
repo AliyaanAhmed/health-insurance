@@ -59,6 +59,8 @@ export interface Member extends Person {
   saved: boolean
 }
 export interface Draft {
+  entryMethod?: 'manual' | 'emirates-id'
+  identityFiles?: Record<string, File>
   tpa: string
   tpaNetwork: TpaNetwork | null
   documents: InquiryDocument[]

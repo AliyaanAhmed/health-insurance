@@ -422,6 +422,7 @@ export async function submitHealthRequest(
       statuscode: INQUIRY_CREATED,
       aur_total_amount_charge: data.premium.totalAmountCharge,
       aur_customer_data: JSON.stringify(data),
+      aur_file_uploaded: data.missingIdentityRoles ?? 'No File Attached',
     })
     const id = createdId(response) ?? checkpoint.quoteId
     checkpoint.quoteId = id
@@ -455,6 +456,55 @@ export const FOLLOW_UP_STATUS = {
 } as const
 export const EMIRATES_UPLOAD_FLOW =
   '/_api/cloudflow/v1.0/trigger/a7705574-23ca-f111-a05a-6045bd40375a'
+export const EMIRATES_EXTRACT_FLOW =
+  '/_api/cloudflow/v1.0/trigger/a0fa801e-c4d9-f111-a05b-6045bd3e0166'
+
+/** Extraction happens before an inquiry exists; only the file input is sent. */
+export async function extractEmiratesFile(file: File): Promise<string> {
+  const error = identityFileError(file)
+  if (error) throw new Error(error)
+  const response = await fetch(EMIRATES_EXTRACT_FLOW, {
+    method: 'POST',
+    credentials: 'same-origin',
+    signal: AbortSignal.timeout(120000),
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      __RequestVerificationToken: await token(),
+      'X-Requested-With': 'XMLHttpRequest',
+    },
+    body: new URLSearchParams({
+      eventData: JSON.stringify({
+        'File Content': { name: file.name, contentBytes: await base64File(file) },
+      }),
+    }),
+  })
+  if (!response.ok) {
+    if ([401, 403].includes(response.status)) tokenPromise = null
+    throw new PortalApiError(
+      `The ID could not be read (${response.status}). Please try again.`,
+      response.status,
+    )
+  }
+  let value: unknown = await response.json()
+  for (let depth = 0; depth < 5; depth++) {
+    if (typeof value === 'string') {
+      const text = value
+      try {
+        value = JSON.parse(text)
+        continue
+      } catch {
+        if (text.trim()) return text
+        break
+      }
+    }
+    if (value && typeof value === 'object') {
+      const item = value as Record<string, unknown>
+      value = item.response ?? item.body ?? item.result
+    } else break
+  }
+  throw new Error('No readable text was returned. Try a clearer copy or continue manually.')
+}
 
 export async function getHealthRequest(id: string): Promise<Inquiry> {
   const { data, response } = await request<QuoteRow>(
@@ -627,11 +677,17 @@ export async function uploadEmiratesFile(id: string, file: File): Promise<void> 
       'The document service has not confirmed this file. The file may already be uploaded; check before retrying to avoid duplicates.',
     )
 }
-export async function finishEmiratesUpload(id: string): Promise<Inquiry> {
+export async function finishEmiratesUpload(id: string, expected?: Inquiry): Promise<Inquiry> {
   const latest = await getHealthRequest(id)
   if (latest.dataverseStatus === FOLLOW_UP_STATUS.ipcVerification) return latest
   if (latest.dataverseStatus !== FOLLOW_UP_STATUS.emiratesIdRequired)
     throw new Error('The request status changed. Refresh your requests before continuing.')
+  if (
+    expected &&
+    JSON.stringify([latest.draft.applicant, latest.draft.members]) !==
+      JSON.stringify([expected.draft.applicant, expected.draft.members])
+  )
+    throw new Error('The people in this request changed. Refresh before finishing verification.')
   await request(
     'PATCH',
     '/_api/aur_quoteses(' + guid(id) + ')',

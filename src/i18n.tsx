@@ -4,8 +4,10 @@ import { LanguageContext } from './language-context'
 import type { Language } from './language-context'
 import { inquiryArabic } from './inquiryTranslations'
 import { followUpArabic } from './followUpTranslations'
+import { identityArabic } from './identityTranslations'
 
 const arabic: Record<string, string> = {
+  ...identityArabic,
   ...followUpArabic,
   ...inquiryArabic,
   'Skip to content': 'انتقل إلى المحتوى',

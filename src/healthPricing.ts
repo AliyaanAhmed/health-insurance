@@ -2,6 +2,7 @@
 import type { Draft, Person } from './health'
 import { tpaErrors, tpaNetworks } from './health'
 import type { KycSubmission } from './kycQuestions'
+import { identityManifest, missingIdentityRoles } from './identity'
 
 export interface HealthPlan {
   id: string
@@ -38,6 +39,9 @@ export interface PersonPremium {
   premiumStatus: PremiumStatus
 }
 export interface CustomerData {
+  entryMethod?: Draft['entryMethod']
+  identityDocuments?: ReturnType<typeof identityManifest>
+  missingIdentityRoles?: string
   tpa?: string
   tpaNetwork?: Draft['tpaNetwork']
   kyc?: KycSubmission
@@ -162,6 +166,9 @@ export function buildCustomerData(
   const exactTotalAmount = complete ? (grossCents * (100 + plan!.vat)) / 10000 : null
   return {
     schemaVersion: 1,
+    entryMethod: draft.entryMethod ?? 'manual',
+    identityDocuments: identityManifest(draft),
+    missingIdentityRoles: missingIdentityRoles(draft),
     tpa: draft.tpa,
     tpaNetwork: draft.tpaNetwork,
     currency: PREMIUM_CURRENCY,
