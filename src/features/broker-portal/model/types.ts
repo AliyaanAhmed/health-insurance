@@ -1,3 +1,5 @@
+import type { UploadedPlan } from '../features/plans/model/customPlan'
+
 export interface CensusMember {
   id: string
   employeeNo: string
@@ -25,6 +27,21 @@ export interface PricingDraft {
   startDate: Date | null
   categories: QuoteCategory[]
   commissionPct?: number | ''
+}
+
+export interface QuotePlanAmount {
+  id: string
+  category: string | null
+  line: string
+  name: string
+  provider?: string
+  coverage?: string
+  annual: number | null
+}
+
+export interface QuotePlanSnapshot {
+  generated: QuotePlanAmount[]
+  finalized: QuotePlanAmount[]
 }
 
 export interface QuoteContact {
@@ -80,6 +97,8 @@ export interface QuoteDraft extends PricingDraft {
   attachments: QuoteAttachment[]
   declaration: boolean
   lifeOption?: string | null
+  uploadedPlans?: UploadedPlan[]
+  planSnapshot?: QuotePlanSnapshot
   step: number
   maxStep: number
   newVersion?: boolean

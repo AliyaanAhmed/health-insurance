@@ -1,4 +1,7 @@
+import { useMemo } from 'react'
 import { AiResult } from '../../../components/ai/AiFeedback'
+import { buildQuotePlans } from '../../../model/quotePlans'
+import { QuotePlanRegister } from '../components/QuotePlanRegister'
 import { FilePenLineIcon, ShieldCheckIcon } from '../../../components/icons'
 import { Checkbox, TextArea } from '../../../components/ui/Fields'
 import type { QuoteStepProps } from '../../../model/types'
@@ -19,18 +22,18 @@ export function ReviewStep({
   goTo: (step: number) => void
 }) {
   const declarationError = !!showErrors && !draft.declaration
+  const planSnapshot = useMemo(() => buildQuotePlans(draft, pricing), [draft, pricing])
 
   return (
-    <div className="review-workspace">
+    <div className="review-workspace text-body text-ink">
       <style>{styles}</style>
       <AiResult
-        className="review-ai-summary"
         area="review"
         title="Quote summary"
         actions={<span className="review-pill review-ai-context">Underwriting brief</span>}
         deps={[draft, pricing]}
         generate={() => draftQuoteSummary(draft, pricing)}
-        emptyText="Price the quote to get a summary."
+        emptyText="Complete the census and select a medical plan for each category to generate the pricing summary."
         copyText={(items) => items.join('\n')}
         render={(items) => (
           <ul className="review-summary-list">
@@ -40,10 +43,11 @@ export function ReviewStep({
           </ul>
         )}
       />
+      <QuotePlanRegister snapshot={planSnapshot} uploads={draft.uploadedPlans} />
       <ReviewApplication draft={draft} pricing={pricing} goTo={goTo} />
       <ReviewAttachments attachments={draft.attachments} update={update} />
-      <section className="review-card review-notes" aria-label="Notes and declaration">
-        <h2 className="review-heading-icon">
+      <section className="wf-card review-notes" aria-label="Notes and declaration">
+        <h2 className="review-heading-icon text-h3">
           <span className="review-icon">
             <FilePenLineIcon aria-hidden />
           </span>

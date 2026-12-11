@@ -2503,3 +2503,20 @@
   --tw-text-opacity: 1;
   color: rgb(138 91 18 / var(--tw-text-opacity, 1));
 }
+
+.census-ai-card,
+.census-ai-summary,
+.ai-border-beam {
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(#f0f7f3, #f0f7f3) padding-box,
+    conic-gradient(from var(--census-beam-angle), #bad9cd 65%, #08675f 86%, #bad9cd) border-box;
+  animation: census-ai-beam 8s linear infinite;
+}
+@property --census-beam-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes census-ai-beam { to { --census-beam-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .census-ai-card, .census-ai-summary, .ai-border-beam { animation: none; }
+}

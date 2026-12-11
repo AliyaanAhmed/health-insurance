@@ -353,16 +353,6 @@
 .census-manual-remove button:hover { background: #fff1ef; color: #b42318; }
 .census-manual-remove svg { width: 15px; height: 15px; }
 .census-manual-empty { padding: 22px 12px; color: #526b65; font-size: 13px; text-align: center; }
-.census-ai-card,
-.census-ai-summary {
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  background:
-    linear-gradient(#f0f7f3, #f0f7f3) padding-box,
-    conic-gradient(from var(--census-beam-angle), #bad9cd 65%, #08675f 86%, #bad9cd) border-box;
-  animation: census-ai-beam 8s linear infinite;
-}
 .census-ai-card > header { padding: 13px 15px 7px; }
 .census-ai-card > header p { margin: 7px 0 0; color: #526b65; font-size: 12px; }
 .census-ai-badge { display: inline-flex; align-items: center; gap: 6px; color: #08675f; font-size: 12px; font-weight: 700; }
@@ -546,8 +536,6 @@
   .quote-wizard-actions button { min-width: 0; padding-inline: 10px; }
   .quote-wizard-actions button:last-child { margin-inline-start: auto; }
 }
-@property --census-beam-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes census-ai-beam { to { --census-beam-angle: 360deg; } }
 .census-file-fixes > ul,
 .census-inline-review { max-height: 330px; overflow: auto; }
 .census-file-fixes .census-grow { min-width: 0; }

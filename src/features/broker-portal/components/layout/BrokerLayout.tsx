@@ -201,6 +201,8 @@ export function BrokerLayout() {
   const o = useMatch('/quotes/:id/edit')
   const d = useMatch('/quotes/:id/maf/send')
   const isQuotesPage = useMatch({ path: '/quotes', end: true })
+  const isQuoteDetail = useMatch({ path: '/quotes/:id', end: true })
+  const isQuoteSubmitted = useMatch({ path: '/quotes/:id/submitted', end: true })
   const u = c || o || d
   const m = d ? `/quotes/${d.params.id}` : '/quotes'
   const f = notifications.filter((b) => b.unread).length
@@ -209,14 +211,14 @@ export function BrokerLayout() {
     crescent: quotes.find((b) => b.seq === 2),
     reem: quotes.find((b) => b.seq === 15),
   }
-  if (isQuotesPage || c || o) {
+  if (isQuotesPage || isQuoteDetail || isQuoteSubmitted || c || o) {
     return (
       <div className="modern-broker-dashboard">
         <style>{dashboardStyles}</style>
         <DashboardNav
           onCreate={() => l('/quotes/new')}
-          activeRoute={isQuotesPage ? '/quotes' : '/quotes/new'}
-          onExit={isQuotesPage ? undefined : () => l('/quotes')}
+          activeRoute={c || o ? '/quotes/new' : '/quotes'}
+          onExit={c || o ? () => l('/quotes') : undefined}
         />
         <main id="broker-content" tabIndex={-1} className="quote-route-workspace">
           <Outlet />

@@ -1,7 +1,7 @@
 {
   "users": {
     "muhammad.ali@directsalestwo.ae": {
-      "savedAt": "2026-12-10T13:13:15.578Z",
+      "savedAt": "2026-12-11T03:40:13.955Z",
       "state": {
         "quotes": [
           {
@@ -73,7 +73,66 @@
             "id": "OR-SME-DS2-1226-182-000030",
             "seq": 30,
             "updatedAt": "2026-12-10T13:11:04.688Z",
-            "pricing": null
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": null
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": null
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": null
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": null
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": null
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": null
+                }
+              ],
+              "finalized": []
+            }
           },
           {
             "status": "draft",
@@ -144,7 +203,66 @@
             "id": "OR-SME-DS2-1226-182-000029",
             "seq": 29,
             "updatedAt": "2026-12-10T13:10:18.468Z",
-            "pricing": null
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": null
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": null
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": null
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": null
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": null
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": null
+                }
+              ],
+              "finalized": []
+            }
           },
           {
             "status": "draft",
@@ -215,7 +333,66 @@
             "id": "OR-SME-DS2-1226-182-000028",
             "seq": 28,
             "updatedAt": "2026-12-10T12:41:41.849Z",
-            "pricing": null
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": null
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": null
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": null
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": null
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": null
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": null
+                }
+              ],
+              "finalized": []
+            }
           },
           {
             "status": "draft",
@@ -387,7 +564,76 @@
             "newVersion": false,
             "version": 1,
             "generatedAt": null,
-            "validUntil": null
+            "validUntil": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 5424.628
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 7938.4800000000005
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 6483.092000000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 8600.02
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 3638.4700000000007
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                }
+              ]
+            }
           },
           {
             "status": "submitted",
@@ -1403,7 +1649,76 @@
               ]
             },
             "generatedAt": "2026-12-10T12:15:07.955Z",
-            "validUntil": "2027-01-09T12:15:07.955Z"
+            "validUntil": "2027-01-09T12:15:07.955Z",
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 263303.83249999996
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 148902.857
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 217906.62
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 177957.07300000003
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 236065.50500000006
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 99873.8675
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 148902.857
+                }
+              ]
+            }
           },
           {
             "status": "draft",
@@ -1803,7 +2118,66 @@
             "id": "OR-SME-DS2-1226-182-000025",
             "seq": 25,
             "updatedAt": "2026-12-10T10:34:10.243Z",
-            "pricing": null
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 263303.83249999996
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 148902.857
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 217906.62
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 177957.07300000003
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 236065.50500000006
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 99873.8675
+                }
+              ],
+              "finalized": []
+            }
           },
           {
             "status": "draft",
@@ -2206,7 +2580,66 @@
             "pricing": null,
             "mappingConfirmed": true,
             "censusValidationStarted": false,
-            "newVersion": false
+            "newVersion": false,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 256552.63249999998
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 145084.93699999998
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 212319.41999999998
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 173394.19300000003
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 230012.70500000002
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 97313.06749999999
+                }
+              ],
+              "finalized": []
+            }
           },
           {
             "status": "draft",
@@ -2264,7 +2697,7 @@
               {
                 "id": "csv1",
                 "employeeNo": "E001",
-                "name": "Priya Kumar",
+                "name": "Priya Rajesh Kumar",
                 "relation": "Spouse",
                 "dob": "22-07-1987",
                 "gender": "Female",
@@ -2277,7 +2710,7 @@
               {
                 "id": "csv2",
                 "employeeNo": "E001",
-                "name": "Aarav Kumar",
+                "name": "Aarav Rajesh Kumar",
                 "relation": "Son",
                 "dob": "05-11-2015",
                 "gender": "Male",
@@ -2290,61 +2723,100 @@
               {
                 "id": "csv3",
                 "employeeNo": "E002",
-                "name": "Fatima Haddad",
+                "name": "Ahmed Hassan Ali",
                 "relation": "Employee",
                 "dob": "09-01-1979",
-                "gender": "Female",
+                "gender": "Male",
                 "marital": "Married",
-                "nationality": "JORDAN",
-                "visaEmirate": "Dubai",
+                "nationality": "EGYPT",
+                "visaEmirate": "Abu Dhabi",
                 "category": "A",
                 "memberType": "HSB"
               },
               {
                 "id": "csv4",
                 "employeeNo": "E002",
-                "name": "Omar Haddad",
+                "name": "Mona Ahmed Hassan",
                 "relation": "Spouse",
-                "dob": "17-04-1976",
-                "gender": "Male",
+                "dob": "17-04-1983",
+                "gender": "Female",
                 "marital": "Married",
-                "nationality": "JORDAN",
-                "visaEmirate": "Dubai",
+                "nationality": "EGYPT",
+                "visaEmirate": "Abu Dhabi",
                 "category": "A",
                 "memberType": "HSB"
               },
               {
                 "id": "csv5",
-                "employeeNo": "E003",
-                "name": "Michael O'Brien",
-                "relation": "Employee",
-                "dob": "30-06-1962",
+                "employeeNo": "E002",
+                "name": "Youssef Ahmed Hassan",
+                "relation": "Son",
+                "dob": "23-08-2012",
                 "gender": "Male",
-                "marital": "Married",
-                "nationality": "IRELAND",
-                "visaEmirate": "Dubai",
+                "marital": "Single",
+                "nationality": "EGYPT",
+                "visaEmirate": "Abu Dhabi",
                 "category": "A",
                 "memberType": "HSB"
               },
               {
                 "id": "csv6",
-                "employeeNo": "E003",
-                "name": "Siobhan O'Brien",
-                "relation": "Spouse",
-                "dob": "12-02-1965",
+                "employeeNo": "E002",
+                "name": "Laila Ahmed Hassan",
+                "relation": "Daughter",
+                "dob": "30-03-2018",
                 "gender": "Female",
-                "marital": "Married",
-                "nationality": "IRELAND",
-                "visaEmirate": "Dubai",
+                "marital": "Single",
+                "nationality": "EGYPT",
+                "visaEmirate": "Abu Dhabi",
                 "category": "A",
                 "memberType": "HSB"
               },
               {
                 "id": "csv7",
-                "employeeNo": "E004",
-                "name": "Ana Santos",
+                "employeeNo": "E003",
+                "name": "Muhammad Bilal Khan",
                 "relation": "Employee",
-                "dob": "21-08-1995",
+                "dob": "12-06-1990",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "PAKISTAN",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv8",
+                "employeeNo": "E003",
+                "name": "Ayesha Bilal Khan",
+                "relation": "Spouse",
+                "dob": "28-09-1993",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "PAKISTAN",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv9",
+                "employeeNo": "E003",
+                "name": "Hamza Bilal Khan",
+                "relation": "Son",
+                "dob": "14-02-2020",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "PAKISTAN",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv10",
+                "employeeNo": "E004",
+                "name": "Maria Santos Cruz",
+                "relation": "Employee",
+                "dob": "03-12-1992",
                 "gender": "Female",
                 "marital": "Single",
                 "nationality": "PHILIPPINES",
@@ -2353,230 +2825,204 @@
                 "memberType": "LSB"
               },
               {
-                "id": "csv8",
-                "employeeNo": "E005",
-                "name": "Joseph Mensah",
-                "relation": "Employee",
-                "dob": "",
-                "gender": "Male",
-                "marital": "Single",
-                "nationality": "GHANA",
-                "visaEmirate": "Sharjah",
-                "category": "A",
-                "memberType": "LSB"
-              },
-              {
-                "id": "csv9",
-                "employeeNo": "E006",
-                "name": "Imran Qureshi",
-                "relation": "Employee",
-                "dob": "03-12-1990",
-                "gender": "Male",
-                "marital": "Married",
-                "nationality": "PAKISTAN",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "LSB"
-              },
-              {
-                "id": "csv10",
-                "employeeNo": "E006",
-                "name": "Ayesha Qureshi",
-                "relation": "Spouse",
-                "dob": "28-05-1993",
-                "gender": "Female",
-                "marital": "Married",
-                "nationality": "PAKISTAN",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "LSB"
-              },
-              {
                 "id": "csv11",
-                "employeeNo": "E006",
-                "name": "Zainab Qureshi",
-                "relation": "Daughter",
-                "dob": "16-09-2020",
-                "gender": "Female",
-                "marital": "Single",
-                "nationality": "PAKISTAN",
+                "employeeNo": "E005",
+                "name": "James Robert Wilson",
+                "relation": "Employee",
+                "dob": "19-10-1981",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "UNITED KINGDOM",
                 "visaEmirate": "Dubai",
                 "category": "A",
-                "memberType": "LSB"
+                "memberType": "HSB"
               },
               {
                 "id": "csv12",
-                "employeeNo": "E007",
-                "name": "Ahmed Hassan",
-                "relation": "Employee",
-                "dob": "11-10-1988",
-                "gender": "Male",
-                "marital": "Married",
-                "nationality": "EGYPT",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "HSB"
-              },
-              {
-                "id": "csv13",
-                "employeeNo": "E007",
-                "name": "Mariam Hassan",
+                "employeeNo": "E005",
+                "name": "Emma Louise Wilson",
                 "relation": "Spouse",
-                "dob": "02-03-1991",
-                "gender": "Female",
-                "marital": "Married",
-                "nationality": "EGYPT",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "HSB"
-              },
-              {
-                "id": "csv14",
-                "employeeNo": "E007",
-                "name": "Youssef Hassan",
-                "relation": "Son",
-                "dob": "19-07-2018",
-                "gender": "Male",
-                "marital": "Single",
-                "nationality": "EGYPT",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "HSB"
-              },
-              {
-                "id": "csv15",
-                "employeeNo": "E008",
-                "name": "Sunil Perera",
-                "relation": "Employee",
-                "dob": "25-01-1983",
-                "gender": "Male",
-                "marital": "Married",
-                "nationality": "SRI LANKA",
-                "visaEmirate": "Sharjah",
-                "category": "A",
-                "memberType": "LSB"
-              },
-              {
-                "id": "csv16",
-                "employeeNo": "E008",
-                "name": "Nadeesha Perera",
-                "relation": "Spouse",
-                "dob": "08-06-1986",
-                "gender": "Female",
-                "marital": "Married",
-                "nationality": "SRI LANKA",
-                "visaEmirate": "Sharjah",
-                "category": "A",
-                "memberType": "LSB"
-              },
-              {
-                "id": "csv17",
-                "employeeNo": "E009",
-                "name": "Elena Petrova",
-                "relation": "Employee",
-                "dob": "14-04-1992",
-                "gender": "Female",
-                "marital": "Single",
-                "nationality": "RUSSIA",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "HSB"
-              },
-              {
-                "id": "csv18",
-                "employeeNo": "E010",
-                "name": "Rahul Menon",
-                "relation": "Employee",
-                "dob": "07-07-1997",
-                "gender": "Male",
-                "marital": "Single",
-                "nationality": "INDIA",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "LSB"
-              },
-              {
-                "id": "csv19",
-                "employeeNo": "E011",
-                "name": "Grace Wanjiru",
-                "relation": "Employee",
-                "dob": "19-02-1994",
-                "gender": "Female",
-                "marital": "Single",
-                "nationality": "KENYA",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "LSB"
-              },
-              {
-                "id": "csv20",
-                "employeeNo": "E012",
-                "name": "Karim Saleh",
-                "relation": "Employee",
-                "dob": "23-09-1981",
-                "gender": "Male",
-                "marital": "Married",
-                "nationality": "LEBANON",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "HSB"
-              },
-              {
-                "id": "csv21",
-                "employeeNo": "E012",
-                "name": "Lina Saleh",
-                "relation": "Spouse",
-                "dob": "15-12-1984",
-                "gender": "Female",
-                "marital": "Married",
-                "nationality": "LEBANON",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "HSB"
-              },
-              {
-                "id": "csv22",
-                "employeeNo": "E012",
-                "name": "Adam Saleh",
-                "relation": "Son",
-                "dob": "10-05-2012",
-                "gender": "Male",
-                "marital": "Single",
-                "nationality": "LEBANON",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "HSB"
-              },
-              {
-                "id": "csv23",
-                "employeeNo": "E013",
-                "name": "Bilal Ahmed",
-                "relation": "Employee",
-                "dob": "01-08-1999",
-                "gender": "Male",
-                "marital": "Single",
-                "nationality": "",
-                "visaEmirate": "Dubai",
-                "category": "A",
-                "memberType": "LSB"
-              },
-              {
-                "id": "csv24",
-                "employeeNo": "E014",
-                "name": "Hannah Clarke",
-                "relation": "Employee",
-                "dob": "27-11-1989",
+                "dob": "07-05-1984",
                 "gender": "Female",
                 "marital": "Married",
                 "nationality": "UNITED KINGDOM",
                 "visaEmirate": "Dubai",
                 "category": "A",
                 "memberType": "HSB"
+              },
+              {
+                "id": "csv13",
+                "employeeNo": "E005",
+                "name": "Oliver James Wilson",
+                "relation": "Son",
+                "dob": "11-07-2014",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "UNITED KINGDOM",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv14",
+                "employeeNo": "E006",
+                "name": "Fatima Al Zahra",
+                "relation": "Employee",
+                "dob": "25-02-1995",
+                "gender": "Female",
+                "marital": "Single",
+                "nationality": "JORDAN",
+                "visaEmirate": "Abu Dhabi",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv15",
+                "employeeNo": "E007",
+                "name": "Suresh Babu Nair",
+                "relation": "Employee",
+                "dob": "16-08-1976",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Ajman",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv16",
+                "employeeNo": "E007",
+                "name": "Lakshmi Suresh Nair",
+                "relation": "Spouse",
+                "dob": "02-01-1980",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Ajman",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv17",
+                "employeeNo": "E008",
+                "name": "Omar Khalid Mansour",
+                "relation": "Employee",
+                "dob": "21-04-1988",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "SYRIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv18",
+                "employeeNo": "E008",
+                "name": "Rana Omar Mansour",
+                "relation": "Spouse",
+                "dob": "13-10-1991",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "SYRIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv19",
+                "employeeNo": "E008",
+                "name": "Karim Omar Mansour",
+                "relation": "Son",
+                "dob": "08-06-2019",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "SYRIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv20",
+                "employeeNo": "E009",
+                "name": "Kamal Hossain",
+                "relation": "Employee",
+                "dob": "30-11-1985",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "BANGLADESH",
+                "visaEmirate": "Ras Al Khaimah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv21",
+                "employeeNo": "E010",
+                "name": "Chen Wei Lin",
+                "relation": "Employee",
+                "dob": "04-09-1989",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "CHINA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv22",
+                "employeeNo": "E011",
+                "name": "Grace Wanjiru Mwangi",
+                "relation": "Employee",
+                "dob": "18-05-1994",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "KENYA",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv23",
+                "employeeNo": "E011",
+                "name": "Daniel Otieno Mwangi",
+                "relation": "Spouse",
+                "dob": "27-12-1990",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "KENYA",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv24",
+                "employeeNo": "E012",
+                "name": "Nimal Perera",
+                "relation": "Employee",
+                "dob": "10-03-1982",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "SRI LANKA",
+                "visaEmirate": "Fujairah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv25",
+                "employeeNo": "E013",
+                "name": "Sara Abdullah Al Mazrouei",
+                "relation": "Employee",
+                "dob": "15-07-1997",
+                "gender": "Female",
+                "marital": "Single",
+                "nationality": "UNITED ARAB EMIRATES",
+                "visaEmirate": "Abu Dhabi",
+                "category": "A",
+                "memberType": "HSB"
               }
             ],
             "censusFile": {
-              "name": "Blue Ocean census.xlsx",
-              "size": 38200
+              "name": "census-template.csv",
+              "size": 2174
             },
             "categories": [
               {
@@ -2598,16 +3044,75 @@
             ],
             "notes": "",
             "declaration": false,
-            "step": 2,
-            "maxStep": 2,
+            "step": 3,
+            "maxStep": 3,
             "productGroup": "pg-nextcare",
             "emirate": "Dubai",
-            "estMembers": 25,
+            "estMembers": 26,
             "id": "OR-SME-DS2-1226-182-000023",
             "seq": 23,
-            "updatedAt": "2026-12-10T10:16:18.383Z",
+            "updatedAt": "2026-12-10T20:25:23.439Z",
             "pricing": null,
-            "mappingConfirmed": true
+            "newVersion": false,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 229983.84749999995
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 130059.83099999996
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 190331.45999999996
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 155437.359
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 206192.41500000004
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 87235.25249999999
+                }
+              ],
+              "finalized": []
+            }
           },
           {
             "status": "draft",
@@ -2776,7 +3281,76 @@
                 }
               ]
             },
-            "newVersion": false
+            "newVersion": false,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9889
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 5592.400000000001
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 8184.000000000001
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 6683.6
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 8866
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 3751.000000000001
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9889
+                }
+              ]
+            }
           },
           {
             "status": "draft",
@@ -2946,7 +3520,92 @@
                 }
               ]
             },
-            "newVersion": false
+            "newVersion": false,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 5424.628
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 7938.4800000000005
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 6483.092000000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 8600.02
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 3638.4700000000007
+                },
+                {
+                  "id": "optical:AED 1,500, 20% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Standard",
+                  "coverage": "AED 1,500, 20% co-pay",
+                  "annual": 151.07919749999965
+                },
+                {
+                  "id": "optical:AED 2,500, 10% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Plus",
+                  "coverage": "AED 2,500, 10% co-pay",
+                  "annual": 251.79866250000006
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                }
+              ]
+            }
           },
           {
             "status": "draft",
@@ -3963,7 +4622,76 @@
                 }
               ]
             },
-            "newVersion": false
+            "newVersion": false,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 261053.43249999997
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 147630.21699999998
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 216044.21999999997
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 176436.11300000004
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 234047.90500000003
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 99020.26749999999
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 261053.43249999997
+                }
+              ]
+            }
           },
           {
             "status": "draft",
@@ -4034,7 +4762,66 @@
             "id": "OR-SME-DS2-1226-182-000019",
             "seq": 19,
             "updatedAt": "2026-12-10T09:47:15.356Z",
-            "pricing": null
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": null
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": null
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": null
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": null
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": null
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": null
+                }
+              ],
+              "finalized": []
+            }
           },
           {
             "status": "draft",
@@ -4763,10 +5550,69 @@
                 "Member type (HSB/LSB)"
               ]
             },
-            "mappingConfirmed": false
+            "mappingConfirmed": false,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 200116.82
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 113169.51199999997
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 165613.92000000004
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 135251.368
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 179415.07999999996
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 75906.37999999999
+                }
+              ],
+              "finalized": []
+            }
           },
           {
-            "status": "draft",
+            "status": "submitted",
             "createdAt": "2026-12-10T09:26:38.239Z",
             "attachments": [],
             "company": "Bender and Mccray Traders",
@@ -4805,13 +5651,355 @@
               "mode": "%",
               "value": 0
             },
-            "census": [],
-            "censusFile": null,
+            "census": [
+              {
+                "id": "csv0",
+                "employeeNo": "E001",
+                "name": "Rajesh Kumar",
+                "relation": "Employee",
+                "dob": "14-03-1984",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv1",
+                "employeeNo": "E001",
+                "name": "Priya Rajesh Kumar",
+                "relation": "Spouse",
+                "dob": "22-07-1987",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv2",
+                "employeeNo": "E001",
+                "name": "Aarav Rajesh Kumar",
+                "relation": "Son",
+                "dob": "05-11-2015",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "INDIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv3",
+                "employeeNo": "E002",
+                "name": "Ahmed Hassan Ali",
+                "relation": "Employee",
+                "dob": "09-01-1979",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "EGYPT",
+                "visaEmirate": "Abu Dhabi",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv4",
+                "employeeNo": "E002",
+                "name": "Mona Ahmed Hassan",
+                "relation": "Spouse",
+                "dob": "17-04-1983",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "EGYPT",
+                "visaEmirate": "Abu Dhabi",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv5",
+                "employeeNo": "E002",
+                "name": "Youssef Ahmed Hassan",
+                "relation": "Son",
+                "dob": "23-08-2012",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "EGYPT",
+                "visaEmirate": "Abu Dhabi",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv6",
+                "employeeNo": "E002",
+                "name": "Laila Ahmed Hassan",
+                "relation": "Daughter",
+                "dob": "30-03-2018",
+                "gender": "Female",
+                "marital": "Single",
+                "nationality": "EGYPT",
+                "visaEmirate": "Abu Dhabi",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv7",
+                "employeeNo": "E003",
+                "name": "Muhammad Bilal Khan",
+                "relation": "Employee",
+                "dob": "12-06-1990",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "PAKISTAN",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv8",
+                "employeeNo": "E003",
+                "name": "Ayesha Bilal Khan",
+                "relation": "Spouse",
+                "dob": "28-09-1993",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "PAKISTAN",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv9",
+                "employeeNo": "E003",
+                "name": "Hamza Bilal Khan",
+                "relation": "Son",
+                "dob": "14-02-2020",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "PAKISTAN",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv10",
+                "employeeNo": "E004",
+                "name": "Maria Santos Cruz",
+                "relation": "Employee",
+                "dob": "03-12-1992",
+                "gender": "Female",
+                "marital": "Single",
+                "nationality": "PHILIPPINES",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv11",
+                "employeeNo": "E005",
+                "name": "James Robert Wilson",
+                "relation": "Employee",
+                "dob": "19-10-1981",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "UNITED KINGDOM",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv12",
+                "employeeNo": "E005",
+                "name": "Emma Louise Wilson",
+                "relation": "Spouse",
+                "dob": "07-05-1984",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "UNITED KINGDOM",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv13",
+                "employeeNo": "E005",
+                "name": "Oliver James Wilson",
+                "relation": "Son",
+                "dob": "11-07-2014",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "UNITED KINGDOM",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv14",
+                "employeeNo": "E006",
+                "name": "Fatima Al Zahra",
+                "relation": "Employee",
+                "dob": "25-02-1995",
+                "gender": "Female",
+                "marital": "Single",
+                "nationality": "JORDAN",
+                "visaEmirate": "Abu Dhabi",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv15",
+                "employeeNo": "E007",
+                "name": "Suresh Babu Nair",
+                "relation": "Employee",
+                "dob": "16-08-1976",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Ajman",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv16",
+                "employeeNo": "E007",
+                "name": "Lakshmi Suresh Nair",
+                "relation": "Spouse",
+                "dob": "02-01-1980",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Ajman",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv17",
+                "employeeNo": "E008",
+                "name": "Omar Khalid Mansour",
+                "relation": "Employee",
+                "dob": "21-04-1988",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "SYRIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv18",
+                "employeeNo": "E008",
+                "name": "Rana Omar Mansour",
+                "relation": "Spouse",
+                "dob": "13-10-1991",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "SYRIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv19",
+                "employeeNo": "E008",
+                "name": "Karim Omar Mansour",
+                "relation": "Son",
+                "dob": "08-06-2019",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "SYRIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv20",
+                "employeeNo": "E009",
+                "name": "Kamal Hossain",
+                "relation": "Employee",
+                "dob": "30-11-1985",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "BANGLADESH",
+                "visaEmirate": "Ras Al Khaimah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv21",
+                "employeeNo": "E010",
+                "name": "Chen Wei Lin",
+                "relation": "Employee",
+                "dob": "04-09-1989",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "CHINA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              },
+              {
+                "id": "csv22",
+                "employeeNo": "E011",
+                "name": "Grace Wanjiru Mwangi",
+                "relation": "Employee",
+                "dob": "18-05-1994",
+                "gender": "Female",
+                "marital": "Married",
+                "nationality": "KENYA",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv23",
+                "employeeNo": "E011",
+                "name": "Daniel Otieno Mwangi",
+                "relation": "Spouse",
+                "dob": "27-12-1990",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "KENYA",
+                "visaEmirate": "Sharjah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv24",
+                "employeeNo": "E012",
+                "name": "Nimal Perera",
+                "relation": "Employee",
+                "dob": "10-03-1982",
+                "gender": "Male",
+                "marital": "Single",
+                "nationality": "SRI LANKA",
+                "visaEmirate": "Fujairah",
+                "category": "A",
+                "memberType": "LSB"
+              },
+              {
+                "id": "csv25",
+                "employeeNo": "E013",
+                "name": "Sara Abdullah Al Mazrouei",
+                "relation": "Employee",
+                "dob": "15-07-1997",
+                "gender": "Female",
+                "marital": "Single",
+                "nationality": "UNITED ARAB EMIRATES",
+                "visaEmirate": "Abu Dhabi",
+                "category": "A",
+                "memberType": "HSB"
+              }
+            ],
+            "censusFile": {
+              "name": "census-template.csv",
+              "size": 2174
+            },
             "categories": [
               {
                 "letter": "A",
                 "emirate": "Dubai",
-                "planId": "",
+                "planId": "nc-rn2",
                 "benefits": {
                   "deductible": "20% max AED 50",
                   "drugsLimit": "AED 10,000",
@@ -4826,17 +6014,725 @@
               }
             ],
             "notes": "",
-            "declaration": false,
-            "step": 2,
-            "maxStep": 2,
+            "declaration": true,
+            "step": 5,
+            "maxStep": 5,
             "productGroup": "pg-nextcare",
             "emirate": "Dubai",
-            "estMembers": 0,
+            "estMembers": 26,
             "id": "OR-SME-DS2-1226-182-000017",
             "seq": 17,
-            "updatedAt": "2026-12-10T09:30:37.507Z",
-            "pricing": null,
-            "mappingConfirmed": false
+            "updatedAt": "2026-12-10T20:47:00.122Z",
+            "pricing": {
+              "members": 26,
+              "categories": [
+                {
+                  "letter": "A",
+                  "plan": {
+                    "id": "nc-rn2",
+                    "tpa": "nextcare",
+                    "name": "Plan3 RN2",
+                    "tier": "Basic",
+                    "network": "Nextcare RN2 (clinics only for OP)",
+                    "emirates": [
+                      "Dubai",
+                      "Northern Emirates"
+                    ],
+                    "aal": 500000,
+                    "scope": "UAE only",
+                    "room": "Semi-private",
+                    "opDeductible": "20% max AED 100",
+                    "factor": 0.82
+                  },
+                  "emirate": "Dubai",
+                  "members": 26,
+                  "base": 130059.83099999996,
+                  "loadings": 0,
+                  "premium": 130059.83099999996,
+                  "load": 0,
+                  "hsb": 16,
+                  "lsb": 10
+                }
+              ],
+              "premium": 130059.83099999996,
+              "icpFee": 962,
+              "vat": 6551.091549999998,
+              "total": 137572.92254999996,
+              "monthly": 11464.410212499997,
+              "factors": {
+                "groupSize": 1,
+                "industry": 0.97,
+                "mafAll": false
+              },
+              "mafCount": 0,
+              "memberRows": [
+                {
+                  "id": "csv0",
+                  "employeeNo": "E001",
+                  "name": "Rajesh Kumar",
+                  "relation": "Employee",
+                  "dob": "14-03-1984",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "INDIA",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 42,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 4931.48,
+                  "premium": 4931.48,
+                  "maf": false
+                },
+                {
+                  "id": "csv1",
+                  "employeeNo": "E001",
+                  "name": "Priya Rajesh Kumar",
+                  "relation": "Spouse",
+                  "dob": "22-07-1987",
+                  "gender": "Female",
+                  "marital": "Married",
+                  "nationality": "INDIA",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 39,
+                  "band": "36-45",
+                  "cls": "Married Female",
+                  "role": "Dependant",
+                  "rate": 7150.645999999999,
+                  "premium": 7150.645999999999,
+                  "maf": false
+                },
+                {
+                  "id": "csv2",
+                  "employeeNo": "E001",
+                  "name": "Aarav Rajesh Kumar",
+                  "relation": "Son",
+                  "dob": "05-11-2015",
+                  "gender": "Male",
+                  "marital": "Single",
+                  "nationality": "INDIA",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 11,
+                  "band": "0-17",
+                  "cls": "Male",
+                  "role": "Dependant",
+                  "rate": 2545.2799999999997,
+                  "premium": 2545.2799999999997,
+                  "maf": false
+                },
+                {
+                  "id": "csv3",
+                  "employeeNo": "E002",
+                  "name": "Ahmed Hassan Ali",
+                  "relation": "Employee",
+                  "dob": "09-01-1979",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "EGYPT",
+                  "visaEmirate": "Abu Dhabi",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 47,
+                  "band": "46-55",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 7079.0599999999995,
+                  "premium": 7079.0599999999995,
+                  "maf": false
+                },
+                {
+                  "id": "csv4",
+                  "employeeNo": "E002",
+                  "name": "Mona Ahmed Hassan",
+                  "relation": "Spouse",
+                  "dob": "17-04-1983",
+                  "gender": "Female",
+                  "marital": "Married",
+                  "nationality": "EGYPT",
+                  "visaEmirate": "Abu Dhabi",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 43,
+                  "band": "36-45",
+                  "cls": "Married Female",
+                  "role": "Dependant",
+                  "rate": 7150.645999999999,
+                  "premium": 7150.645999999999,
+                  "maf": false
+                },
+                {
+                  "id": "csv5",
+                  "employeeNo": "E002",
+                  "name": "Youssef Ahmed Hassan",
+                  "relation": "Son",
+                  "dob": "23-08-2012",
+                  "gender": "Male",
+                  "marital": "Single",
+                  "nationality": "EGYPT",
+                  "visaEmirate": "Abu Dhabi",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 14,
+                  "band": "0-17",
+                  "cls": "Male",
+                  "role": "Dependant",
+                  "rate": 2545.2799999999997,
+                  "premium": 2545.2799999999997,
+                  "maf": false
+                },
+                {
+                  "id": "csv6",
+                  "employeeNo": "E002",
+                  "name": "Laila Ahmed Hassan",
+                  "relation": "Daughter",
+                  "dob": "30-03-2018",
+                  "gender": "Female",
+                  "marital": "Single",
+                  "nationality": "EGYPT",
+                  "visaEmirate": "Abu Dhabi",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 8,
+                  "band": "0-17",
+                  "cls": "Single Female",
+                  "role": "Dependant",
+                  "rate": 2799.808,
+                  "premium": 2799.808,
+                  "maf": false
+                },
+                {
+                  "id": "csv7",
+                  "employeeNo": "E003",
+                  "name": "Muhammad Bilal Khan",
+                  "relation": "Employee",
+                  "dob": "12-06-1990",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "PAKISTAN",
+                  "visaEmirate": "Sharjah",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 36,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 4931.48,
+                  "premium": 4931.48,
+                  "maf": false
+                },
+                {
+                  "id": "csv8",
+                  "employeeNo": "E003",
+                  "name": "Ayesha Bilal Khan",
+                  "relation": "Spouse",
+                  "dob": "28-09-1993",
+                  "gender": "Female",
+                  "marital": "Married",
+                  "nationality": "PAKISTAN",
+                  "visaEmirate": "Sharjah",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 33,
+                  "band": "18-35",
+                  "cls": "Married Female",
+                  "role": "Dependant",
+                  "rate": 5535.9839999999995,
+                  "premium": 5535.9839999999995,
+                  "maf": false
+                },
+                {
+                  "id": "csv9",
+                  "employeeNo": "E003",
+                  "name": "Hamza Bilal Khan",
+                  "relation": "Son",
+                  "dob": "14-02-2020",
+                  "gender": "Male",
+                  "marital": "Single",
+                  "nationality": "PAKISTAN",
+                  "visaEmirate": "Sharjah",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 6,
+                  "band": "0-17",
+                  "cls": "Male",
+                  "role": "Dependant",
+                  "rate": 2545.2799999999997,
+                  "premium": 2545.2799999999997,
+                  "maf": false
+                },
+                {
+                  "id": "csv10",
+                  "employeeNo": "E004",
+                  "name": "Maria Santos Cruz",
+                  "relation": "Employee",
+                  "dob": "03-12-1992",
+                  "gender": "Female",
+                  "marital": "Single",
+                  "nationality": "PHILIPPINES",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 34,
+                  "band": "18-35",
+                  "cls": "Single Female",
+                  "role": "Employee",
+                  "rate": 4199.7119999999995,
+                  "premium": 4199.7119999999995,
+                  "maf": false
+                },
+                {
+                  "id": "csv11",
+                  "employeeNo": "E005",
+                  "name": "James Robert Wilson",
+                  "relation": "Employee",
+                  "dob": "19-10-1981",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "UNITED KINGDOM",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 45,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 4931.48,
+                  "premium": 4931.48,
+                  "maf": false
+                },
+                {
+                  "id": "csv12",
+                  "employeeNo": "E005",
+                  "name": "Emma Louise Wilson",
+                  "relation": "Spouse",
+                  "dob": "07-05-1984",
+                  "gender": "Female",
+                  "marital": "Married",
+                  "nationality": "UNITED KINGDOM",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 42,
+                  "band": "36-45",
+                  "cls": "Married Female",
+                  "role": "Dependant",
+                  "rate": 7150.645999999999,
+                  "premium": 7150.645999999999,
+                  "maf": false
+                },
+                {
+                  "id": "csv13",
+                  "employeeNo": "E005",
+                  "name": "Oliver James Wilson",
+                  "relation": "Son",
+                  "dob": "11-07-2014",
+                  "gender": "Male",
+                  "marital": "Single",
+                  "nationality": "UNITED KINGDOM",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 12,
+                  "band": "0-17",
+                  "cls": "Male",
+                  "role": "Dependant",
+                  "rate": 2545.2799999999997,
+                  "premium": 2545.2799999999997,
+                  "maf": false
+                },
+                {
+                  "id": "csv14",
+                  "employeeNo": "E006",
+                  "name": "Fatima Al Zahra",
+                  "relation": "Employee",
+                  "dob": "25-02-1995",
+                  "gender": "Female",
+                  "marital": "Single",
+                  "nationality": "JORDAN",
+                  "visaEmirate": "Abu Dhabi",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 31,
+                  "band": "18-35",
+                  "cls": "Single Female",
+                  "role": "Employee",
+                  "rate": 4199.7119999999995,
+                  "premium": 4199.7119999999995,
+                  "maf": false
+                },
+                {
+                  "id": "csv15",
+                  "employeeNo": "E007",
+                  "name": "Suresh Babu Nair",
+                  "relation": "Employee",
+                  "dob": "16-08-1976",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "INDIA",
+                  "visaEmirate": "Ajman",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 50,
+                  "band": "46-55",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 7079.0599999999995,
+                  "premium": 7079.0599999999995,
+                  "maf": false
+                },
+                {
+                  "id": "csv16",
+                  "employeeNo": "E007",
+                  "name": "Lakshmi Suresh Nair",
+                  "relation": "Spouse",
+                  "dob": "02-01-1980",
+                  "gender": "Female",
+                  "marital": "Married",
+                  "nationality": "INDIA",
+                  "visaEmirate": "Ajman",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 46,
+                  "band": "46-55",
+                  "cls": "Married Female",
+                  "role": "Dependant",
+                  "rate": 10264.636999999999,
+                  "premium": 10264.636999999999,
+                  "maf": false
+                },
+                {
+                  "id": "csv17",
+                  "employeeNo": "E008",
+                  "name": "Omar Khalid Mansour",
+                  "relation": "Employee",
+                  "dob": "21-04-1988",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "SYRIA",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 38,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 4931.48,
+                  "premium": 4931.48,
+                  "maf": false
+                },
+                {
+                  "id": "csv18",
+                  "employeeNo": "E008",
+                  "name": "Rana Omar Mansour",
+                  "relation": "Spouse",
+                  "dob": "13-10-1991",
+                  "gender": "Female",
+                  "marital": "Married",
+                  "nationality": "SYRIA",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 35,
+                  "band": "18-35",
+                  "cls": "Married Female",
+                  "role": "Dependant",
+                  "rate": 5535.9839999999995,
+                  "premium": 5535.9839999999995,
+                  "maf": false
+                },
+                {
+                  "id": "csv19",
+                  "employeeNo": "E008",
+                  "name": "Karim Omar Mansour",
+                  "relation": "Son",
+                  "dob": "08-06-2019",
+                  "gender": "Male",
+                  "marital": "Single",
+                  "nationality": "SYRIA",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 7,
+                  "band": "0-17",
+                  "cls": "Male",
+                  "role": "Dependant",
+                  "rate": 2545.2799999999997,
+                  "premium": 2545.2799999999997,
+                  "maf": false
+                },
+                {
+                  "id": "csv20",
+                  "employeeNo": "E009",
+                  "name": "Kamal Hossain",
+                  "relation": "Employee",
+                  "dob": "30-11-1985",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "BANGLADESH",
+                  "visaEmirate": "Ras Al Khaimah",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 41,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 4931.48,
+                  "premium": 4931.48,
+                  "maf": false
+                },
+                {
+                  "id": "csv21",
+                  "employeeNo": "E010",
+                  "name": "Chen Wei Lin",
+                  "relation": "Employee",
+                  "dob": "04-09-1989",
+                  "gender": "Male",
+                  "marital": "Single",
+                  "nationality": "CHINA",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 37,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 4931.48,
+                  "premium": 4931.48,
+                  "maf": false
+                },
+                {
+                  "id": "csv22",
+                  "employeeNo": "E011",
+                  "name": "Grace Wanjiru Mwangi",
+                  "relation": "Employee",
+                  "dob": "18-05-1994",
+                  "gender": "Female",
+                  "marital": "Married",
+                  "nationality": "KENYA",
+                  "visaEmirate": "Sharjah",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 32,
+                  "band": "18-35",
+                  "cls": "Married Female",
+                  "role": "Employee",
+                  "rate": 5535.9839999999995,
+                  "premium": 5535.9839999999995,
+                  "maf": false
+                },
+                {
+                  "id": "csv23",
+                  "employeeNo": "E011",
+                  "name": "Daniel Otieno Mwangi",
+                  "relation": "Spouse",
+                  "dob": "27-12-1990",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "KENYA",
+                  "visaEmirate": "Sharjah",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 36,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Dependant",
+                  "rate": 4931.48,
+                  "premium": 4931.48,
+                  "maf": false
+                },
+                {
+                  "id": "csv24",
+                  "employeeNo": "E012",
+                  "name": "Nimal Perera",
+                  "relation": "Employee",
+                  "dob": "10-03-1982",
+                  "gender": "Male",
+                  "marital": "Single",
+                  "nationality": "SRI LANKA",
+                  "visaEmirate": "Fujairah",
+                  "category": "A",
+                  "memberType": "LSB",
+                  "age": 44,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 4931.48,
+                  "premium": 4931.48,
+                  "maf": false
+                },
+                {
+                  "id": "csv25",
+                  "employeeNo": "E013",
+                  "name": "Sara Abdullah Al Mazrouei",
+                  "relation": "Employee",
+                  "dob": "15-07-1997",
+                  "gender": "Female",
+                  "marital": "Single",
+                  "nationality": "UNITED ARAB EMIRATES",
+                  "visaEmirate": "Abu Dhabi",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 29,
+                  "band": "18-35",
+                  "cls": "Single Female",
+                  "role": "Employee",
+                  "rate": 4199.7119999999995,
+                  "premium": 4199.7119999999995,
+                  "maf": false
+                }
+              ],
+              "rateTable": {
+                "36-45": {
+                  "Employee · Male": {
+                    "count": 7,
+                    "premium": 34520.36
+                  },
+                  "Dependant · Married Female": {
+                    "count": 3,
+                    "premium": 21451.937999999995
+                  },
+                  "Dependant · Male": {
+                    "count": 1,
+                    "premium": 4931.48
+                  }
+                },
+                "0-17": {
+                  "Dependant · Male": {
+                    "count": 5,
+                    "premium": 12726.399999999998
+                  },
+                  "Dependant · Single Female": {
+                    "count": 1,
+                    "premium": 2799.808
+                  }
+                },
+                "46-55": {
+                  "Employee · Male": {
+                    "count": 2,
+                    "premium": 14158.119999999999
+                  },
+                  "Dependant · Married Female": {
+                    "count": 1,
+                    "premium": 10264.636999999999
+                  }
+                },
+                "18-35": {
+                  "Dependant · Married Female": {
+                    "count": 2,
+                    "premium": 11071.967999999999
+                  },
+                  "Employee · Single Female": {
+                    "count": 3,
+                    "premium": 12599.135999999999
+                  },
+                  "Employee · Married Female": {
+                    "count": 1,
+                    "premium": 5535.9839999999995
+                  }
+                }
+              },
+              "commission": [
+                {
+                  "letter": "A",
+                  "hsb": 0.56,
+                  "lsb": 0.28
+                }
+              ]
+            },
+            "newVersion": false,
+            "generatedAt": "2026-12-10T20:47:00.122Z",
+            "validUntil": "2027-01-09T20:47:00.122Z",
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 229983.84749999995
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 130059.83099999996
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 190331.45999999996
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 155437.359
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 206192.41500000004
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 87235.25249999999
+                },
+                {
+                  "id": "optical:AED 1,500, 20% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Standard",
+                  "coverage": "AED 1,500, 20% co-pay",
+                  "annual": 2048.442338250002
+                },
+                {
+                  "id": "optical:AED 2,500, 10% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Plus",
+                  "coverage": "AED 2,500, 10% co-pay",
+                  "annual": 3414.070563750003
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 130059.83099999996
+                }
+              ]
+            }
           },
           {
             "status": "submitted",
@@ -5007,7 +6903,76 @@
             },
             "newVersion": false,
             "generatedAt": "2026-12-10T12:39:54.647Z",
-            "validUntil": "2027-01-09T12:39:54.647Z"
+            "validUntil": "2027-01-09T12:39:54.647Z",
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 5424.628
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 7938.4800000000005
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 6483.092000000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 8600.02
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 3638.4700000000007
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                }
+              ]
+            }
           },
           {
             "id": "OR-SME-DS2-1226-182-000003",
@@ -6056,6 +8021,170 @@
                   "lsb": 0.05
                 }
               ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 189043.75
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 106907.5
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 156450
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 127767.49999999999
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 169487.5
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 71706.25
+                },
+                {
+                  "id": "dental:AED 500, 30% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Essential",
+                  "coverage": "AED 500, 30% co-pay",
+                  "annual": 3969.9187500000003
+                },
+                {
+                  "id": "dental:AED 2,000, 20% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Plus",
+                  "coverage": "AED 2,000, 20% co-pay",
+                  "annual": 7939.837500000001
+                },
+                {
+                  "id": "dental:AED 5,000, 10% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Premium",
+                  "coverage": "AED 5,000, 10% co-pay",
+                  "annual": 13894.715625
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 84433.5
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 47748.6
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 69876
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 57065.4
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 75699
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 32026.500000000004
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 196605.5
+                },
+                {
+                  "id": "dental:AED 2,000, 20% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Plus",
+                  "coverage": "AED 2,000, 20% co-pay",
+                  "annual": 7939.837500000001
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 47748.6
+                }
+              ]
             }
           },
           {
@@ -7076,7 +9205,76 @@
             },
             "declaration": false,
             "maxStep": 3,
-            "newVersion": false
+            "newVersion": false,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 269127.25
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 152196.09999999998
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 222726
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 181892.90000000002
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 241286.5
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 102082.75
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 181892.90000000002
+                }
+              ]
+            }
           },
           {
             "id": "OR-SME-DS2-1226-182-000009",
@@ -7480,13 +9678,13 @@
             "previousInsurer": "",
             "commissionPct": 10,
             "salesAgent": "",
-            "status": "in_progress",
-            "step": 3,
+            "status": "submitted",
+            "step": 5,
             "version": 2,
             "createdAt": "2026-12-04T19:00:00.000Z",
-            "updatedAt": "2026-12-10T13:05:24.312Z",
+            "updatedAt": "2026-12-10T20:50:56.821Z",
             "generatedAt": "2026-12-07T19:00:00.000Z",
-            "validUntil": "2027-01-06T19:00:00.000Z",
+            "validUntil": "2027-01-09T20:50:56.821Z",
             "maf": null,
             "notes": "",
             "attachments": [
@@ -7518,10 +9716,155 @@
               "name": "census-template.csv",
               "size": 2174
             },
-            "declaration": false,
+            "declaration": true,
             "maxStep": 5,
             "newVersion": true,
-            "versionBumped": true
+            "versionBumped": true,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 173006.75
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 97838.3
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 143178
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 116928.7
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 155109.5
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 65623.25
+                },
+                {
+                  "id": "optical:AED 1,500, 20% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Standard",
+                  "coverage": "AED 1,500, 20% co-pay",
+                  "annual": null
+                },
+                {
+                  "id": "optical:AED 2,500, 10% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Plus",
+                  "coverage": "AED 2,500, 10% co-pay",
+                  "annual": null
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 64090
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 36244
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 53040
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 43316
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 57460
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 24310.000000000004
+                },
+                {
+                  "id": "optical:AED 1,500, 20% co-pay",
+                  "category": "B",
+                  "line": "Optical",
+                  "name": "Optical Standard",
+                  "coverage": "AED 1,500, 20% co-pay",
+                  "annual": null
+                },
+                {
+                  "id": "optical:AED 2,500, 10% co-pay",
+                  "category": "B",
+                  "line": "Optical",
+                  "name": "Optical Plus",
+                  "coverage": "AED 2,500, 10% co-pay",
+                  "annual": null
+                }
+              ],
+              "finalized": []
+            }
           },
           {
             "id": "OR-SME-DS2-1126-182-000005",
@@ -7530,7 +9873,12 @@
             "tradeLicence": "DED-895565",
             "industry": "Hotels & Hospitality",
             "emirate": "Dubai",
-            "address": "Khalifa City, Abu Dhabi",
+            "address": {
+              "line": "",
+              "area": "Khalifa City, Abu Dhabi",
+              "emirate": "Dubai",
+              "poBox": ""
+            },
             "contact": {
               "name": "Mona Fawzi",
               "title": "HR Manager",
@@ -8414,13 +10762,13 @@
             "previousInsurer": "Sukoon Insurance",
             "commissionPct": 10,
             "salesAgent": "Rashid (SA-014)",
-            "status": "quoted",
+            "status": "submitted",
             "step": 5,
-            "version": 3,
+            "version": 4,
             "createdAt": "2026-11-28T19:00:00.000Z",
-            "updatedAt": "2026-12-07T09:13:20.151Z",
+            "updatedAt": "2026-12-10T20:58:40.637Z",
             "generatedAt": "2026-12-01T19:00:00.000Z",
-            "validUntil": "2026-12-31T19:00:00.000Z",
+            "validUntil": "2027-01-09T20:58:40.637Z",
             "maf": null,
             "notes": "",
             "attachments": [
@@ -9877,7 +12225,157 @@
                   "lsb": 0.05
                 }
               ]
-            }
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 396864.6375
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 224433.79499999998
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 328439.7
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 268225.75499999995
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 355809.675
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 150534.8625
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 178041.875
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 100685.74999999997
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 147345.00000000003
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 120331.74999999997
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 159623.75000000003
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 67533.12499999999
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 355809.675
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 67533.12499999999
+                }
+              ]
+            },
+            "licenceExpiry": null,
+            "website": "",
+            "regEmirate": "Dubai",
+            "totalEmployees": 33,
+            "eligibleEmployees": 33,
+            "lines": [
+              "Medical"
+            ],
+            "previousPolicyEnd": null,
+            "dependantContribution": {
+              "mode": "%",
+              "value": 0
+            },
+            "censusFile": null,
+            "declaration": true,
+            "maxStep": 5,
+            "newVersion": true,
+            "versionBumped": true
           },
           {
             "id": "OR-SME-DS2-1126-182-000006",
@@ -11225,7 +13723,49 @@
             "declaration": false,
             "maxStep": 4,
             "newVersion": true,
-            "versionBumped": true
+            "versionBumped": true,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 338840.1963
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 280419.4728000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 303787.7622
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 318509.784522
+                }
+              ]
+            }
           },
           {
             "id": "OR-SME-DS2-1126-182-000002",
@@ -16401,6 +18941,138 @@
                   "lsb": 0.05
                 }
               ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 317580.55874999985
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 179597.2815
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 262825.29000000004
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 214640.65349999993
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 284727.3975000001
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 120461.59125000003
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 600882.03
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 339809.148
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 497281.6799999999
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 406113.37200000003
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 538721.8200000002
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 227920.7700000001
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 262825.29000000004
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 406113.37200000003
+                }
+              ]
             }
           },
           {
@@ -19502,6 +22174,192 @@
                   "lsb": 0.05
                 }
               ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 284751.1522499999
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 161031.6861
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 235656.12600000002
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 192452.5029000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 255294.13650000008
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 108009.05774999999
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 316472.91099999996
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 178970.88759999996
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 261908.61600000007
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 213892.03640000007
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 283734.33400000003
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 120041.449
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "C",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 270528.12312999996
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "C",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 152988.31790800003
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "C",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 182839.697012
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "C",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 242542.45522000006
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "C",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 102614.11567000006
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 255294.13650000008
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 120041.449
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "C",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 102614.11567000006
+                }
+              ]
             }
           },
           {
@@ -20199,6 +23057,75 @@
                   "letter": "A",
                   "hsb": 0.1,
                   "lsb": 0.05
+                }
+              ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 186822.35
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 105651.26
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 154611.6
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 126266.14000000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 167495.9
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 70863.65000000001
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 105651.26
                 }
               ]
             }
@@ -21306,6 +24233,75 @@
                   "lsb": 0.05
                 }
               ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 285809.5
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 161630.19999999998
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 236532
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 193167.80000000002
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 256243
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 108410.5
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 108410.5
+                }
+              ]
             }
           },
           {
@@ -21853,6 +24849,75 @@
                   "letter": "A",
                   "hsb": 0.1,
                   "lsb": 0.05
+                }
+              ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 121251.9
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 68570.04
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 100346.4
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 81949.56
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 108708.6
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 45992.100000000006
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 81949.56
                 }
               ]
             }
@@ -23082,6 +26147,129 @@
                   "letter": "B",
                   "hsb": 0.1,
                   "lsb": 0.05
+                }
+              ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 142912
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 80819.2
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 118272
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 96588.8
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 128128
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 54208
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 166056.32000000004
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 93907.71200000001
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 112231.168
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 148878.08000000002
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 62986.88000000001
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 80819.2
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 93907.71200000001
                 }
               ]
             }
@@ -24904,6 +28092,138 @@
                   "lsb": 0.05
                 }
               ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 180982.62
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 102348.792
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 149778.72
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 122319.288
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 162260.28
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 68648.58
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 346176.48
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 195768.76800000004
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 286490.88
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 233967.55200000005
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 310365.12
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 131308.32
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 180982.62
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 195768.76800000004
+                }
+              ]
             }
           },
           {
@@ -25732,6 +29052,75 @@
                   "lsb": 0.05
                 }
               ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 194118.75
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 109777.49999999999
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 160650
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 131197.5
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 174037.5
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 73631.25
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 131197.5
+                }
+              ]
             }
           },
           {
@@ -25741,7 +29130,12 @@
             "tradeLicence": "DED-923582",
             "industry": "Construction",
             "emirate": "Dubai",
-            "address": "Jumeirah Lake Towers, Dubai",
+            "address": {
+              "line": "",
+              "area": "Jumeirah Lake Towers, Dubai",
+              "emirate": "Dubai",
+              "poBox": ""
+            },
             "contact": {
               "name": "Leena Joseph",
               "title": "HR Manager",
@@ -26115,13 +29509,13 @@
             "previousInsurer": "",
             "commissionPct": 10,
             "salesAgent": "Rashid (SA-014)",
-            "status": "in_progress",
-            "step": 4,
+            "status": "submitted",
+            "step": 5,
             "version": 3,
             "createdAt": "2026-11-10T19:00:00.000Z",
-            "updatedAt": "2026-11-26T09:13:20.161Z",
+            "updatedAt": "2026-12-10T21:06:06.986Z",
             "generatedAt": "2026-11-13T19:00:00.000Z",
-            "validUntil": "2026-12-13T19:00:00.000Z",
+            "validUntil": "2027-01-09T21:06:06.986Z",
             "maf": null,
             "notes": "",
             "attachments": [
@@ -26764,7 +30158,94 @@
                   "lsb": 0.05
                 }
               ]
-            }
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 292790.81499999994
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 165578.25400000002
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 242309.63999999998
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 197886.206
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 262502.11000000004
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 111058.58500000004
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 262502.11000000004
+                }
+              ]
+            },
+            "licenceExpiry": null,
+            "website": "",
+            "regEmirate": "Dubai",
+            "totalEmployees": 15,
+            "eligibleEmployees": 15,
+            "lines": [
+              "Medical"
+            ],
+            "previousPolicyEnd": null,
+            "dependantContribution": {
+              "mode": "%",
+              "value": 0
+            },
+            "censusFile": null,
+            "declaration": true,
+            "maxStep": 5,
+            "newVersion": false,
+            "versionBumped": false
           },
           {
             "id": "OR-SME-DS2-1126-182-000015",
@@ -27990,6 +31471,138 @@
                   "lsb": 0.05
                 }
               ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 161950.5
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 91585.8
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 134028
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 109456.20000000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 145197
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 61429.5
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 158499.5
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 89634.20000000001
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 131172
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 107123.79999999999
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 142103
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 60120.5
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 145197
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 60120.5
+                }
+              ]
             }
           }
         ],
@@ -28057,9 +31670,61 @@
               "text": "Quote submitted to underwriting",
               "at": "2026-12-10T12:39:54.647Z"
             }
+          ],
+          "OR-SME-DS2-1226-182-000017": [
+            {
+              "id": "ev1796935620123",
+              "author": "system",
+              "event": true,
+              "text": "Quote submitted to underwriting",
+              "at": "2026-12-10T20:47:00.123Z"
+            }
+          ],
+          "OR-SME-DS2-1226-182-000009": [
+            {
+              "id": "ev1796935856821",
+              "author": "system",
+              "event": true,
+              "text": "Quote submitted to underwriting",
+              "at": "2026-12-10T20:50:56.821Z"
+            }
+          ],
+          "OR-SME-DS2-1126-182-000005": [
+            {
+              "id": "ev1796936320637",
+              "author": "system",
+              "event": true,
+              "text": "Quote submitted to underwriting",
+              "at": "2026-12-10T20:58:40.637Z"
+            }
+          ],
+          "OR-SME-DS2-1126-182-000014": [
+            {
+              "id": "ev1796936766987",
+              "author": "system",
+              "event": true,
+              "text": "Quote submitted to underwriting",
+              "at": "2026-12-10T21:06:06.987Z"
+            }
           ]
         },
         "audit": [
+          {
+            "id": "a17969350891200.7137736177904265",
+            "at": "2026-12-10T20:38:09.120Z",
+            "actor": "Muhammad Ali",
+            "role": "broker",
+            "ai": true,
+            "action": "Applied 6 census fixes"
+          },
+          {
+            "id": "a17969342954010.28589704713087627",
+            "at": "2026-12-10T20:24:55.401Z",
+            "actor": "Muhammad Ali",
+            "role": "broker",
+            "ai": true,
+            "action": "Applied 6 census fixes"
+          },
           {
             "id": "a17969078406750.8519868247070767",
             "at": "2026-12-10T13:04:00.676Z",

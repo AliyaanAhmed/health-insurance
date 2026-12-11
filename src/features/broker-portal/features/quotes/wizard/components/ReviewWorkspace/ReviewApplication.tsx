@@ -184,7 +184,7 @@ export function ReviewApplication({
     <section className="review-application" aria-labelledby={`${id}-heading`}>
       <header className="review-section-heading">
         <div>
-          <h2 id={`${id}-heading`} className="review-heading-icon">
+          <h2 id={`${id}-heading`} className="review-heading-icon text-h3">
             <span className="review-icon">
               <ClipboardListIcon aria-hidden />
             </span>
@@ -201,7 +201,7 @@ export function ReviewApplication({
         </Button>
       </header>
       {sections.map(({ id: sectionId, icon: Icon, title, summary, body, step }) => (
-        <section key={sectionId} className="review-card review-detail">
+        <section key={sectionId} className="wf-card review-detail">
           <header>
             <button
               type="button"
@@ -221,7 +221,7 @@ export function ReviewApplication({
                 <Icon aria-hidden />
               </span>
               <span className="review-detail-label">
-                <strong>{title}</strong>
+                <strong className="text-body font-semibold text-ink">{title}</strong>
                 {summary && <small>{summary}</small>}
               </span>
               <ChevronDownIcon className="review-chevron" aria-hidden />

@@ -19,10 +19,12 @@ import { useBlocker, useLocation, useNavigate, useNavigationType, useParams, use
 import { readQuotePrefill } from '../../../model/quotePrefill'
 import { useToast } from '../../../components/ui/ToastProvider'
 import { calculatePricing } from '../../../model/pricing'
+import { calculateQuotePricing, hasFinalizedMedicalPlans } from '../../../model/quotePlans'
 import { EmptyState } from '../../../components/ui/Feedback'
 import { Button } from '../../../components/ui/Button'
 import { CensusStep } from './CensusStep'
 import { PlanStep } from './PlanStep'
+import type { UploadedPlan } from '../../plans/model/customPlan'
 import { PlanComparisonPage } from './components/PlanComparison/PlanComparisonPage'
 import { PricingStep } from './PricingStep'
 import { ReviewStep } from './ReviewStep'
@@ -44,7 +46,6 @@ import censusWorkspaceStyles from './components/CensusWorkspace/styles/census-wo
 import {
   BuildingComplexIcon,
   CalendarDaysIcon,
-  FileTextIcon,
   LayersIcon,
   SaveIcon,
   ShieldCheckIcon,
@@ -117,12 +118,19 @@ function canContinue(e: number, t: QuoteDraft) {
     : e === 1
       ? t.census.length > 0 && validateCensus(t.census, t.categoryCount).blocking === 0
       : e === 2
-        ? t.categories.every((r) => r.planId)
+        ? hasFinalizedMedicalPlans(t.categories)
         : e === 3
           ? true
           : t.declaration
 }
 export function QuoteWizardPage() {
+  const { id } = useParams()
+  const { activeUserEmail, quoteStorageReady } = useBroker()
+  if (!quoteStorageReady) return <p role="status">{id ? 'Loading saved quote…' : 'Loading quote workspace…'}</p>
+  return <QuoteWizard key={JSON.stringify([activeUserEmail, id])} />
+}
+
+function QuoteWizard() {
   const [planRecommendationsTarget, setPlanRecommendationsTarget] = React.useState<HTMLDivElement | null>(null)
   const comparisonOpenedHere = React.useRef(false)
   const { id } = useParams()
@@ -170,7 +178,8 @@ export function QuoteWizardPage() {
         endDate: addDays(addYears(startDate, 1), -1),
       }
     }
-    const L = savedQuote.status === 'draft' ? (savedQuote.step ?? 1) : 4
+    const editableDraft = savedQuote.status === 'draft' || savedQuote.status === 'in_progress'
+    const L = editableDraft ? Math.min(5, Math.max(1, savedQuote.step ?? 1)) : 4
     const J =
       typeof savedQuote.address == 'string'
         ? { line: '', area: savedQuote.address, emirate: savedQuote.emirate ?? 'Dubai', poBox: '' }
@@ -199,7 +208,8 @@ export function QuoteWizardPage() {
       address: J,
       maxStep: Math.max(savedQuote.maxStep ?? 1, L),
       step: L,
-      newVersion: savedQuote.status !== 'draft',
+      newVersion: !editableDraft,
+      versionBumped: false,
     }
   })
   const [step, setStep] = React.useState(() =>
@@ -284,7 +294,7 @@ export function QuoteWizardPage() {
       }
       return We
     },
-    [saveQuote, notify],
+    [activeDraftKey, saveQuote, notify],
   )
   React.useEffect(() => {
     if (!dirty) return
@@ -300,7 +310,7 @@ export function QuoteWizardPage() {
       dirty && !canLeave.current && currentLocation.pathname !== nextLocation.pathname,
   )
   const pricing = React.useMemo(
-    () => (draft.census.length ? calculatePricing(draft, draft.census) : null),
+    () => calculateQuotePricing(draft),
     [draft],
   )
   useAssistantContext({ page: 'wizard', draft: draft, pricing: pricing }, [draft, pricing])
@@ -315,9 +325,24 @@ export function QuoteWizardPage() {
             : 'error'
           : 'upcoming',
   }))
-  const goToStep = (L: number) => {
-    setStep(L)
-    editDraft((J) => ({ ...J, step: L + 1, maxStep: Math.max(J.maxStep, L + 1) }))
+  const goToStep = (requestedStep: number) => {
+    if (requestedStep === step) return
+    const blockingStep = requestedStep > step
+      ? wizardSteps.findIndex((_, index) => index >= step && index < requestedStep && !canContinue(index, draft))
+      : -1
+    const nextStep = blockingStep === -1 ? requestedStep : blockingStep
+    if (blockingStep !== -1) {
+      setShowErrorsByStep((current) => ({ ...current, [blockingStep]: true }))
+      notify(blockingStep === 2 ? 'Select a medical plan for every category' : 'Complete the highlighted step to continue', 'error')
+    }
+    if (nextStep !== step) {
+      setStep(nextStep)
+      editDraft((current) => ({
+        ...current,
+        step: nextStep + 1,
+        maxStep: Math.max(current.maxStep, nextStep + 1),
+      }))
+    }
     window.scrollTo({ top: 0 })
   }
   const continueWizard = () => {
@@ -337,6 +362,11 @@ export function QuoteWizardPage() {
     goToStep(step + 1)
   }
   const submitWizard = () => {
+    if (!pricing) {
+      goToStep(hasFinalizedMedicalPlans(draft.categories) ? 1 : 2)
+      notify('Complete the census and plan selection before submitting', 'error')
+      return
+    }
     if (!draft.declaration) {
       setShowErrorsByStep((J) => ({ ...J, 4: true }))
       focusReviewField('review-declaration')
@@ -363,11 +393,12 @@ export function QuoteWizardPage() {
       />
     )
   const StepComponent = [CompanyStep, CensusStep, PlanStep, PricingStep, ReviewStep][step]
+  const uploads: UploadedPlan[] = draft.uploadedPlans ?? []
   const comparisonCategory = step === 2
     ? draft.categories.find((category) => category.letter === searchParams.get('compare'))
     : undefined
   const comparisonIds = [...new Set((searchParams.get('plans') ?? '').split(','))]
-    .filter((planId) => !!getPlan(planId)).slice(0, 4)
+    .filter((planId) => !!getPlan(planId) || uploads.some(({ plan }) => plan.id === planId)).slice(0, 4)
   const changeComparison = (category: string, ids: string[], replace = false) => {
     const params = new URLSearchParams(searchParams)
     params.set('compare', category)
@@ -393,8 +424,9 @@ export function QuoteWizardPage() {
     setSearchParams(params, { replace: true, state })
     window.scrollTo({ top: 0 })
   }
-  const pricedCategories = pricing?.categories.filter((category) => category.plan) ?? []
-  const selectedAnnual = pricedCategories.reduce(
+  const pricedCategories = (pricing ?? (step < 4 && draft.census.length ? calculatePricing(draft, draft.census) : null))
+    ?.categories.filter((category) => category.plan) ?? []
+  const selectedAnnual = pricing?.total ?? pricedCategories.reduce(
     (total, category) => total + category.premium + category.members * pricingFactors, 0,
   ) * (1 + defaultFees)
   const hasSelectedPlan = selectedAnnual > 0
@@ -417,13 +449,30 @@ export function QuoteWizardPage() {
         .filter((L) => L !== '—'),
     ),
   ]
+  const breadcrumbSteps = [id ? 'Company info' : 'Create quote', 'Census', 'Plans', 'Benefits & pricing', 'Review & submit']
   return (
     <div className={`quote-wizard${step === 1 ? ' census-wizard' : step === 4 ? ' review-wizard' : ''}`}>
       <style>{censusWorkspaceStyles}</style>
+      <Breadcrumb
+        current={comparisonCategory ? 'page' : 'step'}
+        items={[
+          { label: t('Quotes'), to: '/quotes' },
+          ...breadcrumbSteps.slice(0, step + 1).map((label, index) => ({
+            id: `quote-step-${index}`,
+            label: t(label),
+            onClick: index < step || comparisonCategory ? () => {
+              if (comparisonCategory) closeComparison()
+              goToStep(index)
+            } : undefined,
+          })),
+          ...(comparisonCategory ? [{ label: t('Compare plans') }] : []),
+        ]}
+      />
       {comparisonCategory && (
         <PlanComparisonPage
           draft={draft}
           category={comparisonCategory}
+          uploads={uploads.map(({ plan }) => plan)}
           planIds={comparisonIds}
           onChangePlans={(ids) => {
             setCompareIds(ids)
@@ -447,14 +496,6 @@ export function QuoteWizardPage() {
         />
       )}
       <div hidden={!!comparisonCategory}>
-      <Breadcrumb
-        items={[
-          { label: t('Quotes'), to: '/quotes' },
-          ...(step >= 1
-            ? [{ label: t('Create quote') }, { label: t(step === 1 ? 'Census' : step === 2 ? 'Plans' : step === 3 ? 'Benefits & pricing' : 'Review & submit') }]
-            : [{ label: draft.id ? `${draft.company || 'Quote'} · ${draft.id}` : t('Create quote') }]),
-        ]}
-      />
       <PageHeading
         eyebrow={draft.id ? (draft.newVersion ? 'Edit quote' : step === 1 || step === 2 ? `Draft quote · ${draft.id}` : 'Draft quote') : 'New request'}
         title={
@@ -483,13 +524,7 @@ export function QuoteWizardPage() {
         labels={wizardSteps.map(t)}
         current={step}
         completed={wizardSteps.map((_, index) => index).filter((index) => index < draft.maxStep - 1)}
-        onJump={(next) => {
-          if (step === 1 && next > step && !canContinue(step, draft)) {
-            continueWizard()
-            return
-          }
-          goToStep(next)
-        }}
+        onJump={goToStep}
         helper={stepDescriptions[step]}
       />
       <Dialog
@@ -541,6 +576,8 @@ export function QuoteWizardPage() {
         <div className={step === 1 ? 'census-main-column' : 'min-w-0 space-y-6'}>
           <StepComponent
             recommendationsTarget={planRecommendationsTarget}
+            uploads={uploads}
+            onUploadsChange={(uploadedPlans: UploadedPlan[]) => editDraft({ uploadedPlans })}
             compareIds={compareIds}
             onCompareChange={setCompareIds}
             onCompareOpen={(category) => changeComparison(category, compareIds)}
@@ -556,15 +593,14 @@ export function QuoteWizardPage() {
         {step === 1 && <CensusFixes draft={draft} update={editDraft} />}
         {step === 2 && <div ref={setPlanRecommendationsTarget} />}
         <QuoteSummary
-          headingIcon={step === 4 ? FileTextIcon : undefined}
           sticky={step !== 2 && step !== 4}
           live={step === 1}
           title={t('Your quote so far')}
           cover={{ icon: BuildingComplexIcon, label: 'Cover for', value: draft.company }}
           premium={{
-            label: 'Premium range (annual)',
+            label: step === 4 ? 'Total annual premium' : 'Premium range (annual)',
             value: hasSelectedPlan
-              ? `${formatAed(roundToThousands(selectedAnnual * 0.95), { dp: 0 })} – ${formatNumber(roundToThousands(selectedAnnual * 1.05))}`
+              ? step === 4 ? formatAed(selectedAnnual) : `${formatAed(roundToThousands(selectedAnnual * 0.95), { dp: 0 })} – ${formatNumber(roundToThousands(selectedAnnual * 1.05))}`
               : '',
             note: hasSelectedPlan
               ? `Estimate for selected plans: ${formatAed(selectedAnnual, { dp: 0 })} incl. Basmah fee and VAT.`
@@ -610,7 +646,7 @@ export function QuoteWizardPage() {
         {step === 4 && (
           <>
             <ReviewChecks draft={draft} pricing={pricing} goTo={goToStep} />
-            <section className="review-card review-quick-actions" aria-label="Review actions">
+            <section className="wf-card review-quick-actions" aria-label="Review actions">
               <Button onClick={submitWizard}>Submit quote</Button>
               <Button variant="secondary" icon={SaveIcon} onClick={() => persistDraft(draft)}>Save as draft</Button>
             </section>

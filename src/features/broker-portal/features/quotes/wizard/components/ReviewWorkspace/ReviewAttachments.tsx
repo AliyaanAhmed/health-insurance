@@ -54,14 +54,14 @@ export function ReviewAttachments({
 
   return (
     <section
-      className="review-card review-attachments"
+      className="wf-card review-attachments"
       id="review-attachments"
       tabIndex={-1}
       aria-label="Attachments"
     >
       <header className="review-section-heading">
         <div>
-          <h2 className="review-heading-icon">
+          <h2 className="review-heading-icon text-h3">
             <span className="review-icon">
               <PaperclipIcon aria-hidden />
             </span>

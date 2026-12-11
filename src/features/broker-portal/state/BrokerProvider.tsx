@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { calculatePricing } from '../model/pricing'
+import { buildQuotePlans, calculateQuotePricing, hasFinalizedMedicalPlans } from '../model/quotePlans'
 import { addDays, today, translator } from '../lib/formatters'
 import type { BrokerLanguage, BrokerRole, DemoView, PricingDraft, QuoteDraft } from '../model/types'
 import {
@@ -63,7 +64,9 @@ export type BrokerQuote = Omit<
     validUntil?: Date | null
     attachments: { name: string; size: string; type?: string }[]
     pricing: ReturnType<typeof calculatePricing> | null
-  }
+  } & Partial<Pick<QuoteDraft, 'licenceExpiry' | 'website' | 'regEmirate' | 'totalEmployees' |
+    'eligibleEmployees' | 'lines' | 'previousPolicyEnd' | 'censusFile' | 'censusValidationStarted' |
+    'declaration' | 'lifeOption' | 'uploadedPlans' | 'planSnapshot'>>
 type QuoteInput = Omit<
   BrokerQuote,
   'id' | 'seq' | 'pricing' | 'status' | 'version' | 'createdAt' | 'updatedAt' | 'attachments'
@@ -89,11 +92,16 @@ export type AssistantContext = {
 export type MafLogInput = string | { actor?: string; action: string; kind?: string }
 
 const BrokerContext = React.createContext<ReturnType<typeof useBrokerState> | null>(null)
-const normalizeQuote = (e: Omit<BrokerQuote, 'pricing'>): BrokerQuote => ({
-  ...e,
-  pricing:
-    e.census.length && e.categories.every((t) => t.planId) ? calculatePricing(e, e.census) : null,
-})
+function normalizeQuote(quote: Omit<BrokerQuote, 'pricing'> & { pricing?: BrokerQuote['pricing'] }, refresh = false): BrokerQuote {
+  const complete = hasFinalizedMedicalPlans(quote.categories)
+  const pricing = complete && !refresh && quote.pricing && quote.pricing.premium > 0
+    ? quote.pricing
+    : calculateQuotePricing(quote)
+  const planSnapshot = refresh || !quote.planSnapshot
+    ? buildQuotePlans(quote, pricing)
+    : quote.planSnapshot
+  return { ...quote, pricing, planSnapshot }
+}
 function nextQuoteNumber(e: readonly BrokerQuote[]) {
   const t = Math.max(...e.map((s) => s.seq)) + 1
   const r = today()
@@ -131,8 +139,8 @@ function useBrokerState() {
   }, [signedIn])
   const [quotes, setQuotes] = React.useState(() =>
     cachedState?.quotes
-      ? (cachedState.quotes as Omit<BrokerQuote, 'pricing'>[]).map(normalizeQuote)
-      : createDemoQuotes().map(normalizeQuote),
+      ? (cachedState.quotes as BrokerQuote[]).map((quote) => normalizeQuote(quote))
+      : createDemoQuotes().map((quote) => normalizeQuote(quote)),
   )
   const quotesRef = React.useRef(quotes)
   const replaceQuotes = React.useCallback((B: React.SetStateAction<BrokerQuote[]>) => {
@@ -180,8 +188,8 @@ function useBrokerState() {
   const applySnapshot = React.useCallback((snapshot: BrokerSnapshot | null) => {
     const state = snapshot?.state
     const restoredQuotes = state?.quotes
-      ? (state.quotes as Omit<BrokerQuote, 'pricing'>[]).map(normalizeQuote)
-      : createDemoQuotes().map(normalizeQuote)
+      ? (state.quotes as BrokerQuote[]).map((quote) => normalizeQuote(quote))
+      : createDemoQuotes().map((quote) => normalizeQuote(quote))
     quotesRef.current = restoredQuotes
     setQuotes(restoredQuotes)
     const sampleQuote = restoredQuotes.find((quote) => quote.seq === 3)
@@ -347,7 +355,7 @@ function useBrokerState() {
     let de: BrokerQuote
     let T: BrokerQuote[]
     if (K) {
-      de = normalizeQuote({ ...K, ...B, updatedAt: new Date() })
+      de = normalizeQuote({ ...K, ...B, updatedAt: new Date() }, true)
       T = H.map((D) => (D.id === B.id ? de : D))
     } else {
       const { seq, id } = nextQuoteNumber(H)
@@ -360,7 +368,7 @@ function useBrokerState() {
         id,
         seq,
         updatedAt: new Date(),
-      })
+      }, true)
       T = [de, ...H]
     }
     quotesRef.current = T
@@ -399,7 +407,10 @@ function useBrokerState() {
   }, [])
   const updateQuote = React.useCallback((B: string, H: Partial<BrokerQuote>) => {
     replaceQuotes((K) =>
-      K.map((de) => (de.id === B ? normalizeQuote({ ...de, ...H, updatedAt: new Date() }) : de)),
+      K.map((de) => (de.id === B ? normalizeQuote({ ...de, ...H, updatedAt: new Date() },
+        H.categories !== undefined || H.census !== undefined || H.startDate !== undefined ||
+        H.industry !== undefined || H.commissionPct !== undefined || H.lifeOption !== undefined ||
+        H.lines !== undefined) : de)),
     )
   }, [])
   const duplicateQuote = React.useCallback((B: string) => {
@@ -434,6 +445,7 @@ function useBrokerState() {
     () => ({
       broker: demoBroker,
       activeUserEmail: userKey,
+      quoteStorageReady: persistedUserKey === userKey,
       setBrokerUser,
       signedIn: signedIn,
       setSignedIn: setSignedIn,
@@ -469,6 +481,7 @@ function useBrokerState() {
     [
       signedIn,
       userKey,
+      persistedUserKey,
       setBrokerUser,
       quotes,
       getQuote,

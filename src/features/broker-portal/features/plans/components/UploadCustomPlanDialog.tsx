@@ -12,7 +12,6 @@ import {
   parseCustomPlanCsv,
   type CustomPlan,
 } from '../model/customPlan'
-import styles from './UploadCustomPlanDialog/styles/upload-custom-plan.css?inline'
 
 export function UploadCustomPlanDialog({
   open,
@@ -21,7 +20,7 @@ export function UploadCustomPlanDialog({
 }: {
   open: boolean
   onClose: () => void
-  onUploaded: (plan: CustomPlan, fileName: string) => void
+  onUploaded: (plans: CustomPlan[], fileName: string) => void
 }) {
   const notify = useToast()
   const [error, setError] = useState('')
@@ -54,18 +53,16 @@ export function UploadCustomPlanDialog({
     <Dialog
       open={open}
       onClose={close}
-      title="Compare a custom plan"
+      title="Upload custom plans"
       footer={
         <Button variant="secondary" onClick={close}>
           Cancel
         </Button>
       }
     >
-      <div className="space-y-4 custom-plan-upload-dialog">
-        <style>{styles}</style>
+      <div className="space-y-4">
         <p className="text-muted">
-          Upload one plan as a CSV. We will compare it with the closest plans in the library using
-          the same plan cards.
+          Add your plans from a CSV. You can include one plan per row.
         </p>
         <Button size="sm" variant="secondary" icon={DownloadIcon} onClick={downloadTemplate}>
           Download CSV template
@@ -74,7 +71,7 @@ export function UploadCustomPlanDialog({
           accept=".csv"
           onFile={upload}
           error={error}
-          hint="CSV only · one custom plan per file"
+          hint="CSV only · up to 5 MB"
         />
         <p className="text-caption text-muted">Columns: {customPlanColumns.join(' · ')}</p>
       </div>

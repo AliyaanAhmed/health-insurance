@@ -2,10 +2,10 @@ import {
   CheckIcon,
   CircleExclamationPointIcon,
   InfoIcon,
-  SparklesIcon,
   TriangleExclamationPointIcon,
 } from '../../../../../components/icons'
 import { Button } from '../../../../../components/ui/Button'
+import { AiBadge } from '../../../../../components/ai/AiFeedback'
 import type { QuoteDraft } from '../../../../../model/types'
 import { checkSubmission } from '../../../model/aiSuggestions'
 import type { QuotePricing } from '../../../model/memberPricing'
@@ -25,7 +25,18 @@ export function ReviewChecks({
   pricing: QuotePricing | null
   goTo: (step: number) => void
 }) {
-  const checks = checkSubmission(draft, pricing)
+  const checks = [
+    ...checkSubmission(draft, pricing),
+    ...(!pricing
+      ? [
+          {
+            level: 'blocking',
+            text: 'Complete the census and plan selection to calculate the annual premium.',
+            step: draft.categories.every((category) => category.planId) ? 1 : 2,
+          },
+        ]
+      : []),
+  ]
   const blockers = checks.filter((check) => check.level === 'blocking').length
 
   function goToCheck(check: (typeof checks)[number]) {
@@ -39,10 +50,8 @@ export function ReviewChecks({
     <section className="census-ai-summary review-checks" aria-label="Pre-submission check">
       <div className="review-section-heading">
         <div>
-          <span className="review-pill">
-            <SparklesIcon aria-hidden /> Submission readiness
-          </span>
-          <h2>Pre-submission check</h2>
+          <AiBadge>Submission readiness</AiBadge>
+          <h2 className="text-h3">Pre-submission check</h2>
         </div>
         <span className="review-pill" data-level={blockers ? 'blocking' : 'ready'}>
           {blockers ? `${blockers} must fix` : 'Ready to submit'}
@@ -76,7 +85,7 @@ export function ReviewChecks({
                 </small>
               </div>
               <Button size="sm" variant="link" onClick={() => goToCheck(check)}>
-                {check.step === 1 ? 'View census' : 'Go to fix'}
+                {check.step === 1 ? 'View census' : check.step === 2 ? 'View plans' : 'Go to fix'}
               </Button>
             </li>
           )

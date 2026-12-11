@@ -23,6 +23,7 @@ export type LibraryPlan = {
 }
 
 export type CustomPlan = LibraryPlan
+export type UploadedPlan = { plan: CustomPlan; fileName: string }
 
 const normalize = (value: string) =>
   value
@@ -166,28 +167,31 @@ const parseTpa = (value: string) => {
     : { tpa: value || 'custom', tpaLabel: value || 'Custom provider' }
 }
 
-export function parseCustomPlanCsv(text: string): CustomPlan {
+export function parseCustomPlanCsv(text: string): CustomPlan[] {
   const rows = parseCensusCsv(text)
   if (rows.length < 2) throw new Error('Add a header row and at least one custom plan.')
   const [headers, ...data] = rows
   const indexes = headerIndexes(headers)
   if (indexes.name === undefined) throw new Error('The CSV needs a “Plan Name” column.')
-  const first = data[0]
+  return data.map((row, index) => parsePlanRow(row, indexes, index + 2))
+}
+
+function parsePlanRow(row: string[], indexes: Record<string, number>, rowNumber: number): CustomPlan {
   const value = (field: string) => {
     const index = indexes[field]
-    return index === undefined ? '' : (first[index] ?? '').trim()
+    return index === undefined ? '' : (row[index] ?? '').trim()
   }
   const name = value('name')
-  if (!name) throw new Error('The CSV needs a plan name in the first data row.')
+  if (!name) throw new Error(`Row ${rowNumber} needs a plan name.`)
 
   const line = lineFrom(value('line')) ?? lineFrom(name) ?? 'Medical'
   const { tpa, tpaLabel } = parseTpa(value('tpa'))
   const aalText = value('aal').replace(/[^\d.]/g, '')
   const aal = aalText ? Number(aalText) : 0
-  if (!Number.isFinite(aal)) throw new Error('The annual limit must be a number.')
+  if (!Number.isFinite(aal)) throw new Error(`The annual limit in row ${rowNumber} must be a number.`)
 
   return {
-    id: `custom-${Date.now()}`,
+    id: `custom-${crypto.randomUUID()}`,
     line,
     name,
     tpa,

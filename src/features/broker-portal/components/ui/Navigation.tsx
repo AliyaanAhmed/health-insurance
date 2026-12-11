@@ -1,27 +1,46 @@
 import type { KeyboardEvent, ReactNode } from 'react'
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from '../icons'
 import { Link } from 'react-router-dom'
-export function Breadcrumb({ items }: { items: readonly { label: string; to?: string }[] }) {
+type BreadcrumbItem = {
+  label: string
+  id?: string
+} & ({ to?: string; onClick?: never } | { to?: never; onClick: () => void })
+
+export function Breadcrumb({
+  items,
+  current = 'page',
+}: {
+  items: readonly BreadcrumbItem[]
+  current?: 'page' | 'step'
+}) {
   return (
     <nav aria-label="Breadcrumb" className="mb-3 text-caption text-muted">
       <ol className="flex flex-wrap items-center gap-1.5">
-        {items.map((t, r) => (
-          <li key={t.label} className="flex items-center gap-1.5">
-            {r > 0 && <ChevronRightIcon className="h-3 w-3" aria-hidden />}
-            {t.to && r < items.length - 1 ? (
-              <Link to={t.to} className="hover:text-primary hover:underline">
-                {t.label}
+        {items.map((item, index) => (
+          <li key={item.id ?? item.label} className="flex items-center gap-1.5">
+            {index > 0 && <ChevronRightIcon className="h-3 w-3 rtl:rotate-180" aria-hidden />}
+            {item.to && index < items.length - 1 ? (
+              <Link to={item.to} className="hover:text-primary hover:underline">
+                {item.label}
               </Link>
+            ) : item.onClick && index < items.length - 1 ? (
+              <button
+                type="button"
+                onClick={item.onClick}
+                className="hover:text-primary hover:underline"
+              >
+                {item.label}
+              </button>
             ) : (
               <span
-                aria-current={r === items.length - 1 ? 'page' : undefined}
+                aria-current={index === items.length - 1 ? current : undefined}
                 className={
-                  r === items.length - 1
+                  index === items.length - 1
                     ? 'inline-flex items-center rounded-full bg-primary-soft px-3 py-1 font-semibold text-primary'
                     : ''
                 }
               >
-                {t.label}
+                {item.label}
               </span>
             )}
           </li>

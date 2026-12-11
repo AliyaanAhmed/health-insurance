@@ -1,8 +1,8 @@
+import { estimateMedicalPlan } from '../../../model/quotePlans'
 import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   benefitOptions,
-  createBenefits,
   emirates,
   formatTpa,
   getPlan,
@@ -10,7 +10,6 @@ import {
   plans,
 } from '../../../data/planCatalog'
 import { formatAed } from '../../../lib/formatters'
-import { calculatePricing } from '../../../model/pricing'
 import type { QuoteCategory, QuoteStepProps } from '../../../model/types'
 import { useBroker } from '../../../state/BrokerProvider'
 import {
@@ -39,9 +38,9 @@ import { suggestPlans } from '../model/aiSuggestions'
 import { OptionalBenefits, PricingNumberField } from './PricingStep'
 import { PlanDeck, plansPerPair } from './components/PlanDeck/PlanDeck'
 import { PlanCard } from './components/PlanDeck/PlanCard'
-import { CustomPlanComparison } from '../../plans/components/CustomPlanComparison'
+import { MyPlans } from '../../plans/components/MyPlans'
 import { UploadCustomPlanDialog } from '../../plans/components/UploadCustomPlanDialog'
-import type { CustomPlan } from '../../plans/model/customPlan'
+import type { UploadedPlan } from '../../plans/model/customPlan'
 import styles from './components/PlanDeck/styles/plans.css?inline'
 import detailsStyles from './components/PlanDeck/styles/plan-details.css?inline'
 
@@ -106,11 +105,15 @@ export function PlanStep({
   compareIds = [],
   onCompareChange,
   onCompareOpen,
+  uploads = [],
+  onUploadsChange,
 }: QuoteStepProps & {
   recommendationsTarget?: HTMLElement | null
   compareIds?: string[]
   onCompareChange?: (ids: string[]) => void
   onCompareOpen?: (category: string) => void
+  uploads?: UploadedPlan[]
+  onUploadsChange?: (uploads: UploadedPlan[]) => void
 }) {
   const notify = useToast()
   const { aiPrefs } = useBroker()
@@ -127,9 +130,7 @@ export function PlanStep({
   const [direction, setDirection] = useState<'next' | 'previous'>('next')
   const [highlighted, setHighlighted] = useState('')
   const [uploadOpen, setUploadOpen] = useState(false)
-  const [customUpload, setCustomUpload] = useState<{ plan: CustomPlan; fileName: string } | null>(
-    null,
-  )
+
   const category =
     draft.categories.find((item) => item.letter === categoryLetter) ?? draft.categories[0]
   const lines = draft.lines?.includes('Medical') ? draft.lines : ['Medical', ...(draft.lines ?? [])]
@@ -141,16 +142,7 @@ export function PlanStep({
       Object.fromEntries(
         plans.map((plan) => [
           plan.id,
-          category
-            ? (calculatePricing(
-                {
-                  ...draft,
-                  categories: [
-                    { ...category, planId: plan.id, benefits: createBenefits(), optional: {} },
-                  ],
-                },
-                draft.census,
-              ).categories[0]?.premium ?? 0)
+          category ? estimateMedicalPlan(draft, draft.census, category, plan.id)
             : 0,
         ]),
       ),
@@ -342,7 +334,8 @@ export function PlanStep({
           )}
           <Button
             size="sm"
-            variant="secondary"
+            variant="primary"
+            className="plan-upload-action"
             icon={CloudUploadIcon}
             onClick={() => setUploadOpen(true)}
           >
@@ -453,17 +446,11 @@ export function PlanStep({
         )}
       </section>
 
-      {customUpload && (
-        <CustomPlanComparison
-          plan={customUpload.plan}
-          fileName={customUpload.fileName}
-          onReplace={() => setUploadOpen(true)}
-          onRemove={() => {
-            setCustomUpload(null)
-            notify('Custom plan removed', 'info')
-          }}
-        />
-      )}
+      <MyPlans uploads={uploads} compareIds={compareIds} onToggle={toggleCompare}
+        onRemove={(id) => {
+          onUploadsChange?.(uploads.filter(({ plan }) => plan.id !== id))
+          onCompareChange?.(compareIds.filter((planId) => planId !== id))
+        }} />
 
       {line !== 'Medical' ? (
         <OptionalBenefits line={line} d={draft} update={update} />
@@ -547,46 +534,46 @@ export function PlanStep({
               )}
             />
           )}
-          {compareIds.length > 0 && (
-            <section className="plan-surface plan-compare" aria-label="Compare selected plans">
-              <div className="plan-pills">
-                <span className="plan-badge">Compare ({compareIds.length}/4)</span>
-                {compareIds.map((id) => (
-                  <span className="plan-badge" key={id}>
-                    {formatTpa(getPlan(id)?.tpa)} {getPlan(id)?.name}
-                    <button
-                      type="button"
-                      aria-label={`Remove ${getPlan(id)?.name} from comparison`}
-                      onClick={() => toggleCompare(id)}
-                    >
-                      <CloseIcon aria-hidden />
-                    </button>
-                  </span>
-                ))}
-              </div>
-              <div className="plan-pills">
-                <Button size="sm" variant="secondary" onClick={() => onCompareChange?.([])}>
-                  Clear
-                </Button>
-                <Button
-                  size="sm"
-                  disabled={compareIds.length < 2}
-                  onClick={() => onCompareOpen?.(category.letter)}
-                >
-                  Compare plans
-                </Button>
-              </div>
-            </section>
-          )}
         </>
+      )}
+      {compareIds.length > 0 && (
+        <section className="plan-surface plan-compare" aria-label="Compare selected plans">
+          <div className="plan-pills">
+            <span className="plan-badge">Compare ({compareIds.length}/4)</span>
+            {compareIds.map((id) => (
+              <span className="plan-badge" key={id}>
+                {uploads.find(({ plan }) => plan.id === id)?.plan.name ?? getPlan(id)?.name}
+                <button
+                  type="button"
+                  aria-label={`Remove ${uploads.find(({ plan }) => plan.id === id)?.plan.name ?? getPlan(id)?.name} from comparison`}
+                  onClick={() => toggleCompare(id)}
+                >
+                  <CloseIcon aria-hidden />
+                </button>
+              </span>
+            ))}
+          </div>
+          <div className="plan-pills">
+            <Button size="sm" variant="secondary" onClick={() => onCompareChange?.([])}>
+              Clear
+            </Button>
+            <Button
+              size="sm"
+              disabled={compareIds.length < 2}
+              onClick={() => onCompareOpen?.(category.letter)}
+            >
+              Compare plans
+            </Button>
+          </div>
+        </section>
       )}
       <UploadCustomPlanDialog
         open={uploadOpen}
         onClose={() => setUploadOpen(false)}
-        onUploaded={(plan, fileName) => {
-          setCustomUpload({ plan, fileName })
+        onUploaded={(imported, fileName) => {
+          onUploadsChange?.([...uploads, ...imported.map((plan) => ({ plan, fileName }))])
           setUploadOpen(false)
-          notify(`Custom plan “${plan.name}” uploaded`)
+          notify(`${imported.length} ${imported.length === 1 ? 'plan' : 'plans'} uploaded`)
         }}
       />
       <Dialog

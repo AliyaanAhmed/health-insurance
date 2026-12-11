@@ -1,0 +1,159 @@
+.quote-detail,
+.quote-detail-panel {
+  min-width: 0;
+}
+.quote-detail-content {
+  margin-top: 20px;
+}
+.quote-detail-panel {
+  padding: clamp(14px, 2vw, 24px);
+}
+.quote-detail-tabs > [role='tablist'] {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.quote-detail-panel :is(table, dl) {
+  font-variant-numeric: tabular-nums;
+}
+.quote-detail-table-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.quote-journey {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+.quote-journey-stages {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quote-journey-stages li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  padding-inline: 4px;
+  text-align: center;
+  color: var(--health-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.quote-journey-stages li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: 15px -50% auto 50%;
+  height: 2px;
+  background: var(--health-border);
+}
+.quote-journey-stages li[data-state='done']::after {
+  background: var(--health-primary);
+}
+.quote-journey-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--health-border);
+  border-radius: 50%;
+  background: white;
+}
+.quote-journey-marker svg,
+.quote-journey-count svg {
+  width: 15px;
+  height: 15px;
+}
+.quote-journey-stages [data-state='done'] .quote-journey-marker {
+  background: var(--health-primary-soft);
+  color: var(--health-primary);
+}
+.quote-journey-stages [aria-current='step'] {
+  color: var(--health-primary);
+}
+.quote-journey-stages [aria-current='step'] .quote-journey-marker {
+  background: var(--health-primary);
+  color: white;
+  box-shadow: 0 0 0 3px var(--health-primary-soft);
+}
+.quote-journey-stages [data-state='branch'] .quote-journey-marker {
+  background: var(--health-error);
+}
+.quote-journey-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--health-canvas);
+}
+.quote-journey-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--health-primary);
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  .quote-journey-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .quote-journey-stages li:nth-child(3n)::after {
+    content: none;
+  }
+}
+.quote-plan-pricing-grid,
+.quote-premium-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 16px;
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .quote-plan-pricing-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+.quote-activity {
+  --activity-track-center: 6px;
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding-inline-start: 26px;
+  list-style: none;
+}
+.quote-activity::before {
+  content: '';
+  position: absolute;
+  inset-block: 10px 0;
+  inset-inline-start: calc(var(--activity-track-center) - 0.5px);
+  width: 1px;
+  background: var(--health-border);
+}
+.quote-activity li {
+  position: relative;
+}
+.quote-activity-dot {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: calc(var(--activity-track-center) - 26px - 6px);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--health-primary);
+  border-radius: 50%;
+  background: white;
+}
+.quote-activity [data-complete] .quote-activity-dot {
+  border-color: var(--health-success, #16704a);
+  background: var(--health-success, #16704a);
+}

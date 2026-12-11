@@ -170,7 +170,7 @@ export function AiResult<T>({
     }
   }
   return (
-    <section className={`${aiShellClass} p-4 ${className}`} aria-label={`AI: ${title}`}>
+    <section className={`${aiShellClass} ai-border-beam p-4 ${className}`} aria-label={`AI: ${title}`}>
       <header className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         <div className="min-w-0">
           <AiBadge>{'AI summary'}</AiBadge>

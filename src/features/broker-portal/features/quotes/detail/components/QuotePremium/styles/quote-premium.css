@@ -1,0 +1,210 @@
+.quote-premium {
+  align-self: start;
+  min-width: 0;
+  overflow: hidden;
+}
+.quote-premium-hero,
+.quote-premium-breakdown,
+.quote-premium-footer {
+  padding: 18px;
+}
+.quote-premium-hero {
+  display: grid;
+  gap: 15px;
+  background: var(--health-canvas);
+}
+.quote-premium-heading,
+.quote-premium-total-row,
+.quote-premium-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.quote-premium-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--health-ink);
+}
+.quote-premium-heading svg,
+.quote-premium-breakdown svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--health-primary);
+}
+.quote-premium-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--health-border);
+  border-radius: 999px;
+  background: white;
+  color: var(--health-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+.quote-premium-meta svg {
+  width: 13px;
+  height: 13px;
+}
+.quote-premium-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 7px;
+  color: var(--health-muted);
+  font-weight: 650;
+}
+.quote-premium-total strong {
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(24px, 2vw, 32px);
+  color: var(--health-ink);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.quote-premium-period {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--health-border);
+  border-radius: 999px;
+  background: white;
+}
+.quote-premium-period button {
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: var(--health-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.quote-premium-period button:hover {
+  background: var(--health-primary-soft);
+}
+.quote-premium-period button[aria-pressed='true'] {
+  background: var(--health-primary);
+  color: white;
+}
+.quote-premium-composition {
+  display: grid;
+  gap: 8px;
+}
+.quote-premium-bar {
+  display: flex;
+  overflow: hidden;
+  height: 6px;
+  border-radius: 999px;
+}
+.quote-premium [data-segment='premium'] {
+  background: var(--health-primary);
+}
+.quote-premium [data-segment='vat'] {
+  background: #75ada1;
+}
+.quote-premium [data-segment='fee'] {
+  background: #bbd9cf;
+}
+.quote-premium-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  color: var(--health-muted);
+  font-size: 11px;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.quote-premium-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.quote-premium-legend li span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.quote-premium-breakdown {
+  margin: 0;
+  border-top: 1px solid var(--health-border);
+}
+.quote-premium-breakdown > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 14px;
+  padding: 9px 0;
+}
+.quote-premium-breakdown > div:first-child {
+  padding-top: 0;
+}
+.quote-premium-breakdown > div + div {
+  border-top: 1px solid var(--health-border);
+}
+.quote-premium-breakdown dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--health-muted);
+}
+.quote-premium-breakdown dd {
+  margin: 0;
+  color: var(--health-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.quote-premium-breakdown .quote-premium-equivalent {
+  margin-top: 5px;
+  padding: 9px 10px;
+  border: 1px solid var(--health-border);
+  border-radius: 12px;
+  background: var(--health-canvas);
+}
+.quote-premium-equivalent :is(dt, dd) {
+  color: var(--health-primary);
+  font-weight: 600;
+}
+.quote-premium-footer {
+  display: grid;
+  gap: 13px;
+  border-top: 1px solid var(--health-border);
+  background: var(--health-canvas);
+}
+.quote-premium-assignee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quote-premium-assignee > span {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--health-primary);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+.quote-premium-assignee p {
+  margin: 0;
+}
+.quote-premium-actions {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.quote-premium-actions button {
+  border-radius: 999px;
+}
