@@ -36,6 +36,7 @@ import type { SubmissionCheckpoint } from '../features/health/services/powerPage
 import { useHealthCatalog } from '../features/health/integration/useHealthCatalog'
 import { HealthIntegrationContext } from '../features/health/integration/healthIntegrationContext'
 import { PageLoader } from '../components/ui/PageLoader'
+import { DashboardLoader } from '../components/ui/DashboardLoader'
 import { Modal } from '../components/ui/Modal'
 import { PrimaryButton } from '../components/ui/PrimaryButton'
 import { navigate, stepPath, useRoute } from './routing/useRoute'
@@ -311,7 +312,7 @@ function HealthApp() {
           />
         ) : dashboardPage ? (
           <main id="main-content">
-            <Suspense fallback={<p role="status">{t('Loading dashboard')}</p>}>
+            <Suspense fallback={<DashboardLoader />}>
               <BrokerDashboardPage />
             </Suspense>
           </main>

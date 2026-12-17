@@ -15,6 +15,30 @@ export function FollowUpDrawer({ action, onClose }: { action: FollowUp; onClose:
   const navigate = useNavigate()
   const [files, setFiles] = useState<File[]>([])
   const [error, setError] = useState('')
+  if (kind === 'quote' || kind === 'maf') {
+    return (
+      <DashboardDrawer
+        eyebrow={kind === 'maf' ? 'Member application forms' : 'Quote completion'}
+        title={action.title}
+        onClose={onClose}
+        primary={
+          <Link
+            className="bd-primary"
+            to={kind === 'maf' ? `/quotes/${quote.id}?tab=maf` : `/quotes/${quote.id}/edit`}
+          >
+            {kind === 'maf' ? 'Open member forms' : 'Continue quote'}
+          </Link>
+        }
+      >
+        <p>{quote.company}</p>
+        <p>
+          {kind === 'maf'
+            ? 'Review member form progress and complete the pending follow-up.'
+            : 'Continue from the saved quote to complete the outstanding information.'}
+        </p>
+      </DashboardDrawer>
+    )
+  }
   if (kind === 'census') {
     const invalid = validateCensus(quote.census, quote.categoryCount).blocking
     const completed = quote.census.length - invalid

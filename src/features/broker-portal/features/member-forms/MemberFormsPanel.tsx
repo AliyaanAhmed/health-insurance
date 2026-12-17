@@ -793,7 +793,7 @@ export function MemberFormsPanel({ q }: { q: BrokerQuote }) {
             type="button"
             aria-pressed={c === 'all'}
             onClick={() => o('all')}
-            className={`h-8 rounded-full border px-3 text-caption ${c === 'all' ? 'border-primary bg-primary-soft text-primary' : 'border-control'}`}
+            className={`h-8 rounded-pill border px-3 text-caption ${c === 'all' ? 'border-primary bg-primary-soft text-primary' : 'border-control'}`}
           >
             {'All '}
             {E}
@@ -806,7 +806,7 @@ export function MemberFormsPanel({ q }: { q: BrokerQuote }) {
                 type="button"
                 aria-pressed={c === D}
                 onClick={() => o(D)}
-                className={`h-8 rounded-full border px-3 text-caption ${c === D ? 'border-primary bg-primary-soft text-primary' : 'border-control'}`}
+                className={`h-8 rounded-pill border px-3 text-caption ${c === D ? 'border-primary bg-primary-soft text-primary' : 'border-control'}`}
               >
                 {q.label} {k[D] ?? 0}
               </button>

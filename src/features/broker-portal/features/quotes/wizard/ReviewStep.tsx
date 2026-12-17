@@ -43,7 +43,7 @@ export function ReviewStep({
           </ul>
         )}
       />
-      <QuotePlanRegister snapshot={planSnapshot} uploads={draft.uploadedPlans} />
+      <QuotePlanRegister snapshot={planSnapshot} showGenerated={false} />
       <ReviewApplication draft={draft} pricing={pricing} goTo={goTo} />
       <ReviewAttachments attachments={draft.attachments} update={update} />
       <section className="wf-card review-notes" aria-label="Notes and declaration">

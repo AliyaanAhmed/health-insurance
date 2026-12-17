@@ -1062,11 +1062,6 @@
 
 .premium-estimate-empty .estimate-value { min-height: 0; margin-bottom: 10px; }
 
-/* Requests load inside their content region, preserving navigation and heading. */
-.page-loader.page-loader-embedded { position: relative; inset: auto; z-index: auto; min-height: 300px; padding: 36px 16px; background: transparent; gap: 0; }
-.page-loader-embedded .health-loader-art { margin-bottom: 20px; }
-.page-loader-embedded .page-loader-content h2 { margin: 0; font: 550 15px/1.5 var(--font-body); color: var(--health-primary); }
-
 .inline-relationships > button:disabled { color: #98a59f; background: #f2f5f3; border-color: #dfe6e2; box-shadow: none; cursor: not-allowed; opacity: .65; transform: none; }
 .inline-relationships > button:disabled svg { color: inherit; }
 

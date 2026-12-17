@@ -545,7 +545,7 @@ export function FileUpload({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="truncate font-medium">{file.name}</p>
-            {status === 'done' && <span className="rounded-full bg-primary-soft px-2 py-1 text-caption text-primary">{uploadedLabel}</span>}
+            {status === 'done' && <span className="rounded-pill bg-primary-soft px-2 py-1 text-caption text-primary">{uploadedLabel}</span>}
           </div>
           <p className="text-caption text-muted">
             {file.size ? `${Math.max(1, Math.round(file.size / 1024))} KB` : ''}
@@ -560,7 +560,7 @@ export function FileUpload({
           </p>
         </div>
         {fileActions}
-        <label className="cursor-pointer rounded-full bg-primary-soft px-3 py-1 text-caption font-medium text-primary hover:underline">
+        <label className="cursor-pointer rounded-pill bg-primary-soft px-3 py-1 text-caption font-medium text-primary hover:underline">
           {'Replace file'}
           <input
             type="file"

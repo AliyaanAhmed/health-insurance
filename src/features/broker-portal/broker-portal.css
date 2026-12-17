@@ -1323,6 +1323,9 @@
 :where(.broker-portal) .rounded-full {
   border-radius: 9999px;
 }
+:where(.broker-portal) .rounded-pill {
+  border-radius: var(--radius-pill);
+}
 :where(.broker-portal) .rounded-lg {
   border-radius: 20px;
 }
@@ -2504,19 +2507,42 @@
   color: rgb(138 91 18 / var(--tw-text-opacity, 1));
 }
 
-.census-ai-card,
-.census-ai-summary,
-.ai-border-beam {
+.broker-portal :is(.census-ai-card, .census-ai-summary, .ai-border-beam, .ai-shell) {
   overflow: hidden;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   border-radius: 20px;
   background:
-    linear-gradient(#f0f7f3, #f0f7f3) padding-box,
-    conic-gradient(from var(--census-beam-angle), #bad9cd 65%, #08675f 86%, #bad9cd) border-box;
-  animation: census-ai-beam 8s linear infinite;
+    linear-gradient(125deg, #e6f5ef, #f0f8f4 55%, #e1f2eb) padding-box,
+    conic-gradient(from var(--census-beam-angle), #b9dace 0% 45%, #159b87 60%, #08675f 72%, #79d8c0 82%, #b9dace 95%) border-box;
+  box-shadow: 0 3px 18px rgb(8 103 95 / 9%);
+  animation: census-ai-beam 4s linear infinite;
 }
 @property --census-beam-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes census-ai-beam { to { --census-beam-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) {
-  .census-ai-card, .census-ai-summary, .ai-border-beam { animation: none; }
+  .broker-portal :is(.census-ai-card, .census-ai-summary, .ai-border-beam, .ai-shell) { animation: none; }
+}
+
+/* Explicit contrast keeps filter-pill styling off the comparison action. */
+.broker-portal button.plan-compare-button {
+  color: #fff;
+  background: #08675f;
+  border: 1px solid #08675f;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 3px 8px rgb(8 103 95 / 16%);
+}
+.broker-portal button.plan-compare-button:hover:enabled {
+  color: #fff;
+  background: #064e48;
+  border-color: #064e48;
+}
+.broker-portal button.plan-compare-button:focus-visible {
+  outline: 3px solid #91cbbd;
+  outline-offset: 3px;
+}
+.broker-portal button.plan-compare-button:disabled {
+  color: #526b65;
+  background: #e7efeb;
+  border-color: #d2dfd8;
+  box-shadow: none;
 }

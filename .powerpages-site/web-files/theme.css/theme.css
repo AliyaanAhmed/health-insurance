@@ -1852,3 +1852,97 @@ h6,
 a:not(.btn):hover {
   text-decoration: underline !important;
 }
+
+/* The registration form is rendered and submitted by Power Pages. */
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) {
+  --broker-auth-ink: #103b36;
+  --broker-auth-primary: #08675f;
+  --broker-auth-border: #d2e3dc;
+  --broker-auth-canvas: #f4f8f6;
+  background: var(--broker-auth-canvas);
+  color: var(--broker-auth-ink);
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent):not(main #mainContent, #mainContent main) {
+  box-sizing: border-box;
+  inline-size: min(calc(100% - 2rem), 72rem);
+  min-block-size: min(36rem, 75vh);
+  margin: clamp(1.25rem, 5vh, 3.5rem) auto;
+  padding: clamp(1.125rem, 4vw, 3.25rem);
+  border: 1px solid var(--broker-auth-border);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 20px 56px rgb(16 59 54 / 9%);
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .container {
+  width: 100%;
+  padding-inline: 0;
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  padding: .375rem;
+  border: 1px solid var(--broker-auth-border);
+  border-radius: 14px;
+  background: var(--broker-auth-canvas);
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .nav-tabs > li > a {
+  margin: 0;
+  padding: .625rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  color: var(--broker-auth-ink);
+  font-weight: 600;
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .nav-tabs :is(li.active > a, a.active, a[aria-current="page"]) {
+  background: var(--broker-auth-primary);
+  color: white;
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) :is(h1, h2, legend) {
+  color: var(--broker-auth-ink);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  padding-bottom: .75rem;
+  border-color: var(--broker-auth-border);
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .form-group {
+  margin-bottom: 1.125rem;
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .form-control {
+  min-height: 3rem;
+  padding: .625rem .875rem;
+  border: 1px solid var(--broker-auth-border);
+  border-radius: 12px;
+  background: var(--broker-auth-canvas);
+  box-shadow: none;
+  color: var(--broker-auth-ink);
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .form-control:focus {
+  border-color: var(--broker-auth-primary);
+  outline: 2px solid #9ccbc1;
+  outline-offset: 1px;
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .btn-primary {
+  min-height: 3rem;
+  padding: .625rem 1.25rem;
+  border: 1px solid var(--broker-auth-primary);
+  border-radius: 12px;
+  background: var(--broker-auth-primary);
+  color: white;
+  font-weight: 600;
+}
+
+body:has(input[id$="EmailTextBox"]):has(input[id$="ConfirmPasswordTextBox"]) :is(main, #mainContent) .btn-primary:hover {
+  background: var(--broker-auth-ink);
+}

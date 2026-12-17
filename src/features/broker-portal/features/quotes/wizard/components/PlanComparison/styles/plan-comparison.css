@@ -6,7 +6,7 @@
 .compare-heading h1 { margin: 0; }
 .compare-controls { min-width: 0; }
 .compare-eyebrow { color: var(--health-primary); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-.compare-switch, .compare-pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; }
+.compare-switch, .compare-pill { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-pill); }
 .compare-switch { padding: 5px 10px; background: white; border: 1px solid var(--health-border); }
 .compare-pill { padding: 4px 9px; background: var(--health-primary-soft); color: var(--health-primary); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .compare-pill[data-selected='true'] { box-shadow: inset 0 0 0 1px var(--health-primary); }
@@ -17,10 +17,10 @@
 .compare-card { min-width: 0; border-radius: 20px; border: 1px solid var(--health-border); background: white; box-shadow: 0 1px 2px #103b360d; }
 .compare-slots, .compare-footer, .compare-empty { padding: 12px 15px; }
 .compare-slots .broker-choice { min-width: 185px; }
-.compare-slots .broker-choice-trigger { border-radius: 999px; }
+.compare-slots .broker-choice-trigger { border-radius: var(--radius-pill); }
 .compare-slots .broker-choice-options { min-width: min(250px, calc(100vw - 44px)); inset-inline-start: auto; }
 .plan-comparison .compare-heading button, .plan-comparison .compare-footer button,
-.compare-ai button, .compare-plan-head button { border-radius: 999px; }
+.compare-ai button, .compare-plan-head button { border-radius: var(--radius-pill); }
 .compare-ai { display: grid; gap: 10px; }
 .compare-ai ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; list-style: disc; }
 .compare-ai button[aria-pressed='true'] { border-color: var(--health-primary); background: var(--health-primary-soft); color: var(--health-primary); }
@@ -49,3 +49,30 @@
   .compare-ai ul { grid-template-columns: minmax(0, 1fr); }
   .compare-slots .broker-choice-options { inset-inline-start: 0; inset-inline-end: auto; }
 }
+
+/* Distinguish user uploads throughout the comparison without implying a recommendation. */
+.compare-scroll [data-uploaded='true'] {
+  background: #f0f8f4;
+  border-inline-start-color: #a5cbbd;
+  border-inline-end: 1px solid #a5cbbd;
+}
+.compare-scroll thead th[data-uploaded='true'] {
+  background: var(--health-primary-soft);
+  box-shadow: inset 0 4px 0 var(--health-primary);
+  padding-top: 18px;
+}
+.compare-uploaded-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  margin-bottom: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--health-primary);
+  color: white;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.compare-uploaded-label svg { width: 15px; height: 15px; stroke-width: 1.8; }

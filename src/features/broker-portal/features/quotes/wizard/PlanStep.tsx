@@ -559,6 +559,7 @@ export function PlanStep({
             </Button>
             <Button
               size="sm"
+              className="plan-compare-button"
               disabled={compareIds.length < 2}
               onClick={() => onCompareOpen?.(category.letter)}
             >

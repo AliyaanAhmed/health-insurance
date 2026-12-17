@@ -3,8 +3,5 @@
   "siteName": "Health Insurance SPA",
   "compiledPath": "dist",
   "defaultLandingPage": "index.html",
-  "bundleFilePatterns": [
-    "index-*.js",
-    "index-*.css"
-  ]
+  "bundleFilePatterns": []
 }

@@ -39,7 +39,7 @@
   align-items: center;
   gap: 4px;
   padding: 4px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--health-primary-soft);
   color: var(--health-primary);
   font-size: 11px;
@@ -147,7 +147,7 @@
   inset-block: 0;
   width: 38%;
   background: var(--health-primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   animation: census-upload 1s ease-in-out infinite alternate;
 }
 @keyframes census-upload {
@@ -246,7 +246,7 @@
   justify-content: center;
   gap: 6px;
   border: 1px solid #d7e5df;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #fff;
   color: #08675f;
   padding: 7px 13px;
@@ -374,7 +374,7 @@
 .census-quote-so-far dt { color: #526b65; font-size: 12px; }
 .census-quote-so-far dd { margin: 0; color: #103b36; font-size: 12px; font-weight: 600; text-align: end; }
 .census-quote-so-far dd span { color: #526b65; font-weight: 400; }
-.census-stat-track { display: block; width: 100%; height: 6px; overflow: hidden; border-radius: 999px; background: #e6efeb; }
+.census-stat-track { display: block; width: 100%; height: 6px; overflow: hidden; border-radius: var(--radius-pill); background: #e6efeb; }
 .census-stat-track > span { display: block; height: 100%; border-radius: inherit; background: #08675f; transition: width 180ms ease; }
 .census-ai-summary { padding: 14px; }
 .census-ai-summary > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -388,8 +388,7 @@
   --census-column-layout: minmax(0, 1fr);
   --census-column-gap: 18px;
 }
-.quote-wizard-columns,
-.quote-wizard .quote-wizard-actions {
+.quote-wizard-columns {
   display: grid;
   grid-template-columns: var(--census-column-layout);
   column-gap: var(--census-column-gap);
@@ -440,15 +439,15 @@
 .census-method-art {
   display: grid;
   place-items: center;
-  min-height: 108px;
+  min-height: 172px;
   border-bottom: 1px solid var(--health-border);
   background-color: var(--health-canvas);
   background-image: radial-gradient(ellipse at center, rgb(8 103 95 / 8%), transparent 65%);
   transition: background-color 180ms ease;
 }
 .census-method-art > svg.census-method-illustration {
-  width: 108px;
-  height: 90px;
+  width: 156px;
+  height: 132px;
   transition: transform 180ms ease;
 }
 .census-method:focus-within {
@@ -491,7 +490,7 @@
   min-height: 42px;
   padding: 6px 13px;
   border: 1px solid var(--health-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: white;
   color: var(--health-ink);
 }
@@ -530,7 +529,7 @@
   box-shadow: 0 4px 14px rgb(16 59 54 / 6%);
 }
 .quote-wizard-actions button,
-.census-file-fixes button { border-radius: 999px; }
+.census-file-fixes button { border-radius: var(--radius-pill); }
 @media (max-width: 639px) {
   .quote-wizard-actions > div { justify-content: space-between; gap: 6px; padding: 8px; }
   .quote-wizard-actions button { min-width: 0; padding-inline: 10px; }
@@ -566,4 +565,21 @@
   .census-manual-mode-bar,
   .census-manual-card-head { align-items: flex-start; flex-direction: column; }
   .census-manual-actions { width: 100%; justify-content: space-between; }
+}
+
+/* Keep actions in the main content flow, independent of the side rail height. */
+.quote-wizard-main-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+}
+.quote-wizard .quote-wizard-actions {
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
+.quote-wizard .quote-wizard-actions > div {
+  margin-top: 0;
 }

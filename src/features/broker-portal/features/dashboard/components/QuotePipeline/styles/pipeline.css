@@ -74,7 +74,7 @@
   height: 14px;
   padding: 2px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: white;
 }
 .bd-outcome-bar span,
@@ -132,7 +132,7 @@
 .bd-stage-track {
   display: block;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: white;
   overflow: hidden;
 }
@@ -142,7 +142,7 @@
 .bd-stage-track span {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 .bd-financials {
   display: flex;

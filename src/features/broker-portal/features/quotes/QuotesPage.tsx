@@ -1,4 +1,5 @@
 import { categoryDefaults, emirates, getPlan, planTiers } from '../../data/planCatalog'
+import { DashboardLoader } from '../../../../components/ui/DashboardLoader'
 import { useBroker } from '../../state/BrokerProvider'
 import type { BrokerQuote } from '../../state/BrokerProvider'
 import { useToast } from '../../components/ui/ToastProvider'
@@ -36,7 +37,6 @@ import { ConfirmDialog, DropdownMenu } from '../../components/ui/Overlay'
 import {
   EmptyState,
   ErrorState,
-  LoadingTable,
   QuoteStatusBadge,
 } from '../../components/ui/Feedback'
 import { QuoteFilterSelect } from './components/QuoteFilterSelect/QuoteFilterSelect'
@@ -212,7 +212,7 @@ export function QuotesPage() {
       label: 'Download proposal',
       icon: DownloadIcon,
       disabled: !T.pricing,
-      onClick: () => notify('Proposal PDF generated (preview downloads are disabled)', 'info'),
+      onClick: () => navigate(`/quotes/${T.id}/proposal`),
     },
     { divider: true, key: 'd' },
     {
@@ -239,6 +239,7 @@ export function QuotesPage() {
         <div className="px-4 pt-2">
           <Tabs
             label="Quote status"
+            wrap
             value={statusTab}
             onChange={(T) => {
               searchParams.set('tab', T)
@@ -355,7 +356,7 @@ export function QuotesPage() {
         {filterLabels.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2">
             {filterLabels.map((T) => (
-              <span key={T} className="rounded-full bg-wf-50 px-2 py-1 text-caption">
+              <span key={T} className="rounded-pill bg-wf-50 px-2 py-1 text-caption">
                 {T}
               </span>
             ))}
@@ -409,7 +410,7 @@ export function QuotesPage() {
           </div>
         )}
         {state === 'loading' ? (
-          <LoadingTable rows={8} cols={7} />
+          <DashboardLoader inline label="Loading quotes" />
         ) : state === 'error' ? (
           <ErrorState title="Couldn’t load quotes" onRetry={retry} />
         ) : activeQuotes.length === 0 ? (

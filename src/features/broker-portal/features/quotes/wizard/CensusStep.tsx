@@ -13,16 +13,23 @@ type CensusField = Exclude<keyof CensusMember, 'id'>
 import { validateCensus } from '../../../model/census'
 import { downloadText } from '../../../lib/downloads'
 import { censusTemplateCsv, censusTemplateFileName } from '../model/censusTemplate'
+import { CensusSummary } from './components/CensusWorkspace/CensusSummary'
 import { Card, FileUpload } from '../../../components/ui/PageLayout'
 import { Button } from '../../../components/ui/Button'
 import { Checkbox } from '../../../components/ui/Fields'
-import { CheckIcon, ChevronDownIcon, InfoIcon, PlusIcon, SparklesIcon, TrashIcon, TriangleExclamationPointIcon } from '../../../components/icons'
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  InfoIcon,
+  PlusIcon,
+  SparklesIcon,
+  TrashIcon,
+  TriangleExclamationPointIcon,
+} from '../../../components/icons'
 import { Pagination } from '../../../components/ui/Navigation'
 import { mapCensusRows, parseCensusCsv, prepareCensusImport } from '../model/censusImport'
 import { CensusValidationCounts } from './components/CensusWorkspace/CensusValidationCounts'
-import {
-  CensusEntry,
-} from './components/CensusWorkspace/CensusWorkspace'
+import { CensusEntry } from './components/CensusWorkspace/CensusWorkspace'
 const censusColumns = [
   'Employee No',
   'Employee Name',
@@ -68,6 +75,79 @@ const columnWidths = {
   category: 'min-w-[70px]',
   memberType: 'min-w-[80px]',
 }
+
+function CensusDropdown({
+  label,
+  value,
+  options,
+  error,
+  describedBy,
+  onChange,
+}: {
+  label: string
+  value: string
+  options: string[]
+  error?: string
+  describedBy?: string
+  onChange: (value: string) => void
+}) {
+  const id = React.useId()
+  const menu = React.useRef<HTMLDivElement>(null)
+  const trigger = React.useRef<HTMLButtonElement>(null)
+  return (
+    <div className="census-manual-select">
+      <button
+        ref={trigger}
+        type="button"
+        className={`census-manual-input${error ? ' has-error' : ''}`}
+        aria-label={label}
+        aria-invalid={!!error}
+        aria-describedby={describedBy}
+        aria-haspopup="listbox"
+        popoverTarget={id}
+        onClick={(event) => {
+          const anchor = event.currentTarget.getBoundingClientRect()
+          const panel = menu.current
+          if (!panel) return
+          const width = Math.min(Math.max(180, anchor.width), window.innerWidth - 16)
+          panel.style.width = width + 'px'
+          panel.style.left =
+            Math.max(8, Math.min(anchor.left, window.innerWidth - width - 8)) + 'px'
+          panel.style.top =
+            Math.max(8, Math.min(anchor.bottom + 4, window.innerHeight - 240)) + 'px'
+        }}
+      >
+        <span>{value || 'Select'}</span>
+        <ChevronDownIcon aria-hidden />
+      </button>
+      <div
+        ref={menu}
+        id={id}
+        popover="auto"
+        className="census-manual-options"
+        role="listbox"
+        aria-label={label}
+      >
+        {options.map((option) => (
+          <button
+            key={option}
+            type="button"
+            role="option"
+            aria-selected={value === option}
+            onClick={() => {
+              onChange(option)
+              menu.current?.hidePopover()
+              trigger.current?.focus()
+            }}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function CensusCell({
   row,
   field,
@@ -94,19 +174,14 @@ function CensusCell({
   return (
     <td className="border-b border-line px-1 py-1" title={error || undefined}>
       {s ? (
-        <select
-          aria-label={l}
-          aria-invalid={!!error}
-          aria-describedby={c}
+        <CensusDropdown
+          label={l}
           value={row[field]}
-          onChange={(o) => onChange(o.target.value)}
-          className={i}
-        >
-          {!s.includes(row[field]) && <option value={row[field]}>{row[field] || '—'}</option>}
-          {s.map((o) => (
-            <option key={o}>{o}</option>
-          ))}
-        </select>
+          options={s}
+          error={error}
+          describedBy={c}
+          onChange={onChange}
+        />
       ) : (
         <input
           aria-label={l}
@@ -127,7 +202,8 @@ function CensusCell({
   )
 }
 
-type ManualCensusField = 'employeeNo' | 'name' | 'relation' | 'dob' | 'gender' | 'marital' | 'category'
+type ManualCensusField =
+  'employeeNo' | 'name' | 'relation' | 'dob' | 'gender' | 'marital' | 'category'
 
 const manualOptions: Partial<Record<ManualCensusField, { value: string; label: string }[]>> = {
   relation: [
@@ -135,8 +211,14 @@ const manualOptions: Partial<Record<ManualCensusField, { value: string; label: s
     { value: 'Spouse', label: 'Spouse' },
     { value: 'Son', label: 'Child' },
   ],
-  gender: [{ value: 'Male', label: 'Male' }, { value: 'Female', label: 'Female' }],
-  marital: [{ value: 'Single', label: 'Single' }, { value: 'Married', label: 'Married' }],
+  gender: [
+    { value: 'Male', label: 'Male' },
+    { value: 'Female', label: 'Female' },
+  ],
+  marital: [
+    { value: 'Single', label: 'Single' },
+    { value: 'Married', label: 'Married' },
+  ],
   category: categoryLetters.slice(0, 3).map((value) => ({ value, label: `Cat ${value}` })),
 }
 
@@ -157,10 +239,19 @@ function ManualCensusCell({
   const menu = React.useRef<HTMLDivElement>(null)
   const trigger = React.useRef<HTMLButtonElement>(null)
   const inputId = React.useId()
-  const label = field === 'dob' ? 'Date of birth' : field === 'name' ? 'Full name' : field === 'employeeNo' ? 'Employee number' : field
+  const label =
+    field === 'dob'
+      ? 'Date of birth'
+      : field === 'name'
+        ? 'Full name'
+        : field === 'employeeNo'
+          ? 'Employee number'
+          : field
   const value = row[field]
-  const displayValue = options?.find((option) => option.value === value)?.label ||
-    (field === 'relation' && value === 'Daughter' ? 'Child' : value) || 'Select'
+  const displayValue =
+    options?.find((option) => option.value === value)?.label ||
+    (field === 'relation' && value === 'Daughter' ? 'Child' : value) ||
+    'Select'
 
   return (
     <td className="census-manual-cell">
@@ -190,24 +281,31 @@ function ManualCensusCell({
             <span>{displayValue}</span>
             <ChevronDownIcon aria-hidden />
           </button>
-            <div ref={menu} id={`${inputId}-options`} popover="auto" className="census-manual-options" role="listbox" aria-labelledby={inputId}>
-              {options.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  role="option"
-                  aria-selected={value === option.value}
-                  onClick={() => {
-                    onChange(option.value)
-                    menu.current?.hidePopover()
-                    trigger.current?.focus()
-                    onBlur()
-                  }}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
+          <div
+            ref={menu}
+            id={`${inputId}-options`}
+            popover="auto"
+            className="census-manual-options"
+            role="listbox"
+            aria-labelledby={inputId}
+          >
+            {options.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                role="option"
+                aria-selected={value === option.value}
+                onClick={() => {
+                  onChange(option.value)
+                  menu.current?.hidePopover()
+                  trigger.current?.focus()
+                  onBlur()
+                }}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
         </div>
       ) : (
         <input
@@ -217,14 +315,22 @@ function ManualCensusCell({
           aria-label={label}
           aria-invalid={!!error}
           aria-describedby={error ? `${inputId}-error` : undefined}
-          placeholder={field === 'dob' ? 'DD-MM-YYYY' : field === 'employeeNo' ? 'e.g. E001' : 'Enter name'}
+          placeholder={
+            field === 'dob' ? 'DD-MM-YYYY' : field === 'employeeNo' ? 'e.g. E001' : 'Enter name'
+          }
           value={value}
-          onChange={(event) => onChange(field === 'dob' ? formatCensusDate(event.target.value) : event.target.value)}
+          onChange={(event) =>
+            onChange(field === 'dob' ? formatCensusDate(event.target.value) : event.target.value)
+          }
           onBlur={onBlur}
           className={`census-manual-input${error ? ' has-error' : ''}${value ? ' is-filled' : ''}`}
         />
       )}
-      {error && <span id={`${inputId}-error`} className="sr-only">{error}</span>}
+      {error && (
+        <span id={`${inputId}-error`} className="sr-only">
+          {error}
+        </span>
+      )}
     </td>
   )
 }
@@ -308,7 +414,9 @@ function ManualCensusWorkspace({
         <header className="census-manual-card-head">
           <div>
             <h2>Census</h2>
-            <p>Manual entry · {rows.length} {rows.length === 1 ? 'row' : 'rows'}</p>
+            <p>
+              Manual entry · {rows.length} {rows.length === 1 ? 'row' : 'rows'}
+            </p>
           </div>
           <div className="census-manual-actions">
             <button
@@ -330,8 +438,14 @@ function ManualCensusWorkspace({
             <thead>
               <tr>
                 <th scope="col">#</th>
-                {fields.map(({ key, label }) => <th key={key} scope="col">{label}</th>)}
-                <th scope="col"><span className="sr-only">Remove row</span></th>
+                {fields.map(({ key, label }) => (
+                  <th key={key} scope="col">
+                    {label}
+                  </th>
+                ))}
+                <th scope="col">
+                  <span className="sr-only">Remove row</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -347,7 +461,9 @@ function ManualCensusWorkspace({
                           key={key}
                           row={row}
                           field={key}
-                          error={showAllErrors || touched.has(`${row.id}:${key}`) ? error : undefined}
+                          error={
+                            showAllErrors || touched.has(`${row.id}:${key}`) ? error : undefined
+                          }
                           onChange={(value) => onChangeCell(row.id, key, value)}
                           onBlur={() => onBlur(row.id, key)}
                         />
@@ -355,7 +471,11 @@ function ManualCensusWorkspace({
                     })}
                     <td className="census-manual-remove">
                       {index > 0 && (
-                        <button type="button" aria-label={`Remove row ${index + 1}`} onClick={() => onRemoveRow(row.id)}>
+                        <button
+                          type="button"
+                          aria-label={`Remove row ${index + 1}`}
+                          onClick={() => onRemoveRow(row.id)}
+                        >
                           <TrashIcon aria-hidden />
                         </button>
                       )}
@@ -364,7 +484,11 @@ function ManualCensusWorkspace({
                 )
               })}
               {displayRows.length === 0 && (
-                <tr><td colSpan={9} className="census-manual-empty">No rows with errors.</td></tr>
+                <tr>
+                  <td colSpan={9} className="census-manual-empty">
+                    No rows with errors.
+                  </td>
+                </tr>
               )}
             </tbody>
           </table>
@@ -373,24 +497,39 @@ function ManualCensusWorkspace({
       {issues.length > 0 && (
         <section className="census-ai-card" aria-label="Census suggestions">
           <header>
-            <span className="census-ai-badge"><SparklesIcon aria-hidden /> AI suggestions</span>
+            <span className="census-ai-badge">
+              <SparklesIcon aria-hidden /> AI suggestions
+            </span>
             <p>Resolve these details before pricing your quote.</p>
           </header>
           <ul>
             {issues.slice(0, 6).map((issue) => {
-              const childRelation = issue.field === 'relation' && issue.row.relation.toLowerCase() === 'wife'
+              const childRelation =
+                issue.field === 'relation' && issue.row.relation.toLowerCase() === 'wife'
               return (
                 <li key={issue.issueKey}>
                   <div>
-                    <strong>Row {issue.index + 1}: {issue.label}</strong>
+                    <strong>
+                      Row {issue.index + 1}: {issue.label}
+                    </strong>
                     <span>{issue.message}</span>
                   </div>
                   <div className="census-issue-actions">
                     {childRelation && (
-                      <button type="button" onClick={() => onChangeCell(issue.row.id, 'relation', 'Spouse')}>Apply Spouse</button>
+                      <button
+                        type="button"
+                        onClick={() => onChangeCell(issue.row.id, 'relation', 'Spouse')}
+                      >
+                        Apply Spouse
+                      </button>
                     )}
-                    <details><summary>Why?</summary><p>{issue.label} is used to validate the census before plan pricing.</p></details>
-                    <button type="button" onClick={() => onDismissIssue(issue.issueKey)}>Dismiss</button>
+                    <details>
+                      <summary>Why?</summary>
+                      <p>{issue.label} is used to validate the census before plan pricing.</p>
+                    </details>
+                    <button type="button" onClick={() => onDismissIssue(issue.issueKey)}>
+                      Dismiss
+                    </button>
                   </div>
                 </li>
               )
@@ -399,7 +538,9 @@ function ManualCensusWorkspace({
         </section>
       )}
       {blocking === 0 && rows.length > 0 && (
-        <div className="census-valid-strip" role="status"><CheckIcon aria-hidden /> All entered rows are valid.</div>
+        <div className="census-valid-strip" role="status">
+          <CheckIcon aria-hidden /> All entered rows are valid.
+        </div>
       )}
     </>
   )
@@ -421,7 +562,7 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
   const [categoryFilter, setCategoryFilter] = React.useState('')
   const [page, setPage] = React.useState(1)
   const [pageSize, setPageSize] = React.useState(10)
-  const lastFile = React.useRef<File | null | undefined>(undefined)
+  const uploadInput = React.useRef<HTMLInputElement>(null)
   const uploadGeneration = React.useRef(0)
   React.useEffect(
     () => () => {
@@ -445,6 +586,10 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
   async function uploadCensus(file: File | null, uploadError?: string) {
     if (uploadError) {
       u(uploadError)
+      return
+    }
+    if (file && (!/\.(xlsx|csv)$/i.test(file.name) || file.size > 5 * 1024 * 1024)) {
+      u('Choose an .xlsx or .csv file up to 5 MB.')
       return
     }
     if (i === 'uploading') return
@@ -474,7 +619,6 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
       const source = prepareCensusImport(sheet)
       const members = mapCensusRows(source)
       if (generation !== uploadGeneration.current) return
-      lastFile.current = file
       update({
         census: members,
         censusFile: fileInfo,
@@ -502,7 +646,10 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
     b('grid')
     f(false)
     if (!draft.census.length) {
-      update({ census: [blankManualMember(`manual-${Date.now()}`)], censusValidationStarted: false })
+      update({
+        census: [blankManualMember(`manual-${Date.now()}`)],
+        censusValidationStarted: false,
+      })
     }
   }
   const addManualRow = () => {
@@ -532,11 +679,26 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
   }
   return (
     <div className="census-workspace">
+      <input
+        ref={uploadInput}
+        type="file"
+        accept=".xlsx,.csv"
+        hidden
+        aria-label="Upload census file"
+        onChange={(event) => {
+          const file = event.target.files?.[0]
+          if (file) {
+            if (file.size > 5 * 1024 * 1024) u('File must be 5 MB or smaller.')
+            else void uploadCensus(file)
+          }
+          event.target.value = ''
+        }}
+      />
       {entryMode === 'choice' && (
         <CensusEntry
           columns={censusColumns}
           onDownload={te}
-          onSample={() => void uploadCensus(null)}
+          onUpload={() => uploadInput.current?.click()}
           onManual={startManualEntry}
         />
       )}
@@ -547,53 +709,50 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
             <h2>Manual census entry</h2>
             <p>Enter each employee and dependant. Your rows are saved as you work.</p>
           </div>
-          <button type="button" className="census-switch-upload" onClick={() => setEntryMode('choice')}>
+          <button
+            type="button"
+            className="census-switch-upload"
+            onClick={() => setEntryMode('choice')}
+          >
             Switch to file upload
           </button>
         </div>
       )}
-      {entryMode !== 'manual' && <div className={a ? 'census-upload-file' : 'census-upload-empty'}>
-        <FileUpload
-          file={a}
-          status={i}
-          progress={i === 'done' ? 100 : 0}
-          uploadedLabel={`Uploaded · ${draft.census.length} rows`}
-          hint="Accepted formats: .xlsx, .csv · Max file size 5 MB"
-          fileActions={
-            i === 'done' &&
-            lastFile.current !== undefined && (
-              <button
-                type="button"
-                className="census-pill"
-                onClick={() => {
-                  if (lastFile.current !== undefined) void uploadCensus(lastFile.current)
-                }}
-              >
-                Replay upload
-              </button>
-            )
-          }
-          onFile={uploadCensus}
-          onRemove={() => {
-            if (i === 'uploading') return
-            s(null)
-            lastFile.current = undefined
-            l('idle')
-            u('')
-            update({
-              census: [],
-              censusFile: null,
-            })
-            setEntryMode('choice')
-            b(null)
-          }}
-        />
-        {d && (
-          <p role="alert" className="mt-2 text-caption text-danger">
-            {d}
-          </p>
-        )}
-      </div>}
+      {entryMode !== 'manual' && a && (
+        <div className={a ? 'census-upload-file' : 'census-upload-empty'}>
+          <FileUpload
+            file={a}
+            status={i}
+            progress={i === 'done' ? 100 : 0}
+            uploadedLabel={`Uploaded · ${draft.census.length} rows`}
+            hint="Accepted formats: .xlsx, .csv · Max file size 5 MB"
+            onFile={uploadCensus}
+            onRemove={() => {
+              if (i === 'uploading') return
+              s(null)
+              l('idle')
+              u('')
+              update({
+                census: [],
+                censusFile: null,
+              })
+              setEntryMode('choice')
+              b(null)
+            }}
+          />
+          {d && (
+            <p role="alert" className="mt-2 text-caption text-danger">
+              {d}
+            </p>
+          )}
+        </div>
+      )}
+      {!a && d && (
+        <p role="alert" className="text-caption text-danger">
+          {d}
+        </p>
+      )}
+      {entryMode === 'file' && a && i === 'done' && <CensusSummary draft={draft} />}
       {entryMode !== 'choice' && (
         <CensusValidationCounts
           total={draft.census.length}
@@ -622,9 +781,15 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
           }}
           onDismissIssue={(key) => setDismissedIssues((current) => new Set(current).add(key))}
           onChangeCell={(rowId, field, value) =>
-            update({ census: draft.census.map((row) => row.id === rowId ? { ...row, [field]: value } : row) })
+            update({
+              census: draft.census.map((row) =>
+                row.id === rowId ? { ...row, [field]: value } : row,
+              ),
+            })
           }
-          onRemoveRow={(rowId) => update({ census: draft.census.filter((row) => row.id !== rowId) })}
+          onRemoveRow={(rowId) =>
+            update({ census: draft.census.filter((row) => row.id !== rowId) })
+          }
         />
       )}
       {entryMode === 'file' && draft.census.length > 0 && (
@@ -634,7 +799,9 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
               {_.blocking > 0 && (
                 <div className="census-status-pill census-status-error" role="status">
                   <InfoIcon aria-hidden />
-                  <span>{_.blocking} {_.blocking === 1 ? 'row needs' : 'rows need'} attention</span>
+                  <span>
+                    {_.blocking} {_.blocking === 1 ? 'row needs' : 'rows need'} attention
+                  </span>
                   <button
                     type="button"
                     onClick={() => {
@@ -648,7 +815,11 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
                 </div>
               )}
               {_.warnings.map((warning) => (
-                <div className="census-status-pill census-status-warning" key={warning} role="status">
+                <div
+                  className="census-status-pill census-status-warning"
+                  key={warning}
+                  role="status"
+                >
                   <TriangleExclamationPointIcon aria-hidden />
                   <span>{warning}</span>
                 </div>
@@ -684,107 +855,127 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
             <div className="census-inline-review" aria-label="Rows needing attention">
               {visibleRows.map((row) => (
                 <section key={row.id}>
-                  <h3>Row {draft.census.indexOf(row) + 1} · {row.name || row.employeeNo || 'Unnamed member'}</h3>
-                  <table><tbody>
-                    {templateColumnCount.filter((field) => _.errors[row.id]?.[field]).map((field) => (
-                      <tr key={field}>
-                        <th scope="row">
-                          {censusColumns[templateColumnCount.indexOf(field)]}
-                          <span>{_.errors[row.id]?.[field]}</span>
-                        </th>
-                        <CensusCell
-                          row={row}
-                          field={field}
-                          error={_.errors[row.id]?.[field]}
-                          onChange={(value) => update((current) => ({
-                            ...current,
-                            census: current.census.map((member) =>
-                              member.id === row.id ? { ...member, [field]: value } : member,
-                            ),
-                          }))}
-                        />
-                      </tr>
-                    ))}
-                  </tbody></table>
+                  <h3>
+                    Row {draft.census.indexOf(row) + 1} ·{' '}
+                    {row.name || row.employeeNo || 'Unnamed member'}
+                  </h3>
+                  <table>
+                    <tbody>
+                      {templateColumnCount
+                        .filter((field) => _.errors[row.id]?.[field])
+                        .map((field) => (
+                          <tr key={field}>
+                            <th scope="row">
+                              {censusColumns[templateColumnCount.indexOf(field)]}
+                              <span>{_.errors[row.id]?.[field]}</span>
+                            </th>
+                            <CensusCell
+                              row={row}
+                              field={field}
+                              error={_.errors[row.id]?.[field]}
+                              onChange={(value) =>
+                                update((current) => ({
+                                  ...current,
+                                  census: current.census.map((member) =>
+                                    member.id === row.id ? { ...member, [field]: value } : member,
+                                  ),
+                                }))
+                              }
+                            />
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
                 </section>
               ))}
-              {!Q.length && <div className="census-valid-strip" role="status"><CheckIcon aria-hidden /> All entered rows are valid.</div>}
+              {!Q.length && (
+                <div className="census-valid-strip" role="status">
+                  <CheckIcon aria-hidden /> All entered rows are valid.
+                </div>
+              )}
             </div>
-          ) : <>
-          <div className="census-roster-filters" role="group" aria-label="Filter by category">
-            {['', ...categoryLetters.slice(0, draft.categoryCount)].map((category) => (
-              <button
-                className="census-pill"
-                key={category}
-                type="button"
-                aria-pressed={categoryFilter === category}
-                onClick={() => {
-                  setCategoryFilter(category)
-                  setPage(1)
-                }}
-              >
-                {category ? `Category ${category}` : 'All categories'}
-              </button>
-            ))}
-          </div>
-          <div className="census-roster-scroll" role="region" aria-label="Census member table" tabIndex={0}>
-            <table className="census-roster-table">
-              <thead>
-                <tr>
-                  <th className="wf-th w-10">{'#'}</th>
-                  {censusColumns.map((I) => (
-                    <th key={I} className="wf-th">
-                      {I.replace(' (DD-MM-YYYY)', '').replace(' (HSB/LSB)', '')}
-                    </th>
-                  ))}
-                  <th className="wf-th w-10">
-                    <span className="sr-only">{'Delete'}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibleRows.map((I) => (
-                  <tr key={I.id} className={_.errors[I.id] ? 'bg-danger-50/40' : ''}>
-                    <td className="border-b border-line px-2 text-caption text-muted">
-                      {draft.census.indexOf(I) + 1}
-                    </td>
-                    {templateColumnCount.map((U) => {
-                      var j
-                      return (
-                        <CensusCell
-                          key={U}
-                          row={I}
-                          field={U}
-                          error={(j = _.errors[I.id]) == null ? undefined : j[U]}
-                          onChange={(z) =>
-                            re(draft.census.map((B) => (B.id === I.id ? { ...B, [U]: z } : B)))
-                          }
-                        />
-                      )
-                    })}
-                    <td className="border-b border-line px-1">
-                      <button
-                        type="button"
-                        aria-label={`Delete row ${draft.census.indexOf(I) + 1}`}
-                        onClick={() => re(draft.census.filter((U) => U.id !== I.id))}
-                        className="rounded p-1 text-muted hover:bg-primary-soft hover:text-danger"
-                      >
-                        <TrashIcon className="h-4 w-4" />
-                      </button>
-                    </td>
-                  </tr>
+          ) : (
+            <>
+              <div className="census-roster-filters" role="group" aria-label="Filter by category">
+                {['', ...categoryLetters.slice(0, draft.categoryCount)].map((category) => (
+                  <button
+                    className="census-pill"
+                    key={category}
+                    type="button"
+                    aria-pressed={categoryFilter === category}
+                    onClick={() => {
+                      setCategoryFilter(category)
+                      setPage(1)
+                    }}
+                  >
+                    {category ? `Category ${category}` : 'All categories'}
+                  </button>
                 ))}
-                {Q.length === 0 && (
-                  <tr>
-                    <td colSpan={12} className="p-6 text-center text-muted">
-                      {m ? 'No rows with errors.' : 'No rows yet. Add a row or upload a file.'}
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-          </>}
+              </div>
+              <div
+                className="census-roster-scroll"
+                role="region"
+                aria-label="Census member table"
+                tabIndex={0}
+              >
+                <table className="census-roster-table">
+                  <thead>
+                    <tr>
+                      <th className="wf-th w-10">{'#'}</th>
+                      {censusColumns.map((I) => (
+                        <th key={I} className="wf-th">
+                          {I.replace(' (DD-MM-YYYY)', '').replace(' (HSB/LSB)', '')}
+                        </th>
+                      ))}
+                      <th className="wf-th w-10">
+                        <span className="sr-only">{'Delete'}</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleRows.map((I) => (
+                      <tr key={I.id} className={_.errors[I.id] ? 'bg-danger-50/40' : ''}>
+                        <td className="border-b border-line px-2 text-caption text-muted">
+                          {draft.census.indexOf(I) + 1}
+                        </td>
+                        {templateColumnCount.map((U) => {
+                          var j
+                          return (
+                            <CensusCell
+                              key={U}
+                              row={I}
+                              field={U}
+                              error={(j = _.errors[I.id]) == null ? undefined : j[U]}
+                              onChange={(z) =>
+                                re(draft.census.map((B) => (B.id === I.id ? { ...B, [U]: z } : B)))
+                              }
+                            />
+                          )
+                        })}
+                        <td className="border-b border-line px-1">
+                          <button
+                            type="button"
+                            aria-label={`Delete row ${draft.census.indexOf(I) + 1}`}
+                            onClick={() => re(draft.census.filter((U) => U.id !== I.id))}
+                            className="rounded p-1 text-muted hover:bg-primary-soft hover:text-danger"
+                          >
+                            <TrashIcon className="h-4 w-4" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                    {Q.length === 0 && (
+                      <tr>
+                        <td colSpan={12} className="p-6 text-center text-muted">
+                          {m ? 'No rows with errors.' : 'No rows yet. Add a row or upload a file.'}
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
           <Pagination
             page={currentPage}
             pageCount={pageCount}

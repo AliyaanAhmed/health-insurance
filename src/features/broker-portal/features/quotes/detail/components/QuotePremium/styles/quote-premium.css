@@ -44,7 +44,7 @@
   gap: 6px;
   padding: 3px 8px;
   border: 1px solid var(--health-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: white;
   color: var(--health-primary);
   font-size: 11px;
@@ -76,12 +76,12 @@
   gap: 3px;
   padding: 3px;
   border: 1px solid var(--health-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: white;
 }
 .quote-premium-period button {
   padding: 5px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--health-muted);
   font-size: 12px;
   font-weight: 600;
@@ -101,7 +101,7 @@
   display: flex;
   overflow: hidden;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 .quote-premium [data-segment='premium'] {
   background: var(--health-primary);
@@ -206,5 +206,5 @@
   gap: 8px;
 }
 .quote-premium-actions button {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }

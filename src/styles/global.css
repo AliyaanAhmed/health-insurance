@@ -23,6 +23,7 @@
   --font-heading: 'Manrope Variable', 'Noto Sans Arabic Variable', sans-serif;
   --font-body: 'Inter Variable', 'Noto Sans Arabic Variable', sans-serif;
   --radius-control: 12px;
+  --radius-pill: 10px;
   --radius-card: 20px;
   --app-header-height: 76px;
   --scrollbar-thumb: #9ab8ac;

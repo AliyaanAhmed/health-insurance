@@ -1,14 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
   CircleExclamationPointIcon,
   ClockIcon,
-  FileTextIcon,
+  FileTextIcon, 
 } from '../../../../components/icons'
 import type { FollowUp } from '../../dashboardModel'
 
 const actions = {
+  quote: { icon: FileTextIcon, label: 'Continue', tone: 'primary' },
+  maf: { icon: FileTextIcon, label: 'Review MAF', tone: 'warning' },
   census: { icon: CircleExclamationPointIcon, label: 'Fix census', tone: 'error' },
   renewal: { icon: ClockIcon, label: 'Review', tone: 'warning' },
   upload: { icon: FileTextIcon, label: 'Upload', tone: 'primary' },
@@ -25,7 +27,9 @@ export function ActionRequired({
   const [page, setPage] = useState(1)
   const pageCount = Math.max(1, Math.ceil(followUps.length / rowsPerPage))
   const currentPage = Math.min(page, pageCount)
-  if (page !== currentPage) setPage(currentPage)
+  useEffect(() => {
+    setPage((current) => Math.min(current, pageCount))
+  }, [pageCount])
   const start = (currentPage - 1) * rowsPerPage
   const visibleFollowUps = followUps.slice(start, start + rowsPerPage)
 
@@ -41,7 +45,7 @@ export function ActionRequired({
       {followUps.length === 0 ? (
         <p className="bd-empty">All caught up</p>
       ) : (
-        <ul className={visibleFollowUps.length === rowsPerPage ? 'bd-action-list is-full' : 'bd-action-list'}>
+        <ul className="bd-action-list">
           {visibleFollowUps.map((action) => {
             const { icon: Icon, label, tone } = actions[action.kind]
             return (
@@ -65,7 +69,7 @@ export function ActionRequired({
           })}
         </ul>
       )}
-      {pageCount > 1 && (
+      {followUps.length > 0 && (
         <nav className="bd-action-pagination" aria-label="Action required pages">
           <span role="status">
             {start + 1}–{start + visibleFollowUps.length} of {followUps.length} actions
@@ -79,7 +83,9 @@ export function ActionRequired({
             >
               <ChevronLeftIcon aria-hidden />
             </button>
-            <span className="bd-action-page-indicator">Page {currentPage} of {pageCount}</span>
+            <span className="bd-action-page-indicator">
+              Page {currentPage} of {pageCount}
+            </span>
             <button
               type="button"
               aria-label="Next actions page"

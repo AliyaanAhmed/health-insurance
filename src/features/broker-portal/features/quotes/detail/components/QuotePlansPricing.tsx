@@ -68,7 +68,7 @@ export function QuotePlansPricing({ quote }: { quote: BrokerQuote }) {
         <EmptyState title="Not priced yet" body="Choose plans and benefits to price this quote." />
       )}
       {quote.planSnapshot && (
-        <QuotePlanRegister snapshot={quote.planSnapshot} uploads={quote.uploadedPlans} />
+        <QuotePlanRegister snapshot={quote.planSnapshot} />
       )}
     </div>
   )

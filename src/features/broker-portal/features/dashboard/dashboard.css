@@ -70,7 +70,7 @@
   align-items: center;
   gap: 4px;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--health-primary-soft);
   color: var(--health-primary);
   white-space: nowrap;

@@ -1,5 +1,7 @@
 import { quoteStatusGroups, quoteStatuses } from '../../data/demoQuotes'
 import { daysBetween, today } from '../../lib/formatters'
+import { validateCensus } from '../../model/census'
+import { completedMafStatuses } from '../../data/planCatalog'
 import { isExpiring } from '../../model/quoteNavigation'
 import type { BrokerQuote } from '../../state/BrokerProvider'
 
@@ -15,7 +17,7 @@ export const pipelineStages = [
 ] as const
 
 export type DashboardFilter = (typeof pipelineStages)[number]['key'] | 'all' | 'expiring'
-export type FollowUpKind = 'census' | 'renewal' | 'upload'
+export type FollowUpKind = 'census' | 'renewal' | 'upload' | 'quote' | 'maf'
 export type FollowUp = { kind: FollowUpKind; quote: BrokerQuote; title: string; detail: string }
 
 export function dashboardQuoteStatus(quote: BrokerQuote) {
@@ -61,30 +63,74 @@ export function getDashboardOverview(quotes: readonly BrokerQuote[]) {
       ].includes(quote.status),
     )
     .reduce((sum, quote) => sum + (quote.pricing?.total ?? 0), 0)
-  const followUps: FollowUp[] = [
-    ...quotes
-      .filter((quote) => quote.status === 'draft' && quote.step === 2)
-      .map((quote) => ({
-        kind: 'census' as const,
+  const followUps: FollowUp[] = []
+  for (const quote of quotes) {
+    if (quote.archived || ['sold', 'lost', 'withdrawn'].includes(quote.status)) continue
+    if (['draft', 'in_progress'].includes(quote.status)) {
+      const invalid = validateCensus(quote.census, quote.categoryCount).blocking
+      const censusIncomplete = !quote.census.length || invalid > 0
+      const stage =
+        quote.step <= 1
+          ? 'Company details incomplete'
+          : censusIncomplete
+            ? invalid
+              ? 'Census rows need attention'
+              : 'Census not finished'
+            : quote.categories.some((category) => !category.planId)
+              ? 'Plan selection not finished'
+              : quote.step <= 4
+                ? 'Benefits and pricing need review'
+                : 'Quote ready to submit'
+      followUps.push({
+        kind: quote.step > 1 && censusIncomplete ? 'census' : 'quote',
         quote,
-        title: 'Census not finished',
+        title: stage,
         detail: quote.company,
-      })),
-    ...expiring.slice(0, 3).map((quote) => ({
-      kind: 'renewal' as const,
-      quote,
-      title: quote.company,
-      detail: `Expires in ${daysBetween(today(), quote.validUntil)} days`,
-    })),
-    ...quotes
-      .filter((quote) => quote.status === 'under_review' && quote.pricing?.mafCount)
-      .map((quote) => ({
-        kind: 'upload' as const,
+      })
+    }
+    if (isExpiring(quote))
+      followUps.push({
+        kind: 'renewal',
         quote,
-        title: `${quote.pricing?.mafCount} MAF forms pending`,
+        title: quote.company,
+        detail: `Expires in ${daysBetween(today(), quote.validUntil)} days`,
+      })
+    if (quote.maf && !quote.maf.submittedToUw) {
+      const pending = quote.maf.members.filter(
+        (member) => !completedMafStatuses.includes(member.status),
+      ).length
+      const review = quote.maf.members.filter(
+        (member) => member.status === 'needs_review' && !member.reviewed,
+      ).length
+      if (pending || review)
+        followUps.push({
+          kind: 'maf',
+          quote,
+          title: pending ? `${pending} MAF forms pending` : `${review} MAF forms need review`,
+          detail: quote.company,
+        })
+    } else if (!quote.maf && quote.status === 'accepted') {
+      followUps.push({
+        kind: 'maf',
+        quote,
+        title: 'Send member application forms',
         detail: quote.company,
-      })),
-  ]
+      })
+    } else if (!quote.maf && quote.status === 'under_review') {
+      const pending = Math.max(
+        0,
+        (quote.pricing?.mafCount ?? 0) -
+          quote.attachments.filter((file) => file.type === 'MAF').length,
+      )
+      if (pending)
+        followUps.push({
+          kind: 'upload',
+          quote,
+          title: `${pending} MAF forms pending`,
+          detail: quote.company,
+        })
+    }
+  }
 
   return {
     stageCounts,

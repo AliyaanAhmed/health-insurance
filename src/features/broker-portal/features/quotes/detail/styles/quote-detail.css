@@ -22,12 +22,15 @@
 .quote-journey {
   display: grid;
   gap: 16px;
+  width: 100%;
   padding: 16px;
 }
 .quote-journey-stages {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  margin: 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: 100%;
+  margin-block: 0;
+  margin-inline: auto;
   padding: 0;
   list-style: none;
 }
@@ -36,17 +39,17 @@
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 7px;
+  gap: 9px;
   padding-inline: 4px;
   text-align: center;
   color: var(--health-muted);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 .quote-journey-stages li:not(:last-child)::after {
   content: '';
   position: absolute;
-  inset: 15px -50% auto 50%;
+  inset: 19px -50% auto 50%;
   height: 2px;
   background: var(--health-border);
 }
@@ -58,8 +61,8 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--health-border);
   border-radius: 50%;
   background: white;
@@ -90,7 +93,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 16px;
-  padding: 10px 14px;
+  padding: 13px 18px;
   border-radius: 12px;
   background: var(--health-canvas);
 }

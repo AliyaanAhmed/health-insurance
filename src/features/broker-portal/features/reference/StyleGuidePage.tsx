@@ -179,7 +179,7 @@ export function StyleGuidePage() {
                 k.scrollIntoView({ behavior: 'smooth' })
               }
             }}
-            className="shrink-0 rounded-full border border-line bg-white px-3 py-1.5 text-[13px] font-semibold text-ink hover:border-primary hover:text-primary"
+            className="shrink-0 rounded-pill border border-line bg-white px-3 py-1.5 text-[13px] font-semibold text-ink hover:border-primary hover:text-primary"
           >
             {A}
           </a>
@@ -218,7 +218,7 @@ export function StyleGuidePage() {
               <div className="mt-3 flex items-end gap-4">
                 <div className="h-16 w-16 rounded-lg border border-control bg-primary-soft" />
                 <div className="h-12 w-16 rounded border border-control bg-primary-soft" />
-                <div className="h-8 w-16 rounded-full border border-control bg-primary-soft" />
+                <div className="h-8 w-16 rounded-pill border border-control bg-primary-soft" />
               </div>
               <p className="mt-2 text-caption text-muted">
                 {'Cards 20px · controls 12px · pills 999px'}
@@ -463,7 +463,7 @@ export function StyleGuidePage() {
                 <tr>
                   <td className="py-2 font-semibold text-ink">{'Pill / link'}</td>
                   <td>
-                    <span className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4 text-[13px] font-semibold">
+                    <span className="inline-flex h-10 items-center gap-1.5 rounded-pill border border-line px-4 text-[13px] font-semibold">
                       {'How it works '}
                       <ArrowUpRightIcon className="h-4 w-4 text-primary" />
                     </span>

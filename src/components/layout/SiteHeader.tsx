@@ -24,17 +24,23 @@ export function SiteHeader({ page }: { page: string }) {
       >
         {t('Skip to content')}
       </a>
-      <header className="site-header">
+      <header className={page === 'home' ? 'site-header public-page-header' : 'site-header'}>
         <a
           className="brand"
           href="#/"
           aria-label="InsureAI Health"
           aria-current={page === 'home' ? 'page' : undefined}
         >
-          <Heartbeat className="brand-symbol" weight="duotone" />
+          {page === 'home' ? (
+            <span className="public-brand-symbol">
+              <Heartbeat size={20} aria-hidden />
+            </span>
+          ) : (
+            <Heartbeat className="brand-symbol" weight="duotone" />
+          )}
           <span>
-            <b>InsureAI</b>
-            <span className="brand-product">Health</span>
+            <b>{page === 'home' ? 'Insure' : 'InsureAI'}</b>
+            <span className="brand-product">{page === 'home' ? 'AI Health' : 'Health'}</span>
           </span>
         </a>
         <div className="header-actions">
@@ -45,7 +51,7 @@ export function SiteHeader({ page }: { page: string }) {
                 href="#/dashboard"
                 aria-current={page === 'dashboard' ? 'page' : undefined}
               >
-                {t('Dashboard')}
+                {t(page === 'home' ? 'Sign in as a broker' : 'Dashboard')}
               </a>
             </nav>
           )}

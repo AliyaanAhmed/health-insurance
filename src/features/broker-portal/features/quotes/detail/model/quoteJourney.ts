@@ -12,18 +12,16 @@ export function buildQuoteTimeline(e: BrokerQuote, t: BrokerName) {
   const s = e.createdAt
   const i = e.maf ? e.maf.members.filter((u) => completedMafStatuses.includes(u.status)).length : 0
   const l = (u: number) =>
-    u === 2 || u === 3 || u === 8
+    u === 3 || u === 6
       ? demoRoles.name
-      : u === 9
-        ? 'Orient policy team'
-        : u === 7
-          ? 'Members'
-          : t.name
+      : u === 5
+        ? 'Members'
+        : t.name
   const c: Partial<Record<string, string>> = {
     draft: 'Quote created from census upload',
-    submitted: 'Submitted with trade licence and census',
+    submitted: 'Quote submitted to underwriting',
     under_review: 'Underwriter reviewing census and pricing',
-    quoted: 'Approved at indicative terms',
+    quoted: 'Indicative terms prepared for the proposal',
     proposal_sent: `Proposal emailed to ${((d = e.contact) == null ? undefined : d.email) ?? 'client'}`,
     accepted: 'Client signed the proposal',
     maf_sent: e.maf
@@ -34,13 +32,13 @@ export function buildQuoteTimeline(e: BrokerQuote, t: BrokerName) {
     bound: 'Approved and bound',
   }
   const o = (u: number) =>
-    e.maf && u === 6 ? e.maf.sentAt : e.maf && u === 7 ? new Date() : addDays(s, u * 2)
+    e.maf && u === 4 ? e.maf.sentAt : e.maf && u === 5 ? new Date() : addDays(s, u * 2)
   return quoteStatusOrder.map((u, m) => ({
     ...u,
     state:
       a && m === r
         ? 'branch'
-        : m < r || (m === r && ['bound', 'issued', 'maf_completed'].includes(e.status) && m !== 7)
+        : m < r || (m === r && ['bound', 'issued'].includes(e.status))
           ? 'done'
           : m === r
             ? 'current'

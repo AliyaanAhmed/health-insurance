@@ -36,7 +36,7 @@ export function Breadcrumb({
                 aria-current={index === items.length - 1 ? current : undefined}
                 className={
                   index === items.length - 1
-                    ? 'inline-flex items-center rounded-full bg-primary-soft px-3 py-1 font-semibold text-primary'
+                    ? 'inline-flex items-center rounded-pill bg-primary-soft px-3 py-1 font-semibold text-primary'
                     : ''
                 }
               >
@@ -54,11 +54,13 @@ export function Tabs({
   value,
   onChange,
   label = 'Tabs',
+  wrap = false,
 }: {
   tabs: readonly { id: string; label: string; count?: number; error?: boolean; icon?: ReactNode }[]
   value: string
   onChange: (id: string) => void
   label?: string
+  wrap?: boolean
 }) {
   const s = (i: KeyboardEvent<HTMLButtonElement>, l: number) => {
     var c
@@ -75,7 +77,7 @@ export function Tabs({
     <div
       role="tablist"
       aria-label={label}
-      className="flex gap-2 overflow-x-auto border-b border-line-subtle"
+      className={`flex gap-2 ${wrap ? 'flex-wrap' : 'overflow-x-auto'} border-b border-line-subtle`}
     >
       {tabs.map((i, l) => {
         const c = i.id === value
@@ -95,7 +97,7 @@ export function Tabs({
             {i.label}
             {i.count != null && (
               <span
-                className={`rounded-full px-2 text-[12px] ${c ? 'bg-primary-soft' : 'bg-canvas'}`}
+                className={`rounded-pill px-2 text-[12px] ${c ? 'bg-primary-soft' : 'bg-canvas'}`}
               >
                 {i.count}
               </span>

@@ -23,14 +23,14 @@
 .plan-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .plan-pills > button, .plan-deck-modes button {
   display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 5px 10px;
-  border: 1px solid var(--health-border); border-radius: 999px; font-size: 12px; font-weight: 650;
+  border: 1px solid var(--health-border); border-radius: var(--radius-pill); font-size: 12px; font-weight: 650;
   color: var(--health-ink); background: white;
 }
 .plan-pills button[aria-pressed='true'], .plan-deck-modes button[aria-pressed='true'] {
   border-color: var(--health-primary); background: var(--health-primary-soft); color: var(--health-primary);
 }
 .plan-pills button:hover, .plan-deck-modes button:hover { border-color: var(--health-primary); color: var(--health-primary); }
-.plan-category-count { padding: 0 5px; border-radius: 999px; color: white; background: var(--health-primary); font-variant-numeric: tabular-nums; }
+.plan-category-count { padding: 0 5px; border-radius: var(--radius-pill); color: white; background: var(--health-primary); font-variant-numeric: tabular-nums; }
 .plan-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .plan-tiers button {
   display: grid; align-content: start; gap: 4px; padding: 10px; min-width: 0;
@@ -49,14 +49,14 @@
 .plan-deck-controls { flex-wrap: wrap; }
 .plan-deck-heading small { display: block; color: var(--health-muted); font-variant-numeric: tabular-nums; }
 .plan-deck-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; background: var(--health-primary-soft); color: var(--health-primary); }
-.plan-deck-modes { padding: 2px; border: 1px solid var(--health-border); border-radius: 999px; background: var(--health-canvas); }
+.plan-deck-modes { padding: 2px; border: 1px solid var(--health-border); border-radius: var(--radius-pill); background: var(--health-canvas); }
 .plan-deck-modes button { min-height: 30px; padding-block: 2px; }
 .plan-deck-arrow { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--health-border); color: var(--health-primary); }
 .plan-deck-arrow:enabled:hover { background: var(--health-primary-soft); }
 .plan-deck-arrow:disabled { opacity: .42; }
 .plan-deck-dots { gap: 2px; }
 .plan-deck-dots button { min-width: 18px; min-height: 30px; display: grid; place-items: center; }
-.plan-deck-dots button::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: #a6c1b7; }
+.plan-deck-dots button::before { content: ''; width: 7px; height: 7px; border-radius: var(--radius-pill); background: #a6c1b7; }
 .plan-deck-dots button[aria-current='page']::before { width: 19px; background: var(--health-primary); }
 .plan-deck-controls:dir(rtl) .plan-deck-arrow svg { transform: scaleX(-1); }
 .plan-deck-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -71,7 +71,7 @@
 .plan-card[data-selected='true'] { border-color: var(--health-primary); box-shadow: inset 0 0 0 1px var(--health-primary); }
 .plan-card header, .plan-badge { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 .plan-card h3 { font-size: 17px; margin: 0 0 3px; }
-.plan-badge, .plan-tier-badge { width: fit-content; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 650; }
+.plan-badge, .plan-tier-badge { width: fit-content; border-radius: var(--radius-pill); padding: 3px 8px; font-size: 11px; font-weight: 650; }
 .plan-badge { color: var(--health-primary); background: var(--health-primary-soft); }
 .plan-badge svg { width: 12px; height: 12px; }
 .plan-tier-badge { margin-inline-start: auto; border: 1px solid var(--health-border); background: var(--health-canvas); color: var(--health-muted); }

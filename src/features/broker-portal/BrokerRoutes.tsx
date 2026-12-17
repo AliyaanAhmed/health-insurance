@@ -13,6 +13,7 @@ import { QuotesPage } from './features/quotes/QuotesPage'
 import { QuoteWizardPage } from './features/quotes/wizard/QuoteWizardPage'
 import { QuoteSubmittedPage } from './features/quotes/QuoteSubmittedPage'
 import { SendFormsPage } from './features/member-forms/SendFormsPage'
+import { ProposalPage } from './features/quotes/ProposalPage'
 import { QuoteDetailPage } from './features/quotes/QuoteDetailPage'
 import { ClientsPage } from './features/clients/ClientsPage'
 import { PlansPage } from './features/plans/PlansPage'
@@ -22,15 +23,20 @@ import { SitemapPage } from './features/reference/SitemapPage'
 import { StyleGuidePage } from './features/reference/StyleGuidePage'
 import { ToastProvider } from './components/ui/ToastProvider'
 import { useState } from 'react'
+import { isDemoBrokerAuth } from './features/access/powerPagesSession'
 function RequireBrokerSession() {
   const { signedIn } = useBroker()
   return signedIn ? <Outlet /> : <Navigate to="/sign-in" replace />
 }
 const brokerRoutes = [
   { path: '/sign-in', element: <SignInPage /> },
-  { path: '/verify', element: <VerifyPage /> },
-  { path: '/forgot-password', element: <ForgotPasswordPage /> },
-  { path: '/reset-password', element: <ResetPasswordPage /> },
+  ...(isDemoBrokerAuth
+    ? [
+        { path: '/verify', element: <VerifyPage /> },
+        { path: '/forgot-password', element: <ForgotPasswordPage /> },
+        { path: '/reset-password', element: <ResetPasswordPage /> },
+      ]
+    : []),
   { path: '/maf/:token', element: <MemberFormPage /> },
   {
     element: <RequireBrokerSession />,
@@ -45,6 +51,7 @@ const brokerRoutes = [
           { path: '/quotes/:id/submitted', element: <QuoteSubmittedPage /> },
           { path: '/quotes/:id/maf/send', element: <SendFormsPage /> },
           { path: '/quotes/:id', element: <QuoteDetailPage /> },
+          { path: '/quotes/:id/proposal', element: <ProposalPage /> },
           { path: '/clients', element: <ClientsPage /> },
           { path: '/plans', element: <PlansPage /> },
           { path: '/documents', element: <DocumentsPage /> },

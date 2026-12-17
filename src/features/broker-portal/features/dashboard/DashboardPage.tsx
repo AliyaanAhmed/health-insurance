@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ErrorState, Skeleton } from '../../components/ui/Feedback'
+import { DashboardLoader } from '../../../../components/ui/DashboardLoader'
+import { ErrorState } from '../../components/ui/Feedback'
 import { useDemoView } from '../../hooks/useDemoView'
 import { useBroker } from '../../state/BrokerProvider'
 import type { BrokerQuote } from '../../state/BrokerProvider'
@@ -21,10 +22,13 @@ type Drawer =
 
 export function DashboardPage() {
   const { broker, quotes } = useBroker()
-  const { state, retry } = useDemoView()
+  const { state, retry } = useDemoView(0)
   const [filter, setFilter] = useState<DashboardFilter>('all')
   const [query, setQuery] = useState('')
   const [drawer, setDrawer] = useState<Drawer | null>(null)
+
+  if (state === 'loading') return <DashboardLoader />
+
   const activeQuotes = state === 'empty' ? [] : quotes.filter((quote) => !quote.archived)
   const overview = getDashboardOverview(activeQuotes)
   const search = query.trim().toLowerCase()
@@ -56,14 +60,6 @@ export function DashboardPage() {
         {state === 'error' ? (
           <div className="bd-card">
             <ErrorState onRetry={retry} />
-          </div>
-        ) : state === 'loading' ? (
-          <div className="bd-metrics" role="status" aria-label="Loading dashboard">
-            {Array.from({ length: 8 }, (_, index) => (
-              <div className="bd-card" key={index}>
-                <Skeleton className="h-7" />
-              </div>
-            ))}
           </div>
         ) : (
           <>

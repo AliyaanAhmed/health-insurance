@@ -118,7 +118,6 @@ Blockers: ${g.blockers.join(', ') || 'None'}`}
             label="Commission"
             value={`${quote.commissionPct}% HSB · ${Number(quote.commissionPct) / 2}% LSB`}
           />
-          <DetailItem label="Sales agent" value={quote.salesAgent || '—'} />
           <DetailItem
             label="Previously insured"
             value={quote.previouslyInsured ? quote.previousInsurer : 'No'}

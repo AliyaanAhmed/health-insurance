@@ -1,4 +1,4 @@
-﻿/* Inquiry list and read-only record views share the health design tokens. */
+/* Inquiry list and read-only record views share the health design tokens. */
 .records-page,
 .inquiry-detail-page {
   max-width: 1320px;
@@ -924,164 +924,6 @@ tr:hover .record-name > svg,
   color: var(--health-muted);
   margin: 0;
 }
-/* Reusable centered transition loader. No progress percentage is fabricated. */
-.page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 30px;
-  background: var(--health-canvas);
-  padding: 24px;
-}
-.page-loader-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.health-loader-art {
-  width: 112px;
-  height: 112px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  margin-bottom: 28px;
-}
-.health-loader-halo {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid #d3e8de;
-  animation: loader-breathe 2s ease-in-out infinite;
-}
-.health-loader-orbit {
-  position: absolute;
-  inset: 7px;
-  border: 1px solid transparent;
-  border-top-color: var(--health-primary);
-  border-right-color: #b1d9c6;
-  border-radius: 50%;
-  animation: loader-orbit 1.8s linear infinite;
-}
-.health-loader-orbit::after {
-  content: '';
-  position: absolute;
-  top: 10px;
-  inset-inline-end: 7px;
-  width: 7px;
-  height: 7px;
-  background: var(--health-primary);
-  border: 3px solid var(--health-canvas);
-  border-radius: 50%;
-  box-sizing: content-box;
-}
-.health-loader-heart {
-  width: 68px;
-  height: 68px;
-  border-radius: 23px;
-  display: grid;
-  place-items: center;
-  color: var(--health-primary);
-  background: var(--health-primary-soft);
-  animation: loader-heartbeat 1.6s ease-in-out infinite;
-}
-.page-loader-content h1 {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 23px;
-  letter-spacing: -0.6px;
-  margin: 0;
-  line-height: 1.4;
-}
-.page-loader-content p {
-  font-size: 12px;
-  color: var(--health-muted);
-  margin: 12px 0 25px;
-}
-.loader-ellipsis {
-  display: inline-flex;
-  gap: 3px;
-}
-.loader-ellipsis i {
-  display: block;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--health-primary);
-  animation: loader-dot 1s ease-in-out infinite;
-}
-.loader-ellipsis i:nth-child(2) {
-  animation-delay: 0.15s;
-}
-.loader-ellipsis i:nth-child(3) {
-  animation-delay: 0.3s;
-}
-.health-loader-track {
-  display: block;
-  width: 150px;
-  height: 3px;
-  overflow: hidden;
-  background: #dcece3;
-  border-radius: 4px;
-}
-.health-loader-track > span {
-  display: block;
-  height: 100%;
-  width: 40%;
-  border-radius: 4px;
-  background: var(--health-primary);
-  animation: loader-track 1.4s ease-in-out infinite alternate;
-}
-.loader-back {
-  color: var(--health-muted);
-  font-size: 11px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.loader-back:hover {
-  color: var(--health-primary);
-}
-@keyframes loader-orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes loader-breathe {
-  50% {
-    transform: scale(1.07);
-    opacity: 0.5;
-  }
-}
-@keyframes loader-heartbeat {
-  30% {
-    transform: scale(1.06);
-  }
-  45% {
-    transform: scale(1);
-  }
-  60% {
-    transform: scale(1.04);
-  }
-}
-@keyframes loader-dot {
-  50% {
-    opacity: 0.2;
-    transform: translateY(-2px);
-  }
-}
-@keyframes loader-track {
-  from {
-    transform: translateX(-30%);
-  }
-  to {
-    transform: translateX(180%);
-  }
-}
 @media (max-width: 1023px) {
   .records-page,
   .inquiry-detail-page {
@@ -1295,9 +1137,6 @@ tr:hover .record-name > svg,
   .detail-person-picker > button > svg {
     display: none;
   }
-  .page-loader-content h1 {
-    font-size: 21px;
-  }
 }
 @media (max-width: 420px) {
   .detail-aside {
@@ -1308,13 +1147,6 @@ tr:hover .record-name > svg,
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .health-loader-halo,
-  .health-loader-orbit,
-  .health-loader-heart,
-  .loader-ellipsis i,
-  .health-loader-track > span {
-    animation: none;
-  }
   .detail-tab-panel,
   .detail-person-card {
     animation: none;

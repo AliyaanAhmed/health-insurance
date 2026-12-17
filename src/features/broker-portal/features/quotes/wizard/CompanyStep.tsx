@@ -376,13 +376,6 @@ export function CompanyStep({ draft, update, showErrors }: QuoteStepProps) {
             }
             help="Pre-filled with your agency default. Applies to HSB members; LSB gets half."
           />
-          <TextInput
-            label="Sales agent"
-            prefix={<UserIcon className="h-4 w-4" aria-hidden />}
-            value={draft.salesAgent}
-            onChange={s('salesAgent')}
-            placeholder="Name or code"
-          />
           <div className="md:col-span-2 rounded border border-line p-4">
             <Toggle
               label="Previously insured"

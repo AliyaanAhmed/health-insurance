@@ -5,18 +5,18 @@ import {
   ChevronDownIcon,
   DownloadIcon,
   InfoIcon,
-  SparklesIcon,
+  UploadIcon,
 } from '../../../../../components/icons'
 
 export function CensusEntry({
   columns,
   onDownload,
-  onSample,
+  onUpload,
   onManual,
 }: {
   columns: readonly string[]
   onDownload: () => void
-  onSample: () => void
+  onUpload: () => void
   onManual: () => void
 }) {
   const [guideOpen, setGuideOpen] = useState(false)
@@ -31,11 +31,11 @@ export function CensusEntry({
     },
     {
       title: 'Upload census',
-      description: '.xlsx or .csv, up to 5 MB. Try it with our sample census file.',
+      description: 'Upload your completed .xlsx or .csv census file, up to 5 MB.',
       illustration: 'upload',
-      actionIcon: SparklesIcon,
-      action: 'Use sample file',
-      run: onSample,
+      actionIcon: UploadIcon,
+      action: 'Upload file',
+      run: onUpload,
     },
     {
       title: 'Enter manually',
@@ -55,8 +55,8 @@ export function CensusEntry({
           <div className="census-grow">
             <h2>What is a census?</h2>
             <p>
-              A list of every person to be insured: employees and their dependants.
-              Dependants repeat their employee’s number.
+              A list of every person to be insured: employees and their dependants. Dependants
+              repeat their employee’s number.
             </p>
           </div>
           <button
@@ -79,10 +79,7 @@ export function CensusEntry({
       <section className="census-methods" aria-label="Census entry methods">
         {methods.map(
           ({ title, description, illustration, actionIcon: ActionIcon, action, run }) => (
-            <article
-              key={title}
-              className="census-card census-method"
-            >
+            <article key={title} className="census-card census-method">
               <div className="census-method-art">
                 <Illustration name={illustration} className="census-method-illustration" />
               </div>
@@ -101,4 +98,3 @@ export function CensusEntry({
     </>
   )
 }
-

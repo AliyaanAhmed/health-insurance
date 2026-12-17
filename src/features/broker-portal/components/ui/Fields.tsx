@@ -311,7 +311,7 @@ export function CheckboxGroup<T extends string>({
               type="button"
               aria-pressed={i}
               onClick={() => onChange(i ? value.filter((l) => l !== s) : [...value, s])}
-              className={`inline-flex h-9 items-center gap-1 rounded-full border px-4 text-[13px] font-semibold ${i ? 'border-primary bg-primary-soft text-primary' : 'border-line bg-white text-wf-700 hover:border-control'}`}
+              className={`inline-flex h-9 items-center gap-1 rounded-pill border px-4 text-[13px] font-semibold ${i ? 'border-primary bg-primary-soft text-primary' : 'border-line bg-white text-wf-700 hover:border-control'}`}
             >
               {i && <CheckIcon className="h-3 w-3" aria-hidden />} {s}
             </button>

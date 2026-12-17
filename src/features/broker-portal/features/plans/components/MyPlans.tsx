@@ -14,11 +14,11 @@ export function MyPlans({ uploads, compareIds, onToggle, onRemove }: {
   if (!uploads.length) return null
 
   return (
-    <section className="plan-step plan-surface plan-filters" aria-label="My plans">
+    <section className="plan-step plan-surface plan-filters" aria-label="Uploaded plan">
       <style>{styles}</style>
       <div className="plan-deck-heading">
         <span className="plan-deck-icon"><LayersIcon aria-hidden /></span>
-        <h2>My plans</h2>
+        <h2>Uploaded plan</h2>
         <span className="plan-badge">{uploads.length}</span>
       </div>
       <div className="plan-deck-grid">

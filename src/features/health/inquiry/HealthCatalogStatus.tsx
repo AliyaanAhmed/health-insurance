@@ -1,11 +1,12 @@
 ﻿import { WarningCircle } from '@phosphor-icons/react'
 import { CustomSelect } from '../../../components/ui/CustomSelect'
+import { DashboardLoader } from '../../../components/ui/DashboardLoader'
 import { useHealthIntegration } from '../integration/healthIntegrationContext'
 import { useLanguage } from '../../../i18n/languageContext'
 export function HealthCatalogStatus() {
   const { t } = useLanguage()
   const { loading, error, retry, catalog, plan, selectPlan } = useHealthIntegration()
-  if (loading) return null
+  if (loading) return <DashboardLoader inline label="Loading plan information" />
   if (error)
     return (
       <div className="catalog-status catalog-error" role="alert">

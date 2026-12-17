@@ -128,7 +128,7 @@ export function PlansPage() {
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <span aria-live="polite">{compareIds.length} of 4 plans selected</span>
           <Button size="sm" variant="secondary" onClick={() => setCompareIds([])}>Clear</Button>
-          <Button size="sm" disabled={compareIds.length < 2} onClick={() => showComparison(true)}>
+          <Button size="sm" className="plan-compare-button" disabled={compareIds.length < 2} onClick={() => showComparison(true)}>
             Compare plans
           </Button>
         </div>

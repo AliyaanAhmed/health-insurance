@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react'
 import {
   ArrowLeftIcon, ArrowRightIcon, CheckIcon, CloseIcon, CopyIcon, PlusIcon, RefreshCwIcon,
-  SparklesIcon, ThumbsDownIcon, ThumbsUpIcon,
+  SparklesIcon, ThumbsDownIcon, ThumbsUpIcon, UploadIcon,
 } from '../../../../../components/icons'
 import { ChoiceDropdown } from '../../../../../components/shared/ChoiceDropdown/ChoiceDropdown'
 import { Button } from '../../../../../components/ui/Button'
@@ -202,11 +202,11 @@ export function PlanComparisonPage({
               <thead><tr>
                 <th scope="col"><span className="compare-eyebrow">Plan overview</span><span className="compare-subtitle">{category ? `Category ${category.letter} · ${members} lives` : 'Coverage details'}</span></th>
                 {compared.map((plan) => (
-                  <th key={plan.id} scope="col" data-selected={selected?.id === plan.id}>
+                  <th key={plan.id} scope="col" data-selected={selected?.id === plan.id} data-uploaded={isUpload(plan) || undefined}>
                     <div className="compare-plan-head">
+                      {isUpload(plan) && <span className="compare-uploaded-label"><UploadIcon aria-hidden />My uploaded plan</span>}
                       <span className="compare-eyebrow">{providerOf(plan)}</span>
                       <strong>{plan.name}</strong>
-                      {isUpload(plan) && <span className="compare-pill">My plan</span>}
                       {category && <span className="compare-price">{members && !isUpload(plan) ? money(premiums[plan.id]) : '—'}</span>}
                       {category && <small>{isUpload(plan) ? 'Premium unavailable' : members ? `${money(premiums[plan.id] / members)} / member / year` : 'No members in this category'}</small>}
                       {cheapest?.id === plan.id && <span className="compare-pill">Lowest cost</span>}
@@ -223,7 +223,7 @@ export function PlanComparisonPage({
                     const differs = new Set(compared.map(read)).size > 1
                     return <tr key={label}>
                       <th scope="row">{label}{differs && <span className="compare-difference" title="Differs across plans" aria-hidden />}</th>
-                      {compared.map((plan) => <td key={plan.id} data-selected={selected?.id === plan.id}>{read(plan)}</td>)}
+                      {compared.map((plan) => <td key={plan.id} data-selected={selected?.id === plan.id} data-uploaded={isUpload(plan) || undefined}>{read(plan)}</td>)}
                     </tr>
                   })}
                 </Fragment>)}
@@ -231,7 +231,7 @@ export function PlanComparisonPage({
               </tbody>
               {category && <tfoot><tr><th scope="row">Est. monthly · Category {category.letter}</th>
                 {compared.map((plan) => (
-                  <td key={plan.id} data-selected={selected?.id === plan.id}>
+                  <td key={plan.id} data-selected={selected?.id === plan.id} data-uploaded={isUpload(plan) || undefined}>
                     <div className="compare-plan-head">
                       <strong>{members && !isUpload(plan) ? `${money(premiums[plan.id] / 12)} / mo` : '—'}</strong>
                       {selectButton(plan)}

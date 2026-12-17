@@ -1,4 +1,5 @@
 import { QuoteJourney } from './detail/components/QuoteJourney'
+import { DashboardLoader } from '../../../../components/ui/DashboardLoader'
 import { buildQuoteTimeline } from './detail/model/quoteJourney'
 import { QuoteMaf } from './detail/components/QuoteMaf'
 import detailStyles from './detail/styles/quote-detail.css?inline'
@@ -9,19 +10,14 @@ import { QuotePlansPricing } from './detail/components/QuotePlansPricing'
 import { QuoteCensus } from './detail/components/QuoteCensus'
 import { QuoteCompany } from './detail/components/QuoteCompany'
 import { demoRoles } from '../../data/demoQuotes'
-import { formatTpa } from '../../data/planCatalog'
 import { formatAed, formatDate, formatDateTime } from '../../lib/formatters'
 import {
   EmptyState,
   ErrorState,
-  ImagePlaceholder,
-  LoadingTable,
   QuoteStatusBadge,
 } from '../../components/ui/Feedback'
-import { DetailItem } from '../../components/ui/PageLayout'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useBroker } from '../../state/BrokerProvider'
-import type { BrokerQuote } from '../../state/BrokerProvider'
 import { useDemoView } from '../../hooks/useDemoView'
 import { useToast } from '../../components/ui/ToastProvider'
 import * as React from 'react'
@@ -31,7 +27,6 @@ import { Breadcrumb, Tabs } from '../../components/ui/Navigation'
 import {
   CopyIcon,
   DownloadIcon,
-  MailIcon,
   PaperclipIcon,
   PencilIcon,
   SendIcon,
@@ -39,7 +34,7 @@ import {
   Undo2Icon,
 } from '../../components/icons'
 import { AiPill, AiResult, AiSuggestion } from '../../components/ai/AiFeedback'
-import { draftProposalEmail, draftProposalSummary, summarizeVersions } from './model/aiSuggestions'
+import { draftProposalEmail, summarizeVersions } from './model/aiSuggestions'
 import { ConfirmDialog, Dialog } from '../../components/ui/Overlay'
 import { TextArea, TextInput } from '../../components/ui/Fields'
 type ProposalMessage = { to: string; cc: string; subject: string; body: string }
@@ -53,95 +48,6 @@ type ActivityEntry = {
   premium?: { old: number; new: number | null } | null
 }
 
-function ProposalPreview({ q }: { q: BrokerQuote }) {
-  const t = q.pricing
-  return (
-    <div className="mx-auto max-w-2xl border border-line bg-white p-8 shadow-sm">
-      <div className="flex items-start justify-between">
-        <ImagePlaceholder className="h-10 w-28" label="" />
-        <div className="text-end text-caption text-muted">
-          <p>
-            {'Proposal · '}
-            {q.id}
-            {' /'}
-            {q.version}
-          </p>
-          <p>
-            {'Issued '}
-            {formatDate(q.generatedAt)}
-            {' · valid to '}
-            {formatDate(q.validUntil)}
-          </p>
-        </div>
-      </div>
-      <h2 className="mt-6">{'SME Group Medical proposal'}</h2>
-      <p className="text-muted">
-        {'Prepared for '}
-        {q.company}
-      </p>
-      <dl className="mt-4 grid grid-cols-3 gap-4 text-caption">
-        <DetailItem
-          label="Policy period"
-          value={`${formatDate(q.startDate)} – ${formatDate(q.endDate)}`}
-        />
-        <DetailItem label="Members" value={t == null ? undefined : t.members} />
-        <DetailItem label="Categories" value={q.categoryCount} />
-      </dl>
-      <table className="mt-4 w-full text-caption">
-        <thead>
-          <tr>
-            <th className="wf-th">{'Category'}</th>
-            <th className="wf-th">{'Plan'}</th>
-            <th className="wf-th text-end">{'Members'}</th>
-            <th className="wf-th text-end">{'Premium'}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {t == null
-            ? undefined
-            : t.categories.map((r) => {
-                var a
-                var s
-                return (
-                  <tr key={r.letter}>
-                    <td className="wf-td">{r.letter}</td>
-                    <td className="wf-td">
-                      {formatTpa((a = r.plan) == null ? undefined : a.tpa)}
-                      {' · '}
-                      {(s = r.plan) == null ? undefined : s.name}
-                    </td>
-                    <td className="wf-td num">{r.members}</td>
-                    <td className="wf-td num">{formatAed(r.premium)}</td>
-                  </tr>
-                )
-              })}
-        </tbody>
-      </table>
-      <dl className="ms-auto mt-4 w-64 space-y-1 text-caption">
-        <div className="flex justify-between">
-          <dt>{'Basmah / ICP fee'}</dt>
-          <dd>{formatAed(t == null ? undefined : t.icpFee)}</dd>
-        </div>
-        <div className="flex justify-between">
-          <dt>{'VAT 5%'}</dt>
-          <dd>{formatAed(t == null ? undefined : t.vat)}</dd>
-        </div>
-        <div className="flex justify-between border-t border-line pt-1 font-semibold">
-          <dt>{'Total annual'}</dt>
-          <dd>{formatAed(t == null ? undefined : t.total)}</dd>
-        </div>
-      </dl>
-      <div className="mt-6 space-y-2">
-        {[1, 2, 3].map((r) => (
-          <div key={r} className="h-2 rounded bg-wf-200" style={{ width: `${100 - r * 12}%` }} />
-        ))}
-      </div>
-      <p className="mt-4 text-caption text-muted">
-        {'Pages 2–12: table of benefits per category, terms and conditions, signature page.'}
-      </p>
-    </div>
-  )
-}
 const quoteTabs = [
   { id: 'overview', label: 'Overview' },
   { id: 'company', label: 'Company' },
@@ -173,15 +79,37 @@ export function QuoteDetailPage() {
   const requestedTab = t.get('tab')
   const activeTab = quoteTabs.find(({ id }) => id === requestedTab) ?? quoteTabs[0]
   const C = activeTab.id
-  const [y, p] = React.useState(false)
   const [x, N] = React.useState<ProposalMessage | null>(null)
+
+  React.useEffect(() => {
+    if (!h) return
+    if (t.get('proposal') === '1') {
+      b(`/quotes/${h.id}/proposal`, { replace: true })
+      return
+    }
+    if (t.get('sendProposal') !== '1') return
+    N({
+      to: h.contact.email,
+      cc: broker.email,
+      subject: `Your SME group medical proposal ? ${h.company}`,
+      body: `Dear ${h.contact.name},\n\nPlease find our SME group medical proposal for ${h.company}, starting ${formatDate(h.startDate)}. Total annual premium: ${formatAed(h.pricing?.total)}, including Basmah fee and VAT. Valid until ${formatDate(h.validUntil)}.\n\nKind regards,\n${broker.name}\n${broker.agency}`,
+    })
+    r(
+      (current) => {
+        const next = new URLSearchParams(current)
+        next.delete('sendProposal')
+        return next
+      },
+      { replace: true },
+    )
+  }, [h, t, b, r, broker.email, broker.name, broker.agency])
   const [A, S] = React.useState(false)
   const [k, E] = React.useState('')
   const [_, R] = React.useState<string | null>(null)
   const $ = React.useMemo(() => (h ? (messages[h.id] ?? []) : []), [messages, h])
   const [I, U] = React.useState(false)
   useAssistantContext({ page: 'quote', quoteId: id }, [id])
-  if (!h && !quoteStorageReady) return <p role="status">Loading saved quote…</p>
+  if (!h && !quoteStorageReady) return <DashboardLoader inline label="Loading saved quote" />
   if (!h)
     return (
       <EmptyState
@@ -278,7 +206,12 @@ export function QuoteDetailPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" icon={DownloadIcon} disabled={!j} onClick={() => p(true)}>
+          <Button
+            variant="secondary"
+            icon={DownloadIcon}
+            disabled={!j}
+            onClick={() => b(`/quotes/${h.id}/proposal`)}
+          >
             {'Proposal PDF'}
           </Button>
           <Button
@@ -314,7 +247,7 @@ export function QuoteDetailPage() {
       </header>
       {state === 'loading' ? (
         <div className="wf-card">
-          <LoadingTable rows={6} cols={4} />
+          <DashboardLoader inline label="Loading quote" />
         </div>
       ) : state === 'error' ? (
         <div className="wf-card">
@@ -349,7 +282,7 @@ export function QuoteDetailPage() {
                 <QuoteOverview
                   quote={h}
                   onSendMaf={() => b('/quotes/' + h.id + '/maf/send')}
-                  onProposal={() => p(true)}
+                  onProposal={() => b(`/quotes/${h.id}/proposal`)}
                   onTab={B}
                 />
               )}
@@ -516,61 +449,6 @@ export function QuoteDetailPage() {
           </div>
         </>
       )}
-      <Dialog
-        open={y}
-        onClose={() => p(false)}
-        title="Proposal preview"
-        size="lg"
-        footer={
-          <>
-            <Button
-              variant="secondary"
-              icon={DownloadIcon}
-              onClick={() => v('Proposal PDF generated (preview downloads are disabled)', 'info')}
-            >
-              {'Download PDF'}
-            </Button>
-            <Button
-              icon={MailIcon}
-              onClick={() => {
-                p(false)
-                N({
-                  to: h.contact.email,
-                  cc: broker.email,
-                  subject: `Your SME group medical proposal · ${h.company}`,
-                  body: `Dear ${h.contact.name},
-
-Please find attached our proposal for SME group medical cover starting ${formatDate(h.startDate)}. The total annual premium is ${formatAed(j == null ? undefined : j.total)} including Basmah fee and VAT, valid until ${formatDate(h.validUntil)}.
-
-Kind regards,
-${broker.name}
-${broker.agency}`,
-                })
-              }}
-            >
-              {'Send to client'}
-            </Button>
-          </>
-        }
-      >
-        {j && (
-          <AiSuggestion
-            area="quote"
-            className="mb-4"
-            title="AI-drafted executive summary for page 1"
-            acceptLabel="Add to proposal"
-            auditText="Added AI executive summary to proposal"
-            quoteId={h.id}
-            why="Written from the quote’s plans, census size and pricing. Plain language for the client’s decision-maker."
-            data={['Plans', 'Members', 'Premium', 'Policy dates']}
-          >
-            <p className="text-caption">{draftProposalSummary(h)}</p>
-          </AiSuggestion>
-        )}
-        <div className="bg-wf-50 p-4">
-          <ProposalPreview q={h} />
-        </div>
-      </Dialog>
       <Dialog
         open={!!x}
         onClose={() => N(null)}

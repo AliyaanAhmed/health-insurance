@@ -10,7 +10,7 @@ import {
   ThumbsDownIcon,
   ThumbsUpIcon,
 } from '../icons'
-import { Skeleton } from '../ui/Feedback'
+import { DashboardLoader } from '../../../../components/ui/DashboardLoader'
 import { Button } from '../ui/Button'
 import { useBroker } from '../../state/BrokerProvider'
 import * as React from 'react'
@@ -40,7 +40,7 @@ export function AiPill({ children, title }: React.PropsWithChildren<{ title?: st
   return (
     <span
       title={title ? `${title} · ${aiDisclaimer}` : aiDisclaimer}
-      className="inline-flex max-w-full items-center gap-1 rounded-full border border-primary/20 bg-primary-soft px-2.5 py-0.5 text-[12px] font-medium text-primary"
+      className="inline-flex max-w-full items-center gap-1 rounded-pill border border-primary/20 bg-primary-soft px-2.5 py-0.5 text-[12px] font-medium text-primary"
     >
       <SparklesIcon className="h-3 w-3 shrink-0" aria-hidden />
       <span className="sr-only">{'AI insight:'}</span>
@@ -49,17 +49,8 @@ export function AiPill({ children, title }: React.PropsWithChildren<{ title?: st
   )
 }
 const aiShellClass = 'ai-shell'
-export function AiLoading({ label = 'Analyzing…', lines = 3 }) {
-  return (
-    <div role="status" aria-live="polite" className="space-y-2">
-      <p className="flex items-center gap-2 text-caption font-semibold text-primary">
-        <SparklesIcon className="h-3.5 w-3.5 animate-pulse" aria-hidden /> {label}
-      </p>
-      {Array.from({ length: lines }).map((_, a) => (
-        <Skeleton key={a} className="h-3" style={{ width: `${92 - a * 14}%` }} />
-      ))}
-    </div>
-  )
+export function AiLoading({ label = 'Analyzing…' }) {
+  return <DashboardLoader inline label={label} />
 }
 export function AiError({
   onRetry,
@@ -289,7 +280,7 @@ export function AiSuggestion({
           <p className="font-semibold text-ink">
             {title}
             {confidence != null && (
-              <span className="ms-2 rounded-full bg-white px-2 py-0.5 text-[12px] font-semibold text-primary">
+              <span className="ms-2 rounded-pill bg-white px-2 py-0.5 text-[12px] font-semibold text-primary">
                 {Math.round(confidence * 100)}
                 {'% confidence'}
               </span>

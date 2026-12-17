@@ -34,7 +34,7 @@ export function QuoteJourney({
                 index + 1
               )}
             </span>
-            <span>{stage.id === 'maf_completed' ? 'MAF done' : stage.label}</span>
+            <span>{stage.label}</span>
           </li>
         ))}
       </ol>

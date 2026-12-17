@@ -182,7 +182,7 @@ function DemoControls() {
         aria-expanded={s}
         onClick={() => i((l) => !l)}
         aria-label="Prototype controls"
-        className="flex h-10 items-center gap-2 rounded-full border border-dashed border-control bg-white px-3 text-[13px] xl:px-4 font-semibold text-ink shadow-card hover:border-primary"
+        className="flex h-10 items-center gap-2 rounded-pill border border-dashed border-control bg-white px-3 text-[13px] xl:px-4 font-semibold text-ink shadow-card hover:border-primary"
       >
         <FlaskConicalIcon className="h-4 w-4 text-primary" aria-hidden />
         <span className="sr-only xl:not-sr-only">
@@ -195,12 +195,16 @@ function DemoControls() {
   )
 }
 export function BrokerLayout() {
-  const { broker, setSignedIn, notifications, setNotifications, quotes, t } = useBroker()
+  const { broker, signOut, notifications, setNotifications, quotes, t } = useBroker()
   const l = useNavigate()
   const c = useMatch('/quotes/new')
   const o = useMatch('/quotes/:id/edit')
   const d = useMatch('/quotes/:id/maf/send')
+  const isClientsPage = useMatch('/clients')
+  const isDocumentsPage = useMatch('/documents')
+  const isPlansPage = useMatch('/plans')
   const isQuotesPage = useMatch({ path: '/quotes', end: true })
+  const isProposalPage = useMatch('/quotes/:id/proposal')
   const isQuoteDetail = useMatch({ path: '/quotes/:id', end: true })
   const isQuoteSubmitted = useMatch({ path: '/quotes/:id/submitted', end: true })
   const u = c || o || d
@@ -211,13 +215,13 @@ export function BrokerLayout() {
     crescent: quotes.find((b) => b.seq === 2),
     reem: quotes.find((b) => b.seq === 15),
   }
-  if (isQuotesPage || isQuoteDetail || isQuoteSubmitted || c || o) {
+  if (isProposalPage || isQuotesPage || isQuoteDetail || isQuoteSubmitted || isClientsPage || isDocumentsPage || isPlansPage || c || o) {
     return (
       <div className="modern-broker-dashboard">
         <style>{dashboardStyles}</style>
         <DashboardNav
           onCreate={() => l('/quotes/new')}
-          activeRoute={c || o ? '/quotes/new' : '/quotes'}
+          activeRoute={isClientsPage ? '/clients' : isDocumentsPage ? '/documents' : isPlansPage ? '/plans' : c || o ? '/quotes/new' : '/quotes'}
           onExit={c || o ? () => l('/quotes') : undefined}
         />
         <main id="broker-content" tabIndex={-1} className="quote-route-workspace">
@@ -366,7 +370,7 @@ export function BrokerLayout() {
                       label: t('Log out'),
                       icon: LogOutIcon,
                       onClick: () => {
-                        setSignedIn(false)
+                        signOut()
                         l('/sign-in')
                       },
                     },

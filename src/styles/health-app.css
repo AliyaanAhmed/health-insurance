@@ -14,6 +14,38 @@
   position: relative;
   z-index: 30;
 }
+.public-page-header,
+.site-header.public-page-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  width: 100%;
+  min-height: var(--app-header-height);
+  padding-inline: clamp(0.75rem, 2.6vw, 2.5rem);
+  border-bottom: 1px solid var(--health-border);
+  background: var(--health-surface);
+  direction: ltr;
+}
+.public-page-header .brand {
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.public-page-header .brand > span:not(.public-brand-symbol) {
+  gap: 0;
+}
+.public-page-header .public-brand-symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  background: var(--health-primary-soft);
+  color: var(--health-primary);
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -152,25 +184,36 @@
 }
 .header-dashboard {
   min-height: 42px;
-  padding: 8px 12px;
+  border-color: var(--health-primary);
+  border-radius: 24px;
+  padding: 9px 17px;
   font-size: 12px;
   color: var(--health-primary);
+  white-space: nowrap;
 }
 .header-dashboard[aria-current='page'] {
   background: var(--health-primary-soft);
   border-color: var(--health-primary);
 }
 @media (max-width: 420px) {
-  .insureai-health:has(.dashboard-navigation) {
+  .insureai-health:has(.site-header:not(.public-page-header) .dashboard-navigation) {
     --app-header-height: 113px;
   }
-  .site-header:has(.dashboard-navigation) {
+  .site-header:not(.public-page-header):has(.dashboard-navigation) {
     padding-block-end: 48px;
   }
-  .dashboard-navigation {
+  .site-header:not(.public-page-header) .dashboard-navigation {
     position: absolute;
     inset-inline-start: 20px;
     inset-block-end: 8px;
+  }
+  .public-page-header .header-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+  .site-header.public-page-header {
+    height: auto;
   }
 }
 .icon-button {

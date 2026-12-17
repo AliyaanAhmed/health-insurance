@@ -168,7 +168,10 @@ export function OptionalBenefits({
                               f.letter === d.letter
                                 ? {
                                     ...f,
-                                    benefits: { ...f.benefits, [a.benefit]: u ? 'Not covered' : l.v },
+                                    benefits: {
+                                      ...f.benefits,
+                                      [a.benefit]: u ? 'Not covered' : l.v,
+                                    },
                                   }
                                 : f,
                             ),
@@ -189,7 +192,11 @@ export function OptionalBenefits({
     </div>
   )
 }
-export function PricingStep({ draft, update }: QuoteStepProps) {
+export function PricingStep({
+  draft,
+  update,
+  footer,
+}: QuoteStepProps & { footer?: React.ReactNode }) {
   const [letter, setLetter] = React.useState(draft.categories[0]?.letter ?? 'A')
   const [section, setSection] = React.useState('benefits')
   const [revision, setRevision] = React.useState(0)
@@ -201,7 +208,13 @@ export function PricingStep({ draft, update }: QuoteStepProps) {
     [draft, revision],
   )
   const category = draft.categories.find((item) => item.letter === letter) ?? draft.categories[0]
-  if (!category) return <Alert type="warning" title="Add a quote category to calculate pricing" />
+  if (!category)
+    return (
+      <div className="quote-wizard-main-column">
+        <Alert type="warning" title="Add a quote category to calculate pricing" />
+        {footer}
+      </div>
+    )
 
   const plan = getPlan(category.planId)
   const pricedCategory = pricing.categories.find((item) => item.letter === category.letter)
@@ -304,6 +317,7 @@ export function PricingStep({ draft, update }: QuoteStepProps) {
               )}
             </div>
           </section>
+          {footer}
         </div>
         <aside className="pricing-rail" aria-label="Pricing suggestions and live breakdown">
           <PricingSuggestions

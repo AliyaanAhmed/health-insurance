@@ -50,7 +50,7 @@ what.bd-action-count {
 }
 .bd-action-button {
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--health-primary);
   background: var(--health-primary-soft);
   font-size: 12px;

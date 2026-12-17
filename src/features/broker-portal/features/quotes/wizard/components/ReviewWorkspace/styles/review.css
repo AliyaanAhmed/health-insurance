@@ -35,7 +35,7 @@
   align-items: center;
   gap: 5px;
   padding: 4px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--health-primary-soft);
   color: var(--health-primary);
   font-size: 11px;
@@ -200,7 +200,7 @@
   gap: 4px;
   min-height: 32px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--health-border);
   font-size: 12px;
 }
@@ -314,7 +314,7 @@
 .review-quick-actions button,
 .review-success-actions button,
 .review-application > header button {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 .review-success {
   display: grid;

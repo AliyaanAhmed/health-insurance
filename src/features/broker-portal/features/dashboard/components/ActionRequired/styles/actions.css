@@ -37,8 +37,10 @@
 .bd-follow-ups li + li {
   border-top: 1px solid var(--health-border);
 }
-.bd-action-list { margin: 0; padding: 0; }
-.bd-action-list.is-full {
+.bd-action-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   grid-auto-rows: 1fr;
   flex: 1;
@@ -56,7 +58,7 @@
 }
 .bd-action-button {
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--health-primary);
   background: var(--health-primary-soft);
   font-size: 12px;
@@ -80,6 +82,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 12px;
+  margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--health-border);
   color: var(--health-muted);
@@ -97,7 +100,7 @@
   width: 36px;
   height: 36px;
   border: 1px solid var(--health-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--health-primary);
 }
 .bd-action-page-controls button:enabled:hover {
@@ -105,15 +108,17 @@
   border-color: var(--health-primary);
 }
 .bd-action-page-controls button:disabled {
-  opacity: .45;
+  opacity: 0.45;
   cursor: default;
 }
 .bd-action-page-indicator {
   padding: 5px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--health-primary-soft);
   color: var(--health-primary);
   font-weight: 600;
   white-space: nowrap;
 }
-.bd-action-page-controls:dir(rtl) svg { transform: scaleX(-1); }
+.bd-action-page-controls:dir(rtl) svg {
+  transform: scaleX(-1);
+}

@@ -1,8 +1,6 @@
 import { Card, Disclosure } from '../../../components/ui/PageLayout'
 import { formatAed } from '../../../lib/formatters'
 import type { QuotePlanAmount, QuotePlanSnapshot } from '../../../model/types'
-import type { UploadedPlan } from '../../plans/model/customPlan'
-import { planSpecs } from '../../plans/model/customPlan'
 
 function PlanAmounts({
   plans,
@@ -63,10 +61,10 @@ function PlanAmounts({
 
 export function QuotePlanRegister({
   snapshot,
-  uploads = [],
+  showGenerated = true,
 }: {
   snapshot: QuotePlanSnapshot
-  uploads?: UploadedPlan[]
+  showGenerated?: boolean
 }) {
   return (
     <div className="grid min-w-0 gap-3">
@@ -77,27 +75,9 @@ export function QuotePlanRegister({
           <p className="text-caption text-muted">No plans have been selected for this quote.</p>
         )}
       </Card>
-      {!!snapshot.generated.length && (
+      {showGenerated && !!snapshot.generated.length && (
         <Disclosure title={`Generated plans (${snapshot.generated.length})`}>
           <PlanAmounts plans={snapshot.generated} />
-        </Disclosure>
-      )}
-      {!!uploads.length && (
-        <Disclosure title={`Uploaded plans (${uploads.length})`}>
-          <div className="grid gap-3">
-            {uploads.map(({ plan, fileName }) => (
-              <Card key={plan.id} title={plan.name} subtitle={fileName}>
-                <dl className="grid gap-3 sm:grid-cols-2">
-                  {planSpecs(plan).map(([label, value]) => (
-                    <div key={label}>
-                      <dt className="text-caption text-muted">{label}</dt>
-                      <dd className="font-semibold">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Card>
-            ))}
-          </div>
         </Disclosure>
       )}
     </div>
