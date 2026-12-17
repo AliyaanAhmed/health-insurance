@@ -4,6 +4,7 @@ import { SubmissionOverlay } from '../../../../../components/ui/SubmissionOverla
 import type { AssistantContext, BrokerQuote } from '../../../state/BrokerProvider'
 import type { QuoteCategory, QuoteDraft, UpdateQuoteDraft } from '../../../model/types'
 import * as React from 'react'
+import { flushSync } from 'react-dom'
 import {
   addDays,
   addYears,
@@ -399,9 +400,19 @@ function QuoteWizard() {
     }
     if (canLeave.current || submittingRef.current) return
     submittingRef.current = true
-    setSubmitting(true)
+    flushSync(() => setSubmitting(true))
     let L: BrokerQuote
     try {
+      // Let the overlay paint before preparing pricing and persisting the draft.
+      await new Promise<void>((resolve) => {
+        const fallback = window.setTimeout(resolve, 100)
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            window.clearTimeout(fallback)
+            resolve()
+          })
+        })
+      })
       L = persistDraft({ ...draft, step: 5 }, true)
       await submitQuote(L.id, { attachments: draft.attachments, notes: draft.notes })
     } catch (error) {
@@ -793,7 +804,7 @@ function QuoteWizard() {
         )}
       </div>
       <ConfirmDialog
-        open={navigationBlocker.state === 'blocked'}
+        open={!submitting && navigationBlocker.state === 'blocked'}
         onClose={() => {
           var L
           return (L = navigationBlocker.reset) == null ? undefined : L.call(navigationBlocker)

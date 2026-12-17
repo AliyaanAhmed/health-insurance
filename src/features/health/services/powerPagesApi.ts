@@ -260,10 +260,12 @@ function parseBrokerGroup(raw?: string): BrokerGroupInquiry | null {
     const quote = root.quote as Record<string, unknown> | undefined
     const contact = quote?.contact as Record<string, unknown> | undefined
     const pricing = root.pricingBreakdown as Record<string, unknown> | undefined
+    const premium = root.premium as Record<string, unknown> | undefined
     const census = Array.isArray(quote?.census) ? quote.census : []
     const categories = Array.isArray(quote?.categories) ? quote.categories : []
     const planSnapshot = quote?.planSnapshot as Record<string, unknown> | undefined
     const finalized = Array.isArray(planSnapshot?.finalized) ? planSnapshot.finalized : []
+    const selectedPlans = Array.isArray(root.selectedPlans) ? root.selectedPlans : []
     const linkedPlan = root.plan as Record<string, unknown> | undefined
     const number = (value: unknown) =>
       typeof value === 'number' && Number.isFinite(value) ? value : 0
@@ -273,6 +275,13 @@ function parseBrokerGroup(raw?: string): BrokerGroupInquiry | null {
       ? (number(root.tpaNetwork) as BrokerGroupInquiry['tpaNetwork'])
       : 2
     if (!company || !pricing) return null
+    const planNames = (selectedPlans.length ? selectedPlans : finalized).flatMap((plan) => {
+      if (!plan || typeof plan !== 'object') return []
+      const item = plan as Record<string, unknown>
+      const name = string(item.name)
+      const category = string(item.category)
+      return name ? [category ? `${category}: ${name}` : name] : []
+    })
     return {
       company,
       tradeLicence: string(quote?.tradeLicence),
@@ -285,17 +294,11 @@ function parseBrokerGroup(raw?: string): BrokerGroupInquiry | null {
       ).length,
       memberCount: census.length,
       categoryCount: categories.length,
-      plans: [...(typeof linkedPlan?.name === 'string' ? [linkedPlan.name] : []), ...finalized.flatMap((plan) => {
-        if (!plan || typeof plan !== 'object') return []
-        const item = plan as Record<string, unknown>
-        const name = string(item.name)
-        const category = string(item.category)
-        return name ? [category ? `${category}: ${name}` : name] : []
-      })],
+      plans: planNames.length ? planNames : typeof linkedPlan?.name === 'string' ? [linkedPlan.name] : [],
       tpa: string(root.tpa),
       tpaNetwork: network,
-      networkAdjustmentPercent: number(pricing.networkAdjustmentPercent),
-      networkAdjustmentAmount: number(pricing.networkAdjustmentAmount),
+      networkAdjustmentPercent: number(premium?.networkAdjustmentPercent ?? pricing.networkAdjustmentPercent),
+      networkAdjustmentAmount: number(premium?.networkAdjustmentAmount ?? pricing.networkAdjustmentAmount),
       annualPremium: number(pricing.networkAdjustedGrossPremium),
       basmahFee: number(pricing.basmahFee),
       vatPercent: number(pricing.vatPercent),

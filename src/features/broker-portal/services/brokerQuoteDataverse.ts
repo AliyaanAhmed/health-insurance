@@ -4,6 +4,11 @@ import { restoreDates } from '../state/brokerPersistence'
 
 type ContactRow = { contactid: string; emailaddress1?: string }
 type QuoteRow = { aur_quotesid: string }
+type SavedQuoteRow = QuoteRow & {
+  aur_customer_data: string
+  _aur_product_value: string
+  '@odata.etag'?: string
+}
 type HealthProductRow = {
   aur_productsid: string
   aur_name: string
@@ -34,6 +39,17 @@ const guid = (value: string) => {
   return clean
 }
 const odataLiteral = (value: string) => `'${value.replace(/'/g, "''")}'`
+const brokerNetworkAdjustmentAmount = 120
+const brokerNetworkAdjustmentPercent = 10
+
+function inquiryMembers(quote: BrokerQuote) {
+  return quote.census.map((member) => ({
+    ...member,
+    fullName: member.name,
+    dateOfBirth: member.dob,
+    relationship: member.relation,
+  }))
+}
 
 async function getVerificationToken() {
   const response = await fetch('/_layout/tokenhtml', {
@@ -49,7 +65,7 @@ async function getVerificationToken() {
   return token
 }
 
-async function portalRequest<T>(method: 'GET' | 'POST' | 'PATCH', path: string, body?: unknown) {
+async function portalRequest<T>(method: 'GET' | 'POST' | 'PATCH', path: string, body?: unknown, etag = '*') {
   const headers = new Headers({
     Accept: 'application/json',
     'Content-Type': 'application/json',
@@ -57,7 +73,7 @@ async function portalRequest<T>(method: 'GET' | 'POST' | 'PATCH', path: string, 
     'OData-MaxVersion': '4.0',
     __RequestVerificationToken: await getVerificationToken(),
     Prefer: method === 'GET' ? 'odata.include-annotations="*"' : 'return=minimal',
-    ...(method === 'PATCH' ? { 'If-Match': '*' } : {}),
+    ...(method === 'PATCH' ? { 'If-Match': etag } : {}),
   })
   const response = await fetch(path, {
     method,
@@ -145,6 +161,27 @@ export type SavedBrokerDetails = {
   networkAdjustmentPremium: number
 }
 
+function inquiryPremium(
+  pricing: NonNullable<BrokerQuote['pricing']>,
+  basePremium: number,
+  networkAdjustmentAmount: number,
+) {
+  const subtotal = pricing.premium + pricing.icpFee
+  return {
+    basePremium,
+    referenceSubtotal: pricing.premium,
+    // This is a fixed informational network adjustment for broker inquiries;
+    // it must not be inferred from the separately stored AED amount.
+    networkAdjustmentPercent: brokerNetworkAdjustmentPercent,
+    networkAdjustmentAmount,
+    grossPremium: pricing.premium,
+    vatPercent: (pricing.vat / subtotal) * 100,
+    vatAmount: pricing.vat,
+    exactTotalAmount: pricing.total,
+    totalAmountCharge: Math.round(pricing.total),
+  }
+}
+
 function quotePayload(
   quote: BrokerQuote,
   quoteGuid: string,
@@ -167,11 +204,10 @@ function quotePayload(
   const tpa = providers.length === 1 ? (tpaLabels[selectedProvider.toLowerCase()] ?? selectedProvider) : 'Multiple'
   const tpaNetwork = 2 // Standard Network; matches the supported Dataverse choice value.
   // Fixed integration adjustment requested for broker submissions (AED).
-  const networkAdjustmentAmount = 120
-  const networkAdjustmentPercent = (networkAdjustmentAmount / pricing.premium) * 100
+  const networkAdjustmentAmount = brokerNetworkAdjustmentAmount
+  const premium = inquiryPremium(pricing, product.premium, networkAdjustmentAmount)
   // The informational adjustment must not reprice an already finalized broker quote.
   const grossPremium = pricing.premium
-  const taxRate = pricing.premium + pricing.icpFee ? pricing.vat / (pricing.premium + pricing.icpFee) : 0
   const vatAmount = pricing.vat
   const totalAmount = pricing.total
   const payload: QuotePayload = {
@@ -192,8 +228,17 @@ function quotePayload(
       recordType: 'BrokerGroupQuote',
       brokerQuoteId: quote.id,
       product,
-      plan,
+      plan: { id: plan.id, name: plan.name, vat: premium.vatPercent },
       selectedPlans,
+      currency: 'AED',
+      applicant: {
+        fullName: quote.contact.name,
+        email: quote.contact.email,
+        mobile: quote.contact.phone,
+        insured: false,
+      },
+      members: inquiryMembers(quote),
+      premium,
       inquiryType: 1,
       tpa,
       tpaNetwork,
@@ -206,11 +251,11 @@ function quotePayload(
       },
       pricingBreakdown: {
         annualPremium: pricing.premium,
-        networkAdjustmentPercent,
+        networkAdjustmentPercent: premium.networkAdjustmentPercent,
         networkAdjustmentAmount,
         networkAdjustedGrossPremium: grossPremium,
         basmahFee: pricing.icpFee,
-        vatPercent: taxRate * 100,
+        vatPercent: premium.vatPercent,
         vat: vatAmount,
         totalAnnual: totalAmount,
         monthlyEquivalent: totalAmount / 12,
@@ -221,6 +266,29 @@ function quotePayload(
   return payload
 }
 
+async function resolveQuotePlans(quote: BrokerQuote, productId: string) {
+  const pricing = quote.pricing
+  if (!pricing || !Number.isFinite(pricing.premium) || pricing.premium <= 0 ||
+      !Number.isFinite(pricing.total) || pricing.total <= 0)
+    throw new Error('Complete pricing before syncing this quote.')
+  const vat = (pricing.vat / (pricing.premium + pricing.icpFee)) * 100
+  const plans: SavedBrokerDetails['plans'] = []
+  const resolved = new Map<string, { id: string; name: string }>()
+  for (const category of quote.categories) {
+    const name = getPlan(category.planId)?.name?.trim()
+    if (!name) throw new Error(`Select a named plan for category ${category.letter} before submitting.`)
+    let plan = resolved.get(name)
+    if (!plan) {
+      plan = await ensureSelectedPlan(productId, name, vat)
+      resolved.set(name, plan)
+    }
+    plans.push({ category: category.letter, ...plan })
+  }
+  const plan = plans[0]
+  if (!plan) throw new Error('Select at least one plan before submitting.')
+  return { plan, plans, pricing }
+}
+
 /** Persist one submitted broker group quote. Stable GUIDs make retries safe. */
 export async function saveBrokerQuoteToDataverse(quote: BrokerQuote, quoteGuid: string) {
   const id = guid(quoteGuid)
@@ -229,22 +297,7 @@ export async function saveBrokerQuoteToDataverse(quote: BrokerQuote, quoteGuid: 
     `/_api/aur_quoteses?$select=aur_quotesid&$filter=${encodeURIComponent(`aur_quotesid eq ${id}`)}&$top=1`,
   )
   const product = await getHealthProduct()
-  if (!quote.pricing) throw new Error('Complete pricing before submitting this quote.')
-  const vat = (quote.pricing.vat / (quote.pricing.premium + quote.pricing.icpFee)) * 100
-  const plans: SavedBrokerDetails['plans'] = []
-  const resolved = new Map<string, { id: string; name: string }>()
-  for (const category of quote.categories) {
-    const name = getPlan(category.planId)?.name?.trim()
-    if (!name) throw new Error(`Select a named plan for category ${category.letter} before submitting.`)
-    let plan = resolved.get(name)
-    if (!plan) {
-      plan = await ensureSelectedPlan(product.id, name, vat)
-      resolved.set(name, plan)
-    }
-    plans.push({ category: category.letter, ...plan })
-  }
-  const plan = plans[0]
-  if (!plan) throw new Error('Select at least one plan before submitting.')
+  const { plan, plans } = await resolveQuotePlans(quote, product.id)
   const contactId = await ensureQuoteContact(quote)
   const payload = quotePayload(quote, id, contactId, product, plan, plans)
   if (existing.data.value.length) {
@@ -276,9 +329,57 @@ async function verifySavedQuote(id: string, plans: SavedBrokerDetails['plans']):
   if (data._aur_plan_value?.toLowerCase() !== plans[0].id.toLowerCase() ||
       data.aur_plan?.aur_name !== plans[0].name ||
       JSON.stringify(details?.plans) !== JSON.stringify(plans) ||
-      typeof details?.networkAdjustmentPremium !== 'number' || !Number.isFinite(details.networkAdjustmentPremium))
+      typeof details?.networkAdjustmentPremium !== 'number' || !Number.isFinite(details.networkAdjustmentPremium) ||
+      saved.premium?.networkAdjustmentAmount !== details.networkAdjustmentPremium ||
+      saved.plan?.name !== plans[0].name)
     throw new Error('Quote was saved, but its plan or adjustment could not be verified. Retry to complete the same quote.')
   return details
+}
+
+/** Repair the two inquiry fields on the existing row using its saved selections. */
+export async function syncBrokerInquiryDetails(quoteId: string) {
+  const id = guid(quoteId)
+  const path = `/_api/aur_quoteses(${id})`
+  const { data: row, response } = await portalRequest<SavedQuoteRow>(
+    'GET', `${path}?$select=aur_quotesid,aur_customer_data,_aur_product_value`,
+  )
+  const saved = JSON.parse(row.aur_customer_data)
+  if (saved.recordType !== 'BrokerGroupQuote' || !Array.isArray(saved.quote?.categories))
+    throw new Error('The broker plan selections are missing from this saved inquiry.')
+  const etag = row['@odata.etag'] ?? response.headers.get('ETag')
+  if (!etag)
+    throw new Error('Dataverse did not return the quote version. Refresh the quote and try again.')
+  const product = await getHealthProduct()
+  if (row._aur_product_value?.toLowerCase() !== product.id.toLowerCase())
+    throw new Error('This inquiry is not linked to the Health Insurance product.')
+  const { plan, plans, pricing } = await resolveQuotePlans(saved.quote as BrokerQuote, product.id)
+  const storedAmount = saved.premium?.networkAdjustmentAmount ??
+    saved.pricingBreakdown?.networkAdjustmentAmount ?? saved.quote.dataverseDetails?.networkAdjustmentPremium
+  const amount = typeof storedAmount === 'number' && Number.isFinite(storedAmount) && storedAmount >= 0
+    ? storedAmount
+    : brokerNetworkAdjustmentAmount
+  const premium = inquiryPremium(pricing, product.premium, amount)
+  const details = { plans, networkAdjustmentPremium: amount }
+  await portalRequest('PATCH', path, {
+    'aur_plan@odata.bind': `/aur_plans(${plan.id})`,
+    aur_customer_data: JSON.stringify({
+      ...saved,
+      plan: { id: plan.id, name: plan.name, vat: premium.vatPercent },
+      selectedPlans: plans,
+      currency: saved.currency ?? 'AED',
+      applicant: saved.applicant ?? {
+        fullName: saved.quote.contact.name,
+        email: saved.quote.contact.email,
+        mobile: saved.quote.contact.phone,
+        insured: false,
+      },
+      members: saved.members ?? inquiryMembers(saved.quote as BrokerQuote),
+      premium: { ...premium, ...saved.premium, networkAdjustmentPercent: brokerNetworkAdjustmentPercent, networkAdjustmentAmount: amount },
+      pricingBreakdown: { ...saved.pricingBreakdown, networkAdjustmentPercent: brokerNetworkAdjustmentPercent, networkAdjustmentAmount: amount },
+      quote: { ...saved.quote, dataverseDetails: details },
+    }),
+  }, etag)
+  return verifySavedQuote(id, plans)
 }
 
 export async function loadBrokerDataverseQuotes(): Promise<BrokerQuote[]> {

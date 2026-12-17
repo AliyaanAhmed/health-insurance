@@ -18,6 +18,8 @@ import {
 } from '../../components/ui/Feedback'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useBroker } from '../../state/BrokerProvider'
+import { syncBrokerInquiryDetails } from '../../services/brokerQuoteDataverse'
+import { isDemoBrokerAuth } from '../access/powerPagesSession'
 import { useDemoView } from '../../hooks/useDemoView'
 import { useToast } from '../../components/ui/ToastProvider'
 import * as React from 'react'
@@ -108,6 +110,7 @@ export function QuoteDetailPage() {
   const [_, R] = React.useState<string | null>(null)
   const $ = React.useMemo(() => (h ? (messages[h.id] ?? []) : []), [messages, h])
   const [I, U] = React.useState(false)
+  const [syncingInquiry, setSyncingInquiry] = React.useState(false)
   useAssistantContext({ page: 'quote', quoteId: id }, [id])
   if (!h && !quoteStorageReady) return <DashboardLoader inline label="Loading saved quote" />
   if (!h)
@@ -119,6 +122,19 @@ export function QuoteDetailPage() {
       />
     )
   const j = h.pricing
+  const syncInquiry = async () => {
+    if (!h.dataverseId || syncingInquiry) return
+    setSyncingInquiry(true)
+    try {
+      const dataverseDetails = await syncBrokerInquiryDetails(h.dataverseId)
+      updateQuote(h.id, { dataverseDetails })
+      v('Inquiry plan and network adjustment updated')
+    } catch (error) {
+      v(error instanceof Error ? error.message : 'Could not update inquiry details', 'error')
+    } finally {
+      setSyncingInquiry(false)
+    }
+  }
   const z = !['issued', 'declined', 'lost', 'accepted'].includes(h.status)
   const B = (g: string) => {
     const next = new URLSearchParams(t)
@@ -256,16 +272,25 @@ export function QuoteDetailPage() {
       ) : (
         <>
           <QuoteJourney stages={buildQuoteTimeline(h, broker)} status={h.status} />
-          {h.dataverseDetails && (
+          {(h.dataverseDetails || (!isDemoBrokerAuth && h.dataverseId)) && (
             <section className="wf-card p-5" aria-label="Saved quote details">
-              <dl className="grid gap-4 sm:grid-cols-2">
-                <div><dt className="text-caption text-muted">Selected plans</dt>
-                  <dd className="font-semibold">{h.dataverseDetails.plans.map((plan) => `${plan.category}: ${plan.name}`).join(' · ')}</dd>
-                </div>
-                <div><dt className="text-caption text-muted">Network Adjustment Premium</dt>
-                  <dd className="font-semibold">{formatAed(h.dataverseDetails.networkAdjustmentPremium)}</dd>
-                </div>
-              </dl>
+              {h.dataverseDetails && (
+                <dl className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-caption text-muted">Selected plans</dt>
+                    <dd className="font-semibold">{h.dataverseDetails.plans.map((plan) => `${plan.category}: ${plan.name}`).join(' · ')}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-caption text-muted">Network Adjustment Premium</dt>
+                    <dd className="font-semibold">{formatAed(h.dataverseDetails.networkAdjustmentPremium)}</dd>
+                  </div>
+                </dl>
+              )}
+              {!isDemoBrokerAuth && h.dataverseId && (
+                <Button className={h.dataverseDetails ? 'mt-4' : undefined} variant="secondary" onClick={syncInquiry} disabled={syncingInquiry}>
+                  {syncingInquiry ? 'Syncing inquiry details…' : 'Sync plan and network adjustment'}
+                </Button>
+              )}
             </section>
           )}
           <div className="quote-detail-content wf-card">

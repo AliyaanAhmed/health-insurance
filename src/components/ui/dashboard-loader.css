@@ -29,6 +29,18 @@
   gap: 18px;
 }
 
+.dashboard-submission-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .dashboard-loader.dashboard-loader-inline {
   min-block-size: 0;
   padding: 1rem;
