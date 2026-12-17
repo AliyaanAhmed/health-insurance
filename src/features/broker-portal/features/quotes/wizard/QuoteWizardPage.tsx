@@ -1,5 +1,6 @@
 import { useBroker } from '../../../state/BrokerProvider'
 import { DashboardLoader } from '../../../../../components/ui/DashboardLoader'
+import { SubmissionOverlay } from '../../../../../components/ui/SubmissionOverlay'
 import type { AssistantContext, BrokerQuote } from '../../../state/BrokerProvider'
 import type { QuoteCategory, QuoteDraft, UpdateQuoteDraft } from '../../../model/types'
 import * as React from 'react'
@@ -239,6 +240,7 @@ function QuoteWizard() {
   const [dirty, setDirty] = React.useState(false)
   const [saving, setSaving] = React.useState(false)
   const [submitting, setSubmitting] = React.useState(false)
+  const submittingRef = React.useRef(false)
   const [savedAt, setSavedAt] = React.useState(savedQuote ? savedQuote.updatedAt : null)
   const [, refreshRelativeTime] = React.useState(0)
   const canLeave = React.useRef(false)
@@ -324,7 +326,7 @@ function QuoteWizard() {
   }, [draft, dirty, persistDraft])
   const navigationBlocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
-      dirty && !canLeave.current && currentLocation.pathname !== nextLocation.pathname,
+      (dirty || submittingRef.current) && !canLeave.current && currentLocation.pathname !== nextLocation.pathname,
   )
   const pricing = React.useMemo(() => calculateQuotePricing(draft), [draft])
   useAssistantContext({ page: 'wizard', draft: draft, pricing: pricing }, [draft, pricing])
@@ -395,12 +397,15 @@ function QuoteWizard() {
       focusReviewField('review-declaration')
       return
     }
-    if (canLeave.current || submitting) return
-    const L = persistDraft({ ...draft, step: 5 }, true)
+    if (canLeave.current || submittingRef.current) return
+    submittingRef.current = true
     setSubmitting(true)
+    let L: BrokerQuote
     try {
+      L = persistDraft({ ...draft, step: 5 }, true)
       await submitQuote(L.id, { attachments: draft.attachments, notes: draft.notes })
     } catch (error) {
+      submittingRef.current = false
       setSubmitting(false)
       notify(
         error instanceof Error ? error.message : 'The quote could not be saved. Your draft is still available.',
@@ -535,6 +540,7 @@ function QuoteWizard() {
       className={`quote-wizard${step === 1 ? ' census-wizard' : step === 4 ? ' review-wizard' : ''}`}
     >
       <style>{censusWorkspaceStyles}</style>
+      {submitting && <SubmissionOverlay />}
       <Breadcrumb
         current={comparisonCategory ? 'page' : 'step'}
         items={[

@@ -1,5 +1,6 @@
 ﻿import type { Inquiry } from '../model/healthInquiry'
 import { createDraft, tpaNetworks } from '../model/healthInquiry'
+import type { BrokerGroupInquiry } from '../model/healthInquiry'
 import { emirateFromRateName, parseCustomerData } from '../model/healthPricing'
 import type { CustomerData, HealthCatalog, HealthPlan } from '../model/healthPricing'
 import { appendKycEmail, buildKycSubmission, coveredPeople, isKycSubmission } from '../model/kycQuestions'
@@ -251,8 +252,75 @@ function createdId(response: Response): string | null {
   }
   return null
 }
+function parseBrokerGroup(raw?: string): BrokerGroupInquiry | null {
+  if (!raw) return null
+  try {
+    const root = JSON.parse(raw) as Record<string, unknown>
+    if (root.recordType !== 'BrokerGroupQuote') return null
+    const quote = root.quote as Record<string, unknown> | undefined
+    const contact = quote?.contact as Record<string, unknown> | undefined
+    const pricing = root.pricingBreakdown as Record<string, unknown> | undefined
+    const census = Array.isArray(quote?.census) ? quote.census : []
+    const categories = Array.isArray(quote?.categories) ? quote.categories : []
+    const planSnapshot = quote?.planSnapshot as Record<string, unknown> | undefined
+    const finalized = Array.isArray(planSnapshot?.finalized) ? planSnapshot.finalized : []
+    const linkedPlan = root.plan as Record<string, unknown> | undefined
+    const number = (value: unknown) =>
+      typeof value === 'number' && Number.isFinite(value) ? value : 0
+    const string = (value: unknown) => (typeof value === 'string' ? value : '')
+    const company = string(quote?.company)
+    const network = [1, 2, 3].includes(number(root.tpaNetwork))
+      ? (number(root.tpaNetwork) as BrokerGroupInquiry['tpaNetwork'])
+      : 2
+    if (!company || !pricing) return null
+    return {
+      company,
+      tradeLicence: string(quote?.tradeLicence),
+      contactName: string(contact?.name),
+      contactEmail: string(contact?.email),
+      contactMobile: string(contact?.phone),
+      employeeCount: census.filter(
+        (member) =>
+          member && typeof member === 'object' && (member as Record<string, unknown>).relation === 'Employee',
+      ).length,
+      memberCount: census.length,
+      categoryCount: categories.length,
+      plans: [...(typeof linkedPlan?.name === 'string' ? [linkedPlan.name] : []), ...finalized.flatMap((plan) => {
+        if (!plan || typeof plan !== 'object') return []
+        const item = plan as Record<string, unknown>
+        const name = string(item.name)
+        const category = string(item.category)
+        return name ? [category ? `${category}: ${name}` : name] : []
+      })],
+      tpa: string(root.tpa),
+      tpaNetwork: network,
+      networkAdjustmentPercent: number(pricing.networkAdjustmentPercent),
+      networkAdjustmentAmount: number(pricing.networkAdjustmentAmount),
+      annualPremium: number(pricing.networkAdjustedGrossPremium),
+      basmahFee: number(pricing.basmahFee),
+      vatPercent: number(pricing.vatPercent),
+      vatAmount: number(pricing.vat),
+      totalAnnual: number(pricing.totalAnnual),
+      monthlyEquivalent: number(pricing.monthlyEquivalent),
+    }
+  } catch {
+    return null
+  }
+}
+
 function quoteRecord(row: QuoteRow): Inquiry {
-  const parsed = row.aur_customer_data ? parseCustomerData(row.aur_customer_data) : null
+  const brokerGroup = parseBrokerGroup(row.aur_customer_data)
+  const parsed = !brokerGroup && row.aur_customer_data ? parseCustomerData(row.aur_customer_data) : null
+  const draft = createDraft()
+  if (brokerGroup) {
+    draft.tpa = row.aur_tpa ?? brokerGroup.tpa
+    draft.tpaNetwork =
+      tpaNetworks.find((network) => network.value === row.aur_tpa_network)?.value ??
+      brokerGroup.tpaNetwork
+    draft.applicant.fullName = brokerGroup.contactName
+    draft.applicant.email = brokerGroup.contactEmail
+    draft.applicant.mobile = brokerGroup.contactMobile
+  }
   return {
     rawCustomerData: row.aur_customer_data,
     emailData: row.aur_email_data,
@@ -263,7 +331,7 @@ function quoteRecord(row: QuoteRow): Inquiry {
     name: row.aur_name,
     createdAt: row.createdon ?? '',
     draft: {
-      ...(parsed?.draft ?? createDraft()),
+      ...(parsed?.draft ?? draft),
       tpa: row.aur_tpa ?? parsed?.draft.tpa ?? '',
       tpaNetwork:
         tpaNetworks.find((network) => network.value === row.aur_tpa_network)?.value ??
@@ -271,7 +339,8 @@ function quoteRecord(row: QuoteRow): Inquiry {
         null,
     },
     customerData: parsed?.customerData,
-    unreadable: !parsed,
+    brokerGroup: brokerGroup ?? undefined,
+    unreadable: !parsed && !brokerGroup,
     grossPremium: row.aur_gross_premium,
     totalAmountCharge: row.aur_total_amount_charge,
     contactId: row._aur_contact_value,

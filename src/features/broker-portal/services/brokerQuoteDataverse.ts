@@ -1,15 +1,28 @@
 import type { BrokerQuote } from '../state/BrokerProvider'
+import { getPlan } from '../data/planCatalog'
+import { restoreDates } from '../state/brokerPersistence'
 
 type ContactRow = { contactid: string; emailaddress1?: string }
 type QuoteRow = { aur_quotesid: string }
+type HealthProductRow = {
+  aur_productsid: string
+  aur_name: string
+  aur_premium: number | string | null
+}
+type HealthPlanRow = { aur_planid: string; aur_name: string }
 type QuotePayload = {
   aur_quotesid: string
   aur_name: string
   'aur_contact@odata.bind': string
+  'aur_product@odata.bind': string
+  'aur_plan@odata.bind': string
+  aur_tpa: string
+  aur_tpa_network: number
   aur_base_premium: number
   aur_gross_premium: number
   aur_total_amount_charge: number
-  aur_tpa?: string
+  aur_inquiry_type: number
+  statuscode: number
   aur_customer_data: string
   aur_file_uploaded: string
 }
@@ -88,40 +101,123 @@ async function ensureQuoteContact(quote: BrokerQuote) {
   return guid(entityId ?? id)
 }
 
-function quotePayload(quote: BrokerQuote, quoteGuid: string, contactGuid: string): QuotePayload {
+async function getHealthProduct() {
+  const { data } = await portalRequest<{ value: HealthProductRow[] }>(
+    'GET',
+    `/_api/aur_productses?$select=aur_productsid,aur_name,aur_premium&$filter=${encodeURIComponent("aur_name eq 'Health Insurance'")}&$top=2`,
+  )
+  if (data.value.length !== 1)
+    throw new Error('Dataverse must have exactly one Health Insurance product to file this quote as an inquiry.')
+  const product = data.value[0]
+  const rawPremium = product.aur_premium
+  const premium =
+    typeof rawPremium === 'string' && /^\d+$/.test(rawPremium.trim())
+      ? Number(rawPremium.trim())
+      : rawPremium
+  if (typeof premium !== 'number' || !Number.isSafeInteger(premium) || premium < 0)
+    throw new Error('The Health Insurance base premium is missing or invalid in Dataverse.')
+  return { id: guid(product.aur_productsid), name: product.aur_name, premium }
+}
+
+async function ensureSelectedPlan(productId: string, name: string, vat: number) {
+  const path = `/_api/aur_plans?$select=aur_planid,aur_name&$filter=${encodeURIComponent(`_aur_product_value eq ${guid(productId)} and aur_name eq ${odataLiteral(name)}`)}&$top=2`
+  const { data } = await portalRequest<{ value: HealthPlanRow[] }>(
+    'GET', path,
+  )
+  if (data.value.length > 1) throw new Error(`Multiple Dataverse plans match ${name}. Resolve the duplicate before submitting.`)
+  if (data.value[0]) return { id: guid(data.value[0].aur_planid), name: data.value[0].aur_name }
+  const id = crypto.randomUUID()
+  try {
+    await portalRequest('POST', '/_api/aur_plans', {
+      aur_planid: id, aur_name: name, aur_vat: vat,
+      'aur_product@odata.bind': `/aur_productses(${guid(productId)})`,
+    })
+  } catch (error) {
+    const recovered = await portalRequest<{ value: HealthPlanRow[] }>('GET', path)
+    if (recovered.data.value.length !== 1) throw error
+    return { id: guid(recovered.data.value[0].aur_planid), name: recovered.data.value[0].aur_name }
+  }
+  return { id, name }
+}
+
+export type SavedBrokerDetails = {
+  plans: { category: string; id: string; name: string }[]
+  networkAdjustmentPremium: number
+}
+
+function quotePayload(
+  quote: BrokerQuote,
+  quoteGuid: string,
+  contactGuid: string,
+  product: { id: string; name: string; premium: number },
+  plan: { id: string; name: string },
+  selectedPlans: SavedBrokerDetails['plans'],
+): QuotePayload {
   const pricing = quote.pricing
-  if (!pricing || !Number.isFinite(pricing.total) || pricing.total <= 0)
+  if (!pricing || !Number.isFinite(pricing.total) || pricing.total <= 0 ||
+      !Number.isFinite(pricing.premium) || pricing.premium <= 0)
     throw new Error('Complete plan selection and pricing before submitting this quote.')
   const providers = [...new Set((quote.planSnapshot?.finalized ?? []).map((plan) => plan.provider).filter(Boolean))]
-  const tpa = providers.length === 1 ? providers[0] : providers.length ? 'Multiple' : undefined
+  const tpaLabels: Record<string, string> = {
+    nextcare: 'NextCare',
+    nas: 'NAS',
+    globemed: 'GlobeMed',
+  }
+  const selectedProvider = providers[0] ?? ''
+  const tpa = providers.length === 1 ? (tpaLabels[selectedProvider.toLowerCase()] ?? selectedProvider) : 'Multiple'
+  const tpaNetwork = 2 // Standard Network; matches the supported Dataverse choice value.
+  // Fixed integration adjustment requested for broker submissions (AED).
+  const networkAdjustmentAmount = 120
+  const networkAdjustmentPercent = (networkAdjustmentAmount / pricing.premium) * 100
+  // The informational adjustment must not reprice an already finalized broker quote.
+  const grossPremium = pricing.premium
+  const taxRate = pricing.premium + pricing.icpFee ? pricing.vat / (pricing.premium + pricing.icpFee) : 0
+  const vatAmount = pricing.vat
+  const totalAmount = pricing.total
   const payload: QuotePayload = {
     aur_quotesid: quoteGuid,
     aur_name: `Group medical quote - ${quote.company}`,
     'aur_contact@odata.bind': `/contacts(${contactGuid})`,
-    aur_base_premium: Math.round(pricing.premium),
-    aur_gross_premium: Math.round(pricing.premium + pricing.icpFee),
-    aur_total_amount_charge: Math.round(pricing.total),
+    'aur_product@odata.bind': `/aur_productses(${product.id})`,
+    'aur_plan@odata.bind': `/aur_plans(${plan.id})`,
+    aur_tpa: tpa,
+    aur_tpa_network: tpaNetwork,
+    aur_base_premium: product.premium,
+    aur_gross_premium: Math.round(grossPremium),
+    aur_total_amount_charge: Math.round(totalAmount),
+    aur_inquiry_type: 1,
+    statuscode: 751820006,
     aur_customer_data: JSON.stringify({
       schemaVersion: 1,
       recordType: 'BrokerGroupQuote',
       brokerQuoteId: quote.id,
+      product,
+      plan,
+      selectedPlans,
+      inquiryType: 1,
+      tpa,
+      tpaNetwork,
       quote: {
         ...quote,
+        dataverseDetails: { plans: selectedPlans, networkAdjustmentPremium: networkAdjustmentAmount },
         status: 'submitted',
         step: 5,
         generatedAt: quote.generatedAt ?? new Date(),
       },
       pricingBreakdown: {
         annualPremium: pricing.premium,
+        networkAdjustmentPercent,
+        networkAdjustmentAmount,
+        networkAdjustedGrossPremium: grossPremium,
         basmahFee: pricing.icpFee,
-        vat: pricing.vat,
-        totalAnnual: pricing.total,
-        monthlyEquivalent: pricing.monthly,
+        vatPercent: taxRate * 100,
+        vat: vatAmount,
+        totalAnnual: totalAmount,
+        monthlyEquivalent: totalAmount / 12,
       },
     }),
     aur_file_uploaded: quote.censusFile?.name ?? 'No File Attached',
   }
-  if (tpa) payload.aur_tpa = tpa
   return payload
 }
 
@@ -132,13 +228,31 @@ export async function saveBrokerQuoteToDataverse(quote: BrokerQuote, quoteGuid: 
     'GET',
     `/_api/aur_quoteses?$select=aur_quotesid&$filter=${encodeURIComponent(`aur_quotesid eq ${id}`)}&$top=1`,
   )
+  const product = await getHealthProduct()
+  if (!quote.pricing) throw new Error('Complete pricing before submitting this quote.')
+  const vat = (quote.pricing.vat / (quote.pricing.premium + quote.pricing.icpFee)) * 100
+  const plans: SavedBrokerDetails['plans'] = []
+  const resolved = new Map<string, { id: string; name: string }>()
+  for (const category of quote.categories) {
+    const name = getPlan(category.planId)?.name?.trim()
+    if (!name) throw new Error(`Select a named plan for category ${category.letter} before submitting.`)
+    let plan = resolved.get(name)
+    if (!plan) {
+      plan = await ensureSelectedPlan(product.id, name, vat)
+      resolved.set(name, plan)
+    }
+    plans.push({ category: category.letter, ...plan })
+  }
+  const plan = plans[0]
+  if (!plan) throw new Error('Select at least one plan before submitting.')
   const contactId = await ensureQuoteContact(quote)
-  const payload = quotePayload(quote, id, contactId)
+  const payload = quotePayload(quote, id, contactId, product, plan, plans)
   if (existing.data.value.length) {
     const updates: Record<string, unknown> = { ...payload }
     delete updates['aur_quotesid']
+    delete updates['statuscode']
     await portalRequest('PATCH', `/_api/aur_quoteses(${id})`, updates)
-    return id
+    return verifySavedQuote(id, plans)
   }
   try {
     await portalRequest('POST', '/_api/aur_quoteses', payload)
@@ -150,5 +264,46 @@ export async function saveBrokerQuoteToDataverse(quote: BrokerQuote, quoteGuid: 
     )
     if (!recovered.data.value.length) throw error
   }
-  return id
+  return verifySavedQuote(id, plans)
+}
+
+async function verifySavedQuote(id: string, plans: SavedBrokerDetails['plans']): Promise<SavedBrokerDetails> {
+  const { data } = await portalRequest<{ aur_customer_data: string; _aur_plan_value: string; aur_plan: { aur_name: string } }>(
+    'GET', `/_api/aur_quoteses(${id})?$select=aur_customer_data,_aur_plan_value&$expand=aur_plan($select=aur_name)`,
+  )
+  const saved = JSON.parse(data.aur_customer_data)
+  const details = saved.quote?.dataverseDetails as SavedBrokerDetails | undefined
+  if (data._aur_plan_value?.toLowerCase() !== plans[0].id.toLowerCase() ||
+      data.aur_plan?.aur_name !== plans[0].name ||
+      JSON.stringify(details?.plans) !== JSON.stringify(plans) ||
+      typeof details?.networkAdjustmentPremium !== 'number' || !Number.isFinite(details.networkAdjustmentPremium))
+    throw new Error('Quote was saved, but its plan or adjustment could not be verified. Retry to complete the same quote.')
+  return details
+}
+
+export async function loadBrokerDataverseQuotes(): Promise<BrokerQuote[]> {
+  const product = await getHealthProduct()
+  let path: string | undefined = `/_api/aur_quoteses?$select=aur_quotesid,aur_customer_data&$filter=${encodeURIComponent(`_aur_product_value eq ${product.id}`)}&$orderby=createdon desc`
+  const quotes: BrokerQuote[] = []
+  const seen = new Set<string>()
+  while (path) {
+    if (seen.has(path)) throw new Error('Dataverse returned a repeated page of quotes.')
+    seen.add(path)
+    const result: { data: { value: { aur_quotesid: string; aur_customer_data?: string }[]; '@odata.nextLink'?: string }; response: Response } = await portalRequest('GET', path)
+    const data = result.data
+    for (const row of data.value) {
+      try {
+        const saved = JSON.parse(row.aur_customer_data ?? '')
+        if (saved.recordType !== 'BrokerGroupQuote' || !saved.quote?.id || !Array.isArray(saved.quote.categories)) continue
+        quotes.push({ ...(restoreDates(saved.quote) as BrokerQuote), dataverseId: guid(row.aur_quotesid) })
+      } catch { /* Other inquiry schemas are not broker quotes. */ }
+    }
+    const next: string | undefined = data['@odata.nextLink']
+    if (!next) break
+    const url: URL = new URL(next, window.location.origin)
+    if (url.origin !== window.location.origin || !url.pathname.startsWith('/_api/'))
+      throw new Error('Dataverse returned an unsupported quote continuation URL.')
+    path = url.pathname + url.search
+  }
+  return quotes
 }

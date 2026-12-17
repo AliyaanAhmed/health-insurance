@@ -3,7 +3,8 @@ import { portalAccountUrl, readPortalBrokerUser, isDemoBrokerAuth } from '../fea
 import { calculatePricing } from '../model/pricing'
 import { buildQuotePlans, calculateQuotePricing, hasFinalizedMedicalPlans } from '../model/quotePlans'
 import { addDays, today, translator } from '../lib/formatters'
-import { saveBrokerQuoteToDataverse } from '../services/brokerQuoteDataverse'
+import { loadBrokerDataverseQuotes, saveBrokerQuoteToDataverse } from '../services/brokerQuoteDataverse'
+import type { SavedBrokerDetails } from '../services/brokerQuoteDataverse'
 import type { BrokerLanguage, BrokerRole, DemoView, PricingDraft, QuoteDraft } from '../model/types'
 import {
   createDemoMessages,
@@ -67,6 +68,7 @@ export type BrokerQuote = Omit<
     attachments: { name: string; size: string; type?: string }[]
     pricing: ReturnType<typeof calculatePricing> | null
     dataverseId?: string
+    dataverseDetails?: SavedBrokerDetails
   } & Partial<Pick<QuoteDraft, 'licenceExpiry' | 'website' | 'regEmirate' | 'totalEmployees' |
     'eligibleEmployees' | 'lines' | 'previousPolicyEnd' | 'censusFile' | 'censusValidationStarted' |
     'declaration' | 'lifeOption' | 'uploadedPlans' | 'planSnapshot'>>
@@ -127,6 +129,7 @@ function useBrokerState() {
   const [cachedSnapshot] = React.useState(() => userKey ? readLocalBrokerSnapshot(userKey) : null)
   const cachedState = cachedSnapshot?.state
   const [persistedUserKey, setPersistedUserKey] = React.useState<string | null>(null)
+  const [quoteStorageError, setQuoteStorageError] = React.useState('')
   const [demoSignedIn, setSignedIn] = React.useState(() => {
     if (!isDemoBrokerAuth) return false
     try {
@@ -239,8 +242,17 @@ function useBrokerState() {
     const localSnapshot = readLocalBrokerSnapshot(userKey)
     if (localSnapshot) applySnapshot(localSnapshot)
     if (!isDemoBrokerAuth) {
-      setPersistedUserKey(userKey)
-      return
+      setQuoteStorageError('')
+      void loadBrokerDataverseQuotes().then((remote) => {
+        if (!active) return
+        replaceQuotes((local) => [
+          ...remote.map((quote) => normalizeQuote(quote)),
+          ...local.filter((quote) => !remote.some((saved) => saved.id === quote.id)),
+        ])
+      }).catch((error) => {
+        if (active) setQuoteStorageError(error instanceof Error ? error.message : 'Saved quotes could not be loaded from Dataverse. Refresh to retry.')
+      }).finally(() => { if (active) setPersistedUserKey(userKey) })
+      return () => { active = false }
     }
     void readRemoteBrokerSnapshot(userKey).then((remoteSnapshot) => {
       if (!active) return
@@ -255,7 +267,7 @@ function useBrokerState() {
     return () => {
       active = false
     }
-  }, [applySnapshot, userKey])
+  }, [applySnapshot, replaceQuotes, userKey])
   React.useEffect(() => {
     if (persistedUserKey !== userKey) return
     const snapshot = {
@@ -394,7 +406,11 @@ function useBrokerState() {
     replaceQuotes(T)
     return de
   }, [])
+  const submissionsInFlight = React.useRef(new Set<string>())
   const submitQuote = React.useCallback(async (B: string, H: Partial<BrokerQuote> = {}) => {
+    if (submissionsInFlight.current.has(B)) throw new Error('This quote is already being submitted.')
+    submissionsInFlight.current.add(B)
+    try {
     const current = quotesRef.current.find((quote) => quote.id === B)
     if (!current) throw new Error('This quote could not be found. Reopen it and try again.')
     const dataverseId = isDemoBrokerAuth ? current.dataverseId : current.dataverseId ?? crypto.randomUUID()
@@ -413,7 +429,7 @@ function useBrokerState() {
           savedAt: new Date().toISOString(),
           state: { quotes: preparedQuotes, messages, audit, notifications, role, lang, aiPrefs },
         })
-      await saveBrokerQuoteToDataverse(prepared, dataverseId)
+      prepared.dataverseDetails = await saveBrokerQuoteToDataverse(prepared, dataverseId)
     }
     const submitted = normalizeQuote({
       ...prepared,
@@ -437,6 +453,9 @@ function useBrokerState() {
         },
       ],
     }))
+    } finally {
+      submissionsInFlight.current.delete(B)
+    }
   }, [aiPrefs, audit, lang, messages, notifications, replaceQuotes, role, userKey])
   const updateQuote = React.useCallback((B: string, H: Partial<BrokerQuote>) => {
     replaceQuotes((K) =>
@@ -460,6 +479,7 @@ function useBrokerState() {
       step: 1,
       version: 1,
       dataverseId: undefined,
+      dataverseDetails: undefined,
       createdAt: new Date(),
       updatedAt: new Date(),
       generatedAt: null,
@@ -480,6 +500,7 @@ function useBrokerState() {
       broker: portalUser ? { ...demoBroker, name: portalUser.name, email: portalUser.email } : demoBroker,
       activeUserKey: userKey,
       quoteStorageReady: persistedUserKey === userKey,
+      quoteStorageError,
       setBrokerUser,
       signedIn: signedIn,
       setSignedIn: setSignedIn,
@@ -519,6 +540,7 @@ function useBrokerState() {
       signOut,
       userKey,
       persistedUserKey,
+      quoteStorageError,
       setBrokerUser,
       quotes,
       getQuote,

@@ -86,7 +86,9 @@ export function InquiryList({
                 <h2>
                   {record.unreadable
                     ? record.name || t('Saved details unavailable')
-                    : t(
+                    : record.brokerGroup
+                      ? record.brokerGroup.company
+                      : t(
                         coverageOptions.find(
                           (option) => option.value === record.draft.coverageTarget,
                         )!.label,
@@ -102,12 +104,14 @@ export function InquiryList({
                       </span>
                     </div>
                     <div className="personal-covered-names">
-                      {[
-                        ...(record.draft.coverageTarget === 'dependents_only'
-                          ? []
-                          : [record.draft.applicant.fullName]),
-                        ...record.draft.members.map((member) => member.fullName),
-                      ].join(', ')}
+                      {record.brokerGroup
+                        ? `${record.brokerGroup.employeeCount} employees · ${record.brokerGroup.categoryCount} categories`
+                        : [
+                            ...(record.draft.coverageTarget === 'dependents_only'
+                              ? []
+                              : [record.draft.applicant.fullName]),
+                            ...record.draft.members.map((member) => member.fullName),
+                          ].join(', ')}
                     </div>
                   </>
                 )}
@@ -116,6 +120,8 @@ export function InquiryList({
                     {t(
                       record.unreadable
                         ? 'Saved details unavailable'
+                        : record.brokerGroup
+                          ? 'Group quote submitted'
                         : record.dataverseStatus === FOLLOW_UP_STATUS.emiratesIdRequired
                           ? 'Emirates ID required'
                           : record.dataverseStatus === FOLLOW_UP_STATUS.kycRequired

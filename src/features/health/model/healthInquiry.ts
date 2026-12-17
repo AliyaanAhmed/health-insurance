@@ -78,6 +78,27 @@ export interface InquiryPremium {
   additional: number
   taxPercent: number
 }
+export interface BrokerGroupInquiry {
+  company: string
+  tradeLicence: string
+  contactName: string
+  contactEmail: string
+  contactMobile: string
+  employeeCount: number
+  memberCount: number
+  categoryCount: number
+  plans: string[]
+  tpa: string
+  tpaNetwork: TpaNetwork
+  networkAdjustmentPercent: number
+  networkAdjustmentAmount: number
+  annualPremium: number
+  basmahFee: number
+  vatPercent: number
+  vatAmount: number
+  totalAnnual: number
+  monthlyEquivalent: number
+}
 export interface InquiryDocument {
   id: string
   name: string
@@ -92,6 +113,7 @@ export interface Inquiry {
   basePremium?: number
   dataverseStatus?: number
   customerData?: CustomerData
+  brokerGroup?: BrokerGroupInquiry
   name?: string
   unreadable?: boolean
   grossPremium?: number

@@ -10,10 +10,13 @@ import { RequestProgress } from './RequestProgress'
 export function InquiryView({ record, onClose }: { record?: Inquiry; onClose: () => void }) {
   const { t, locale } = useLanguage()
   const draft = record?.draft
-  const showQuoteNote = ![751820009, 751820016].includes(Number(record?.dataverseStatus))
+  const showQuoteNote =
+    !record?.brokerGroup && ![751820009, 751820016].includes(Number(record?.dataverseStatus))
   const network = tpaNetworks.find((item) => item.value === draft?.tpaNetwork)
   const networkAdjustment =
-    record?.customerData?.premium.networkAdjustmentPercent ?? network?.adjustment
+    record?.brokerGroup?.networkAdjustmentPercent ??
+    record?.customerData?.premium.networkAdjustmentPercent ??
+    network?.adjustment
   const adjustmentLabel =
     networkAdjustment === undefined
       ? ''
@@ -43,9 +46,8 @@ export function InquiryView({ record, onClose }: { record?: Inquiry; onClose: ()
     </dl>
   )
   const age = draft ? ageOf(draft.applicant.dateOfBirth) : null
-  const personCount = draft
-    ? (draft.coverageTarget === 'dependents_only' ? 0 : 1) + draft.members.length
-    : 0
+  const personCount = record?.brokerGroup?.memberCount ??
+    (draft ? (draft.coverageTarget === 'dependents_only' ? 0 : 1) + draft.members.length : 0)
   return (
     <Modal
       title="Request summary"
@@ -69,10 +71,12 @@ export function InquiryView({ record, onClose }: { record?: Inquiry; onClose: ()
                 <div className="request-summary-cover-copy">
                   <small>{t('Health insurance')}</small>
                   <strong>
-                    {t(
+                    {record.brokerGroup
+                      ? record.brokerGroup.company
+                      : t(
                       coverageOptions.find((option) => option.value === draft.coverageTarget)!
                         .label,
-                    )}
+                      )}
                   </strong>
                   <span className="request-summary-count">
                     <Users size={14} />
@@ -111,7 +115,7 @@ export function InquiryView({ record, onClose }: { record?: Inquiry; onClose: ()
                 )}
               </div>
             </div>
-            <RequestProgress status={record.dataverseStatus} />
+            {!record.brokerGroup && <RequestProgress status={record.dataverseStatus} />}
             <div className="request-summary-sections">
               <section className="request-summary-section">
                 <h3>
@@ -119,29 +123,46 @@ export function InquiryView({ record, onClose }: { record?: Inquiry; onClose: ()
                   {t('Cover details')}
                 </h3>
                 {fields([
-                  ...coverRows(draft, locale),
-                  ...tpaRows(draft),
+                  ...(record.brokerGroup
+                    ? [
+                        ['Company', record.brokerGroup.company] as [string, string],
+                        ['Trade licence', record.brokerGroup.tradeLicence] as [string, string],
+                        ['Employees', String(record.brokerGroup.employeeCount)] as [string, string],
+                        ['Categories', String(record.brokerGroup.categoryCount)] as [string, string],
+                        ['Plan', record.brokerGroup.plans.join(' · ')] as [string, string],
+                        ['TPA', record.brokerGroup.tpa] as [string, string],
+                        ['Network', network?.label ?? 'Standard Network'] as [string, string],
+                      ]
+                    : [...coverRows(draft, locale), ...tpaRows(draft)]),
                   ['Network adjustment', adjustmentLabel],
                   [
                     'Plan adjustment amount',
-                    money(record.customerData?.premium.networkAdjustmentAmount),
+                    money(
+                      record.brokerGroup?.networkAdjustmentAmount ??
+                        record.customerData?.premium.networkAdjustmentAmount,
+                    ),
                   ],
                 ])}
               </section>
               <section className="request-summary-section">
                 <h3>
                   <User size={17} />
-                  {t(
-                    draft.coverageTarget === 'dependents_only'
-                      ? 'Sponsor details'
-                      : 'Applicant details',
-                  )}
+                  {t(record.brokerGroup ? 'Company contact' :
+                    draft.coverageTarget === 'dependents_only' ? 'Sponsor details' : 'Applicant details')}
                 </h3>
                 {fields([
-                  ...applicantRows(draft, locale).filter(([label]) =>
-                    ['Full name', 'Salary', 'Email', 'Mobile'].includes(label),
-                  ),
-                  ['Age', age === null ? '' : age + ' ' + t('years')],
+                  ...(record.brokerGroup
+                    ? [
+                        ['Full name', record.brokerGroup.contactName] as [string, string],
+                        ['Email', record.brokerGroup.contactEmail] as [string, string],
+                        ['Mobile', record.brokerGroup.contactMobile] as [string, string],
+                      ]
+                    : [
+                        ...applicantRows(draft, locale).filter(([label]) =>
+                          ['Full name', 'Salary', 'Email', 'Mobile'].includes(label),
+                        ),
+                        ['Age', age === null ? '' : age + ' ' + t('years')] as [string, string],
+                      ]),
                 ])}
               </section>
             </div>

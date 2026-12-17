@@ -256,6 +256,18 @@ export function QuoteDetailPage() {
       ) : (
         <>
           <QuoteJourney stages={buildQuoteTimeline(h, broker)} status={h.status} />
+          {h.dataverseDetails && (
+            <section className="wf-card p-5" aria-label="Saved quote details">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div><dt className="text-caption text-muted">Selected plans</dt>
+                  <dd className="font-semibold">{h.dataverseDetails.plans.map((plan) => `${plan.category}: ${plan.name}`).join(' · ')}</dd>
+                </div>
+                <div><dt className="text-caption text-muted">Network Adjustment Premium</dt>
+                  <dd className="font-semibold">{formatAed(h.dataverseDetails.networkAdjustmentPremium)}</dd>
+                </div>
+              </dl>
+            </section>
+          )}
           <div className="quote-detail-content wf-card">
             <div className="quote-detail-tabs px-4 pt-2">
               <Tabs

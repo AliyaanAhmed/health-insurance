@@ -195,7 +195,7 @@ function DemoControls() {
   )
 }
 export function BrokerLayout() {
-  const { broker, signOut, notifications, setNotifications, quotes, t } = useBroker()
+  const { broker, signOut, notifications, setNotifications, quotes, t, quoteStorageError } = useBroker()
   const l = useNavigate()
   const c = useMatch('/quotes/new')
   const o = useMatch('/quotes/:id/edit')
@@ -225,6 +225,7 @@ export function BrokerLayout() {
           onExit={c || o ? () => l('/quotes') : undefined}
         />
         <main id="broker-content" tabIndex={-1} className="quote-route-workspace">
+          {quoteStorageError && <p role="alert" className="wf-card p-4 text-error">{quoteStorageError}</p>}
           <Outlet />
         </main>
         <DemoControls />
@@ -392,6 +393,7 @@ export function BrokerLayout() {
         tabIndex={-1}
         className="mx-auto w-full max-w-content px-4 py-8 md:px-8"
       >
+        {quoteStorageError && <p role="alert" className="wf-card p-4 text-error">{quoteStorageError}</p>}
         <Outlet />
       </div>
       <DemoControls />

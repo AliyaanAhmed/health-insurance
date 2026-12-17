@@ -15,7 +15,7 @@ export type BrokerSnapshot = {
 
 const storageKey = (userKey: string) => `insureai-broker-data:${userKey.toLowerCase()}`
 
-function restoreDates(value: unknown): unknown {
+export function restoreDates(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(restoreDates)
   if (value && typeof value === 'object') {
     return Object.fromEntries(

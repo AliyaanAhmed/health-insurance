@@ -166,6 +166,7 @@ export function inquiryStatus(record: Inquiry) {
         : 'Prepared in this session'
 }
 export function insuredCount(record: Inquiry) {
+  if (record.brokerGroup) return record.brokerGroup.memberCount
   return record.draft.members.length + (record.draft.coverageTarget === 'dependents_only' ? 0 : 1)
 }
 export function recordDate(value: string, locale: string, withTime = false) {
