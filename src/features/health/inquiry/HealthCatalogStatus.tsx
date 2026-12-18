@@ -16,7 +16,7 @@ export function HealthCatalogStatus() {
         </div>
         <button type="button" onClick={retry}>
           {t('Retry')}
-        </button>
+        </button>````
       </div>
     )
   if (catalog && catalog.plans.length > 1)
