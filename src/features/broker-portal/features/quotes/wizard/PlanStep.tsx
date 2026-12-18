@@ -26,12 +26,14 @@ import {
   ShieldIcon,
   ShieldPlusIcon,
   SparklesIcon,
+  UmbrellaIcon,
 } from '../../../components/icons'
 import { aiDisclaimer } from '../../../components/ai/AiFeedback'
 import { Button } from '../../../components/ui/Button'
 import { Checkbox } from '../../../components/ui/Fields'
 import { Alert } from '../../../components/ui/Feedback'
 import { Dialog } from '../../../components/ui/Overlay'
+import { OptionCard } from '../../../components/ui/PageLayout'
 import { useToast } from '../../../components/ui/ToastProvider'
 import { ChoiceDropdown } from '../../../components/shared/ChoiceDropdown/ChoiceDropdown'
 import { suggestPlans } from '../model/aiSuggestions'
@@ -46,7 +48,7 @@ import detailsStyles from './components/PlanDeck/styles/plan-details.css?inline'
 
 type Plan = (typeof plans)[number]
 const tiers = [
-  { value: '', title: 'All plans', description: 'Every tier', icon: LayoutGridIcon },
+  { value: '', title: 'All Plans', description: 'Every tier', icon: LayoutGridIcon },
   {
     value: 'Comprehensive',
     title: 'Comprehensive',
@@ -56,27 +58,32 @@ const tiers = [
   { value: 'Enhanced', title: 'Enhanced', description: 'Balanced cover', icon: ShieldIcon },
   { value: 'Basic', title: 'Basic', description: 'Lowest cost', icon: ShieldHalfIcon },
 ]
-const lineIcons = { Medical: HeartPulseIcon, Optical: GlassesIcon, Dental: FaceSlightlySmilingIcon }
+const coverageOptions = [
+  { id: 'Medical', title: 'Medical', icon: HeartPulseIcon, description: 'Required for SME group cover' },
+  { id: 'Dental', title: 'Dental', icon: FaceSlightlySmilingIcon, description: 'Added to each category’s plan' },
+  { id: 'Optical', title: 'Optical', icon: GlassesIcon, description: 'Frames, lenses and eye tests' },
+  { id: 'Group life', title: 'Group Life', icon: UmbrellaIcon, description: 'Quoted separately by underwriting' },
+] as const
 const priorities = ['Low cost', 'Broad network', 'Low co-pays']
 const money = (value: number) => formatAed(value, { dp: 0 })
 const planFeatures: readonly [string, (plan: Plan) => string][] = [
   ['Network', (plan) => plan.network],
-  ['Annual limit', (plan) => money(plan.aal)],
+  ['Annual Limit', (plan) => money(plan.aal)],
   ['Scope', (plan) => plan.scope],
   ['Room', (plan) => plan.room],
-  ['OP deductible', (plan) => plan.opDeductible],
-  ['Drugs co-pay', () => benefitOptions.find((benefit) => benefit.id === 'drugsCopay')?.def ?? '—'],
+  ['OP Deductible', (plan) => plan.opDeductible],
+  ['Drugs Co-pay', () => benefitOptions.find((benefit) => benefit.id === 'drugsCopay')?.def ?? '—'],
 ]
 
 export function PlanDetails({ plan }: { plan?: Plan | null }) {
   if (!plan) return null
   const features = [
     ['TPA', formatTpa(plan.tpa)],
-    ['Plan tier', plan.tier],
+    ['Plan Tier', plan.tier],
     ...planFeatures
-      .filter(([label]) => label !== 'Drugs co-pay')
+      .filter(([label]) => label !== 'Drugs Co-pay')
       .map(([label, read]) => [label, read(plan)]),
-    ['Available in', plan.emirates.join(', ')],
+    ['Available In', plan.emirates.join(', ')],
     ...benefitOptions.map((benefit) => [
       benefit.name,
       `${benefit.def} (default) · options: ${benefit.options.map((option) => option.v).join(', ')}`,
@@ -119,11 +126,11 @@ export function PlanStep({
   const { aiPrefs } = useBroker()
   const showAi = aiPrefs.plans !== false
   const [categoryLetter, setCategoryLetter] = useState(draft.categories[0]?.letter ?? 'A')
-  const [line, setLine] = useState('Medical')
+  const [activeLine, setLine] = useState('Medical')
   const [tpa, setTpa] = useState('')
   const [tier, setTier] = useState('')
-  const [budget, setBudget] = useState('')
-  const [priority, setPriority] = useState('Low cost')
+  const [budget, setBudget] = useState(draft.aiSettings?.planBudget ?? '')
+  const [priority, setPriority] = useState(draft.aiSettings?.planPriority ?? 'Low cost')
   const [details, setDetails] = useState<Plan | null>(null)
   const [page, setPage] = useState(0)
   const [view, setView] = useState<'deck' | 'grid'>('deck')
@@ -134,6 +141,7 @@ export function PlanStep({
   const category =
     draft.categories.find((item) => item.letter === categoryLetter) ?? draft.categories[0]
   const lines = draft.lines?.includes('Medical') ? draft.lines : ['Medical', ...(draft.lines ?? [])]
+  const line = lines.includes(activeLine) ? activeLine : 'Medical'
   const memberCount = draft.census.filter((member) => member.category === category?.letter).length
   const selectedCount = draft.categories.filter((item) => item.planId).length
   const budgetLimit = showAi && Number(budget) > 0 ? Number(budget) : null
@@ -169,6 +177,18 @@ export function PlanStep({
   const filtered = available.filter(withinBudget)
   const recommendedPlan = getPlan(recommendation?.planId)
 
+  function toggleCoverage(id: string) {
+    const enabled = lines.includes(id)
+    update((current) => {
+      const selected = new Set(['Medical', ...(current.lines ?? [])])
+      if (enabled) selected.delete(id)
+      else selected.add(id)
+      return { ...current, lines: [...selected] }
+    })
+    if (!enabled) setLine(id)
+    else if (line === id) setLine('Medical')
+  }
+
   function editCategory(change: Partial<QuoteCategory>) {
     update((current) => ({
       ...current,
@@ -187,6 +207,7 @@ export function PlanStep({
     setTpa('')
     setTier('')
     setBudget('')
+    update((current) => ({ ...current, aiSettings: { ...current.aiSettings, planBudget: '' } }))
     goToPair(0)
   }
 
@@ -229,13 +250,14 @@ export function PlanStep({
         <span className="plan-badge">
           <SparklesIcon aria-hidden /> AI Refine
         </span>
-        <h2>Smart recommendations</h2>
+        <h2>Smart Recommendations</h2>
       </div>
       <PricingNumberField
-        label="Budget per member (AED / year)"
+        label="Budget per Member (AED / Year)"
         value={budget}
         onChange={(value) => {
           setBudget(value)
+          update((current) => ({ ...current, aiSettings: { ...current.aiSettings, planBudget: value } }))
           goToPair(0)
         }}
       />
@@ -252,7 +274,7 @@ export function PlanStep({
               key={item}
               type="button"
               aria-pressed={item === priority}
-              onClick={() => setPriority(item)}
+              onClick={() => { setPriority(item); update((current) => ({ ...current, aiSettings: { ...current.aiSettings, planPriority: item } })) }}
             >
               {item}
             </button>
@@ -271,7 +293,7 @@ export function PlanStep({
           <p>{recommendation.reason}</p>
           <small>{aiDisclaimer}</small>
           <Button size="sm" icon={CheckIcon} onClick={() => chooseRecommendation(recommendedPlan)}>
-            Select AI pick
+            Select AI Pick
           </Button>
         </div>
       ) : (
@@ -285,6 +307,25 @@ export function PlanStep({
   return (
     <div className="plan-step">
       <style>{styles}</style>
+      <fieldset className="plan-coverage plan-surface">
+        <legend className="sr-only">Lines of Coverage</legend>
+        <h2>Lines of Coverage</h2>
+        <div className="plan-coverage-options">
+          {coverageOptions.map(({ id, title, icon, description }) => (
+            <OptionCard
+              key={id}
+              title={title}
+              description={description}
+              icon={icon}
+              compact
+              role="checkbox"
+              selected={lines.includes(id)}
+              disabled={id === 'Medical'}
+              onSelect={() => toggleCoverage(id)}
+            />
+          ))}
+        </div>
+      </fieldset>
       {line === 'Medical' && showErrors && selectedCount < draft.categories.length && (
         <Alert type="error" title="Choose a plan for every category">
           {draft.categories
@@ -296,9 +337,10 @@ export function PlanStep({
       )}
       <section className="plan-filters plan-surface" aria-label="Plan filters">
         <header className="plan-filter-header">
-          <div className="plan-pills" role="group" aria-label="Lines of coverage">
+          <div className="plan-pills" role="group" aria-label="Plan Options by Coverage">
             {lines.map((item) => {
-              const Icon = lineIcons[item as keyof typeof lineIcons] ?? ShieldIcon
+              const option = coverageOptions.find(({ id }) => id === item)
+              const Icon = option?.icon ?? ShieldIcon
               return (
                 <button
                   key={item}
@@ -306,7 +348,7 @@ export function PlanStep({
                   aria-pressed={line === item}
                   onClick={() => setLine(item)}
                 >
-                  <Icon aria-hidden /> {item}
+                  <Icon aria-hidden /> {option?.title ?? item}
                 </button>
               )
             })}
@@ -339,14 +381,14 @@ export function PlanStep({
             icon={CloudUploadIcon}
             onClick={() => setUploadOpen(true)}
           >
-            Upload custom plan
+            Upload Custom Plan
           </Button>
         </header>
         {line === 'Medical' && (
           <>
             <div className="plan-filter-row">
               <ChoiceDropdown
-                label="Emirate (visa)"
+                label="Visa Emirate"
                 value={category.emirate}
                 options={emirates}
                 icon={<MapIcon aria-hidden />}
@@ -381,8 +423,8 @@ export function PlanStep({
               </div>
             </div>
             <div>
-              <p className="wf-label">Plan type</p>
-              <div className="plan-tiers" role="group" aria-label="Plan type">
+              <p className="wf-label">Plan Type</p>
+              <div className="plan-tiers" role="group" aria-label="Plan Type">
                 {tiers.map(({ value, title, description, icon: Icon }) => (
                   <button
                     key={title}
@@ -420,7 +462,7 @@ export function PlanStep({
                     }))
                   }
                 >
-                  Clear selection
+                  Clear Selection
                 </Button>
               )}
               {draft.categories.length > 1 && category.planId && (
@@ -438,7 +480,7 @@ export function PlanStep({
                     notify(`Applied ${getPlan(category.planId)?.name} to all categories`)
                   }}
                 >
-                  Apply to all categories
+                  Apply to All Categories
                 </Button>
               )}
             </div>
@@ -465,7 +507,7 @@ export function PlanStep({
               <h3>No plans match these filters</h3>
               <p>Change the TPA, plan type, or budget for {category.emirate}.</p>
               <Button size="sm" variant="secondary" onClick={clearFilters}>
-                Clear filters
+                Clear Filters
               </Button>
             </section>
           ) : (
@@ -488,7 +530,7 @@ export function PlanStep({
                   badges={
                     recommendedPlan?.id === plan.id && (
                       <span className="plan-badge">
-                        <SparklesIcon aria-hidden /> AI pick
+                        <SparklesIcon aria-hidden /> AI Pick
                       </span>
                     )
                   }
@@ -520,7 +562,7 @@ export function PlanStep({
                       </Button>
                       <div className="plan-card-links">
                         <Button variant="link" onClick={() => setDetails(plan)}>
-                          View details
+                          View Details
                         </Button>
                         <Checkbox
                           label="Compare"
@@ -563,7 +605,7 @@ export function PlanStep({
               disabled={compareIds.length < 2}
               onClick={() => onCompareOpen?.(category.letter)}
             >
-              Compare plans
+              Compare Plans
             </Button>
           </div>
         </section>
@@ -580,7 +622,7 @@ export function PlanStep({
       <Dialog
         open={!!details}
         onClose={() => setDetails(null)}
-        title={details ? `${formatTpa(details.tpa)} · ${details.name}` : 'Plan details'}
+        title={details ? `${formatTpa(details.tpa)} · ${details.name}` : 'Plan Details'}
         size="lg"
         footer={
           <Button

@@ -11,6 +11,7 @@ import { BrokerLayout } from './components/layout/BrokerLayout'
 import { DashboardPage } from './features/dashboard/DashboardPage'
 import { QuotesPage } from './features/quotes/QuotesPage'
 import { QuoteWizardPage } from './features/quotes/wizard/QuoteWizardPage'
+import { QuoteTypePage } from './features/quotes/wizard/QuoteTypePage'
 import { QuoteSubmittedPage } from './features/quotes/QuoteSubmittedPage'
 import { SendFormsPage } from './features/member-forms/SendFormsPage'
 import { ProposalPage } from './features/quotes/ProposalPage'
@@ -46,6 +47,7 @@ const brokerRoutes = [
         element: <BrokerLayout />,
         children: [
           { path: '/quotes', element: <QuotesPage /> },
+          { path: '/quotes/type', element: <QuoteTypePage /> },
           { path: '/quotes/new', element: <QuoteWizardPage key="new" /> },
           { path: '/quotes/:id/edit', element: <QuoteWizardPage /> },
           { path: '/quotes/:id/submitted', element: <QuoteSubmittedPage /> },
@@ -67,9 +69,11 @@ const brokerRoutes = [
 ]
 function BrokerRouter() {
   const { lang, signedIn } = useBroker()
-  const [router] = useState(() =>
-    createMemoryRouter(brokerRoutes, { initialEntries: [signedIn ? '/dashboard' : '/sign-in'] }),
-  )
+  const [router] = useState(() => {
+    const requested = new URLSearchParams(window.location.hash.split('?')[1]).get('portal')
+    const initial = requested === '/quotes/type' ? requested : '/dashboard'
+    return createMemoryRouter(brokerRoutes, { initialEntries: [signedIn ? initial : '/sign-in'] })
+  })
   return (
     <div className="broker-portal" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <ToastProvider>

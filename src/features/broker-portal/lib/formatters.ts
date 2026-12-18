@@ -37,7 +37,9 @@ const arabic: Readonly<Record<string, string>> = {
   Agency: 'الوكالة',
   Notifications: 'الإشعارات',
 }
-export const translator = (e: string) => (t: string) => (e === 'ar' ? (arabic[t] ?? t) : t)
+const arabicByLabel = new Map(Object.entries(arabic).map(([label, value]) => [label.toLowerCase(), value]))
+export const translator = (language: string) => (label: string) =>
+  language === 'ar' ? (arabic[label] ?? arabicByLabel.get(label.toLowerCase()) ?? label) : label
 export const formatAed = (e: number | string | null | undefined, t: { dp?: number } = {}) =>
   e == null || Number.isNaN(e)
     ? '—'

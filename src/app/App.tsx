@@ -58,6 +58,8 @@ function HealthApp() {
   const { t, locale } = useLanguage()
   const identityUploads = useBackgroundIdentityUploads()
   const route = useRoute()
+  const fromBroker = new URLSearchParams(route.split('?')[1]).get('source') === 'broker'
+  const inquirySource = fromBroker ? '&source=broker' : ''
   const [draft, setDraft] = useState<Draft>(() => createDraft(initialTarget()))
   const [hasStarted, setHasStarted] = useState(() => route.startsWith('/inquiry/'))
   const [lastPath, setLastPath] = useState(() => stepPath('cover', 0) + `?for=${initialTarget()}`)
@@ -99,7 +101,7 @@ function HealthApp() {
     Math.max(0, Number(parts[3]) || 0),
   )
   const go = (stage: Stage, group = 0) =>
-    navigate(stepPath(stage, group) + `?for=${draft.coverageTarget}`)
+    navigate(stepPath(stage, group) + `?for=${draft.coverageTarget}${inquirySource}`)
   useEffect(() => {
     document.title = `${dashboardPage ? t('Dashboard') : inquiryPage ? t('New request') : path.startsWith('/inquiries/') ? t('View inquiry') : path === '/inquiries' ? t('My Requests') : path === '/complete' ? t('Your inquiry preview is ready.') : t('Health insurance')} | InsureAI Health`
   }, [locale, t, dashboardPage, inquiryPage, path])
@@ -111,14 +113,18 @@ function HealthApp() {
     return () => clearTimeout(focusTimer)
   }, [route, inquiryPage])
   useEffect(() => {
-    if (initialRoute.current.startsWith('/inquiry/'))
-      navigate('/inquiry/start/0' + `?for=${initialTarget()}`)
+    if (initialRoute.current.startsWith('/inquiry/')) {
+      const params = new URLSearchParams(initialRoute.current.split('?')[1])
+      const source = params.get('source') === 'broker' ? '&source=broker' : ''
+      navigate(`/inquiry/start/0?for=${initialTarget()}${source}`)
+    }
     const onHashChange = () => {
       const next = window.location.hash.slice(1)
       if (!next.startsWith('/inquiry/')) return
       setLastPath(next)
       setHasStarted(true)
-      const target = new URLSearchParams(next.split('?')[1]).get('for')
+      const params = new URLSearchParams(next.split('?')[1])
+      const target = params.get('for')
       if (
         coverageOptions.some((option) => option.value === target) &&
         currentTarget.current !== target
@@ -128,7 +134,7 @@ function HealthApp() {
         setDraftVersion((version) => version + 1)
         setActiveMemberId(null)
         setNotice(null)
-        const firstStep = '/inquiry/start/0' + `?for=${target}`
+        const firstStep = '/inquiry/start/0' + `?for=${target}${params.get('source') === 'broker' ? '&source=broker' : ''}`
         setLastPath(firstStep)
         navigate(firstStep)
       }
@@ -145,7 +151,7 @@ function HealthApp() {
     if (!undo) timer.current = setTimeout(() => setNotice(null), 4500)
   }, [])
   const applyTarget = (target: CoverageTarget) => {
-    const firstStep = '/inquiry/start/0' + `?for=${target}`
+    const firstStep = '/inquiry/start/0' + `?for=${target}${inquirySource}`
     currentTarget.current = target
     setDraft(createDraft(target))
     setDraftVersion((version) => version + 1)
@@ -322,7 +328,7 @@ function HealthApp() {
             draft={draft}
             setDraft={setDraft}
             onContinue={() => go('cover', 0)}
-            onHome={() => navigate('/')}
+            onHome={() => navigate(fromBroker ? '/dashboard?portal=%2Fquotes%2Ftype' : '/')}
           />
         ) : inquiryPage ? (
           <Inquiry
@@ -332,7 +338,7 @@ function HealthApp() {
             stage={stage}
             group={group}
             onNavigate={go}
-            onHome={() => navigate('/')}
+            onHome={() => navigate(fromBroker ? `/inquiry/start/0?for=${draft.coverageTarget}${inquirySource}` : '/')}
             onCreate={createInquiry}
             activeMemberId={activeMemberId}
             setActiveMemberId={setActiveMemberId}

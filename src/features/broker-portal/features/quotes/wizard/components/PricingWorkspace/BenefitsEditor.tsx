@@ -51,7 +51,7 @@ export function BenefitsEditor({
         })}
       </div>
       <section className="pricing-riders">
-        <h3>Optional riders</h3>
+        <h3>Optional Riders</h3>
         <div className="pricing-benefits-grid">
           {planRateFactors.map((rider) => (
             <div className="pricing-rider" key={rider.id}>

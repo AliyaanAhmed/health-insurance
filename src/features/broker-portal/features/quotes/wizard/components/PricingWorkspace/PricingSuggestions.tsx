@@ -33,7 +33,7 @@ export function PricingSuggestions({
   const panelId = useId()
   const [expanded, setExpanded] = useState(false)
   const [dismissed, setDismissed] = useState<string[]>([])
-  const [budget, setBudget] = useState('12000')
+  const [budget, setBudget] = useState(draft.aiSettings?.dependantBudget ?? '12000')
   if (aiPrefs.pricing === false || !pricing.members || !pricing.premium) return null
 
   const contribution = forecastDependants(draft, pricing, Number(budget) || 0)
@@ -110,7 +110,7 @@ export function PricingSuggestions({
             step={500}
             label="Budget per employee (AED / year)"
             value={budget}
-            onChange={(event) => setBudget(event.target.value)}
+            onChange={(event) => { const value = event.target.value; setBudget(value); update((current) => ({ ...current, aiSettings: { ...current.aiSettings, dependantBudget: value } })) }}
           />
         )}
         <details>
@@ -141,7 +141,7 @@ export function PricingSuggestions({
           <span className="pricing-tag">
             <SparklesIcon aria-hidden /> AI suggestion
           </span>
-          <h2>Pricing suggestions</h2>
+          <h2>Pricing Suggestions</h2>
         </div>
         {remaining > 0 && (
           <button

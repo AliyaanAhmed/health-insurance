@@ -198,6 +198,7 @@ export function BrokerLayout() {
   const { broker, signOut, notifications, setNotifications, quotes, t, quoteStorageError } = useBroker()
   const l = useNavigate()
   const c = useMatch('/quotes/new')
+  const quoteType = useMatch({ path: '/quotes/type', end: true })
   const o = useMatch('/quotes/:id/edit')
   const d = useMatch('/quotes/:id/maf/send')
   const isClientsPage = useMatch('/clients')
@@ -207,7 +208,7 @@ export function BrokerLayout() {
   const isProposalPage = useMatch('/quotes/:id/proposal')
   const isQuoteDetail = useMatch({ path: '/quotes/:id', end: true })
   const isQuoteSubmitted = useMatch({ path: '/quotes/:id/submitted', end: true })
-  const u = c || o || d
+  const u = c || o || d || quoteType
   const m = d ? `/quotes/${d.params.id}` : '/quotes'
   const f = notifications.filter((b) => b.unread).length
   const v = {
@@ -215,12 +216,12 @@ export function BrokerLayout() {
     crescent: quotes.find((b) => b.seq === 2),
     reem: quotes.find((b) => b.seq === 15),
   }
-  if (isProposalPage || isQuotesPage || isQuoteDetail || isQuoteSubmitted || isClientsPage || isDocumentsPage || isPlansPage || c || o) {
+  if (isProposalPage || isQuotesPage || isQuoteDetail || isQuoteSubmitted || isClientsPage || isDocumentsPage || isPlansPage || c || o || quoteType) {
     return (
       <div className="modern-broker-dashboard">
         <style>{dashboardStyles}</style>
         <DashboardNav
-          onCreate={() => l('/quotes/new')}
+          onCreate={() => l('/quotes/type')}
           activeRoute={isClientsPage ? '/clients' : isDocumentsPage ? '/documents' : isPlansPage ? '/plans' : c || o ? '/quotes/new' : '/quotes'}
           onExit={c || o ? () => l('/quotes') : undefined}
         />
@@ -263,7 +264,7 @@ export function BrokerLayout() {
             <>
               <BrokerNavigation t={t} className="ms-6 hidden lg:flex" />
               <div className="ms-auto flex items-center gap-2 md:gap-3">
-                <Button icon={PlusIcon} onClick={() => l('/quotes/new')}>
+                <Button icon={PlusIcon} onClick={() => l('/quotes/type')}>
                   <span className="hidden sm:inline">{t('Create quote')}</span>
                 </Button>
                 <LanguageToggle className="hidden md:flex" />

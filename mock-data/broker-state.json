@@ -1,9 +1,962 @@
 {
   "users": {
     "muhammad.ali@directsalestwo.ae": {
-      "savedAt": "2026-12-17T06:02:29.191Z",
+      "savedAt": "2026-12-18T12:36:27.568Z",
       "state": {
         "quotes": [
+          {
+            "status": "draft",
+            "createdAt": "2026-12-18T11:32:34.834Z",
+            "attachments": [],
+            "company": "Gill Fisher Co",
+            "tradeLicence": "340",
+            "licenceExpiry": null,
+            "industry": "Educational Institutes",
+            "website": "https://www.mokinosijewy.tv",
+            "regEmirate": "Dubai",
+            "address": {
+              "line": "Laudantium veritati",
+              "area": "Optio aliqua Velit",
+              "emirate": "Dubai",
+              "poBox": "PO Box 64"
+            },
+            "contact": {
+              "name": "Wang Oneal",
+              "title": "Porro velit aliquid ",
+              "email": "gonavipomu@mailinator.com",
+              "phone": "+971 50 123 4567"
+            },
+            "startDate": "2026-12-31T19:00:00.000Z",
+            "endDate": "2027-12-30T19:00:00.000Z",
+            "categoryCount": 1,
+            "totalEmployees": 45,
+            "eligibleEmployees": 71,
+            "lines": [
+              "Medical"
+            ],
+            "previouslyInsured": false,
+            "previousInsurer": "",
+            "previousPolicyEnd": null,
+            "salesAgent": "",
+            "commissionPct": 71,
+            "dependantContribution": {
+              "mode": "%",
+              "value": 0
+            },
+            "census": [],
+            "censusFile": null,
+            "categories": [
+              {
+                "letter": "A",
+                "emirate": "Dubai",
+                "planId": "",
+                "benefits": {
+                  "deductible": "20% max AED 50",
+                  "drugsLimit": "AED 10,000",
+                  "drugsCopay": "10%",
+                  "diagCopay": "10%",
+                  "maternity": "AED 20,000",
+                  "matCopay": "10%",
+                  "dental": "Not covered",
+                  "optical": "Not covered"
+                },
+                "optional": {}
+              }
+            ],
+            "notes": "",
+            "declaration": false,
+            "step": 1,
+            "maxStep": 1,
+            "productGroup": "pg-nextcare",
+            "emirate": "Dubai",
+            "estMembers": 0,
+            "id": "OR-SME-DS2-1226-182-000036",
+            "seq": 36,
+            "updatedAt": "2026-12-18T11:32:50.662Z",
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": null
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": null
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": null
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": null
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": null
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": null
+                }
+              ],
+              "finalized": []
+            }
+          },
+          {
+            "status": "draft",
+            "createdAt": "2026-12-18T05:14:49.728Z",
+            "attachments": [],
+            "company": "Holt Glover Traders",
+            "tradeLicence": "274",
+            "licenceExpiry": null,
+            "industry": "Educational Institutes",
+            "website": "https://www.vugysukoburav.me.uk",
+            "regEmirate": "Dubai",
+            "address": {
+              "line": "Reprehenderit labor",
+              "area": "Quas amet ducimus ",
+              "emirate": "Dubai",
+              "poBox": "PO Box 22"
+            },
+            "contact": {
+              "name": "Zenaida Levy",
+              "title": "Beatae aliquid conse",
+              "email": "hiwugojo@mailinator.com",
+              "phone": "+971 50 123 4567"
+            },
+            "startDate": "2026-12-31T19:00:00.000Z",
+            "endDate": "2027-12-30T19:00:00.000Z",
+            "categoryCount": 2,
+            "totalEmployees": 56,
+            "eligibleEmployees": 18,
+            "lines": [
+              "Medical"
+            ],
+            "previouslyInsured": false,
+            "previousInsurer": "",
+            "previousPolicyEnd": null,
+            "salesAgent": "",
+            "commissionPct": 9,
+            "dependantContribution": {
+              "mode": "%",
+              "value": 0
+            },
+            "census": [
+              {
+                "id": "csv0",
+                "employeeNo": "E001",
+                "name": "Rajesh Kumar",
+                "relation": "Employee",
+                "dob": "14-03-1984",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              }
+            ],
+            "censusFile": {
+              "name": "census-template.csv",
+              "size": 217
+            },
+            "categories": [
+              {
+                "letter": "A",
+                "emirate": "Dubai",
+                "planId": "",
+                "benefits": {
+                  "deductible": "20% max AED 50",
+                  "drugsLimit": "AED 10,000",
+                  "drugsCopay": "10%",
+                  "diagCopay": "10%",
+                  "maternity": "AED 20,000",
+                  "matCopay": "10%",
+                  "dental": "AED 500, 30% co-pay",
+                  "optical": "Not covered"
+                },
+                "optional": {}
+              },
+              {
+                "letter": "B",
+                "emirate": "Dubai",
+                "planId": "",
+                "benefits": {
+                  "deductible": "20% max AED 50",
+                  "drugsLimit": "AED 10,000",
+                  "drugsCopay": "10%",
+                  "diagCopay": "10%",
+                  "maternity": "AED 20,000",
+                  "matCopay": "10%",
+                  "dental": "Not covered",
+                  "optical": "Not covered"
+                },
+                "optional": {}
+              }
+            ],
+            "notes": "",
+            "declaration": false,
+            "step": 1,
+            "maxStep": 3,
+            "productGroup": "pg-nextcare",
+            "emirate": "Dubai",
+            "estMembers": 1,
+            "id": "OR-SME-DS2-1226-182-000035",
+            "seq": 35,
+            "updatedAt": "2026-12-18T11:20:37.938Z",
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 5424.628
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 7938.4800000000005
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 6483.092000000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 8600.02
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 3638.4700000000007
+                },
+                {
+                  "id": "dental:AED 500, 30% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Essential",
+                  "coverage": "AED 500, 30% co-pay",
+                  "annual": null
+                },
+                {
+                  "id": "dental:AED 2,000, 20% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Plus",
+                  "coverage": "AED 2,000, 20% co-pay",
+                  "annual": null
+                },
+                {
+                  "id": "dental:AED 5,000, 10% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Premium",
+                  "coverage": "AED 5,000, 10% co-pay",
+                  "annual": null
+                },
+                {
+                  "id": "nc-gnplus",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": null
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": null
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": null
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": null
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": null
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "B",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": null
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "dental:AED 500, 30% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Essential",
+                  "coverage": "AED 500, 30% co-pay",
+                  "annual": null
+                }
+              ]
+            }
+          },
+          {
+            "status": "draft",
+            "createdAt": "2026-12-18T05:07:29.373Z",
+            "attachments": [],
+            "company": "Fitzpatrick and Lyons Inc",
+            "tradeLicence": "224",
+            "licenceExpiry": null,
+            "industry": "Educational Institutes",
+            "website": "https://www.kytequb.org",
+            "regEmirate": "Dubai",
+            "address": {
+              "line": "Sed culpa commodo i",
+              "area": "Et et molestiae cons",
+              "emirate": "Dubai",
+              "poBox": "PO Box 845"
+            },
+            "contact": {
+              "name": "Thomas Hartman",
+              "title": "Veniam sunt quo acc",
+              "email": "qukobih@mailinator.com",
+              "phone": " +971 50 123 4567"
+            },
+            "startDate": "2026-12-31T19:00:00.000Z",
+            "endDate": "2027-12-30T19:00:00.000Z",
+            "categoryCount": 1,
+            "totalEmployees": 38,
+            "eligibleEmployees": 12,
+            "lines": [
+              "Medical"
+            ],
+            "previouslyInsured": false,
+            "previousInsurer": "",
+            "previousPolicyEnd": null,
+            "salesAgent": "",
+            "commissionPct": 64,
+            "dependantContribution": {
+              "mode": "%",
+              "value": 0
+            },
+            "census": [
+              {
+                "id": "csv0",
+                "employeeNo": "E001",
+                "name": "Rajesh Kumar",
+                "relation": "Employee",
+                "dob": "14-03-1984",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              }
+            ],
+            "censusFile": {
+              "name": "census-template.csv",
+              "size": 217
+            },
+            "categories": [
+              {
+                "letter": "A",
+                "emirate": "Dubai",
+                "planId": "",
+                "benefits": {
+                  "deductible": "20% max AED 50",
+                  "drugsLimit": "AED 10,000",
+                  "drugsCopay": "10%",
+                  "diagCopay": "10%",
+                  "maternity": "AED 20,000",
+                  "matCopay": "10%",
+                  "dental": "Not covered",
+                  "optical": "Not covered"
+                },
+                "optional": {}
+              }
+            ],
+            "notes": "",
+            "declaration": false,
+            "step": 3,
+            "maxStep": 3,
+            "productGroup": "pg-nextcare",
+            "emirate": "Dubai",
+            "estMembers": 1,
+            "id": "OR-SME-DS2-1226-182-000034",
+            "seq": 34,
+            "updatedAt": "2026-12-18T05:08:17.251Z",
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 5424.628
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 7938.4800000000005
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 6483.092000000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 8600.02
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 3638.4700000000007
+                }
+              ],
+              "finalized": []
+            }
+          },
+          {
+            "status": "draft",
+            "createdAt": "2026-12-17T12:51:32.889Z",
+            "attachments": [],
+            "company": "Wise Dennis Associates",
+            "tradeLicence": "407",
+            "licenceExpiry": null,
+            "industry": "Educational Institutes",
+            "website": "https://www.kivisuwaki.net",
+            "regEmirate": "Dubai",
+            "address": {
+              "line": "Voluptatibus reprehe",
+              "area": "Ea in rerum sed aspe",
+              "emirate": "Dubai",
+              "poBox": "P.O. Box 5"
+            },
+            "contact": {
+              "name": "Shana Norman",
+              "title": "Provident ullam ali",
+              "email": "codu@mailinator.com",
+              "phone": "+971 50 123 4567"
+            },
+            "startDate": "2026-12-31T19:00:00.000Z",
+            "endDate": "2027-12-30T19:00:00.000Z",
+            "categoryCount": 1,
+            "totalEmployees": 9,
+            "eligibleEmployees": 2,
+            "lines": [
+              "Medical",
+              "Dental",
+              "Optical"
+            ],
+            "previouslyInsured": false,
+            "previousInsurer": "",
+            "previousPolicyEnd": null,
+            "salesAgent": "",
+            "commissionPct": 50,
+            "dependantContribution": {
+              "mode": "%",
+              "value": 0
+            },
+            "census": [
+              {
+                "id": "csv0",
+                "employeeNo": "E001",
+                "name": "Rajesh Kumar",
+                "relation": "Employee",
+                "dob": "14-03-1984",
+                "gender": "Male",
+                "marital": "Married",
+                "nationality": "INDIA",
+                "visaEmirate": "Dubai",
+                "category": "A",
+                "memberType": "HSB"
+              }
+            ],
+            "censusFile": {
+              "name": "census-template.csv",
+              "size": 217
+            },
+            "categories": [
+              {
+                "letter": "A",
+                "emirate": "Dubai",
+                "planId": "nc-rn2",
+                "benefits": {
+                  "deductible": "20% max AED 50",
+                  "drugsLimit": "AED 10,000",
+                  "drugsCopay": "10%",
+                  "diagCopay": "10%",
+                  "maternity": "AED 20,000",
+                  "matCopay": "10%",
+                  "dental": "AED 500, 30% co-pay",
+                  "optical": "AED 2,500, 10% co-pay"
+                },
+                "optional": {}
+              }
+            ],
+            "notes": "",
+            "declaration": false,
+            "step": 4,
+            "maxStep": 5,
+            "productGroup": "pg-nextcare",
+            "emirate": "Dubai",
+            "estMembers": 1,
+            "id": "OR-SME-DS2-1226-182-000033",
+            "seq": 33,
+            "updatedAt": "2026-12-18T12:22:21.437Z",
+            "pricing": {
+              "members": 1,
+              "categories": [
+                {
+                  "letter": "A",
+                  "plan": {
+                    "id": "nc-rn2",
+                    "tpa": "nextcare",
+                    "name": "Plan3 RN2",
+                    "tier": "Basic",
+                    "network": "Nextcare RN2 (clinics only for OP)",
+                    "emirates": [
+                      "Dubai",
+                      "Northern Emirates"
+                    ],
+                    "aal": 500000,
+                    "scope": "UAE only",
+                    "room": "Semi-private",
+                    "opDeductible": "20% max AED 100",
+                    "factor": 0.82
+                  },
+                  "emirate": "Dubai",
+                  "members": 1,
+                  "base": 5424.628,
+                  "loadings": 244.10825999999997,
+                  "premium": 5668.73626,
+                  "load": 0.045,
+                  "hsb": 1,
+                  "lsb": 0
+                }
+              ],
+              "premium": 5668.73626,
+              "icpFee": 37,
+              "vat": 285.286813,
+              "total": 5991.023072999999,
+              "monthly": 499.25192274999995,
+              "factors": {
+                "groupSize": 1.1,
+                "industry": 0.97,
+                "mafAll": true
+              },
+              "mafCount": 1,
+              "memberRows": [
+                {
+                  "id": "csv0",
+                  "employeeNo": "E001",
+                  "name": "Rajesh Kumar",
+                  "relation": "Employee",
+                  "dob": "14-03-1984",
+                  "gender": "Male",
+                  "marital": "Married",
+                  "nationality": "INDIA",
+                  "visaEmirate": "Dubai",
+                  "category": "A",
+                  "memberType": "HSB",
+                  "age": 42,
+                  "band": "36-45",
+                  "cls": "Male",
+                  "role": "Employee",
+                  "rate": 5424.628,
+                  "premium": 5668.73626,
+                  "maf": true
+                }
+              ],
+              "rateTable": {
+                "36-45": {
+                  "Employee · Male": {
+                    "count": 1,
+                    "premium": 5668.73626
+                  }
+                }
+              },
+              "commission": [
+                {
+                  "letter": "A",
+                  "hsb": 0.5,
+                  "lsb": 0.25
+                }
+              ]
+            },
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": 9592.33
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 5424.628
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": 7938.4800000000005
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": 6483.092000000001
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": 8600.02
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": 3638.4700000000007
+                },
+                {
+                  "id": "dental:AED 500, 30% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Essential",
+                  "coverage": "AED 500, 30% co-pay",
+                  "annual": 113.91718799999967
+                },
+                {
+                  "id": "dental:AED 2,000, 20% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Plus",
+                  "coverage": "AED 2,000, 20% co-pay",
+                  "annual": 227.83437599999934
+                },
+                {
+                  "id": "dental:AED 5,000, 10% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Premium",
+                  "coverage": "AED 5,000, 10% co-pay",
+                  "annual": 398.71015799999935
+                },
+                {
+                  "id": "optical:AED 1,500, 20% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Standard",
+                  "coverage": "AED 1,500, 20% co-pay",
+                  "annual": 85.437891
+                },
+                {
+                  "id": "optical:AED 2,500, 10% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Plus",
+                  "coverage": "AED 2,500, 10% co-pay",
+                  "annual": 142.3964850000003
+                }
+              ],
+              "finalized": [
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": 5668.73626
+                },
+                {
+                  "id": "dental:AED 500, 30% co-pay",
+                  "category": "A",
+                  "line": "Dental",
+                  "name": "Dental Essential",
+                  "coverage": "AED 500, 30% co-pay",
+                  "annual": 113.91718799999967
+                },
+                {
+                  "id": "optical:AED 2,500, 10% co-pay",
+                  "category": "A",
+                  "line": "Optical",
+                  "name": "Optical Plus",
+                  "coverage": "AED 2,500, 10% co-pay",
+                  "annual": 142.3964850000003
+                }
+              ]
+            },
+            "newVersion": false,
+            "versionBumped": false
+          },
+          {
+            "status": "draft",
+            "createdAt": "2026-12-17T12:27:16.371Z",
+            "attachments": [],
+            "company": "Gulf Bright Technologies FZ-LLC",
+            "tradeLicence": "DED-908017",
+            "licenceExpiry": null,
+            "industry": "Technology",
+            "website": "",
+            "regEmirate": "Dubai",
+            "address": {
+              "line": "",
+              "area": "Al Quoz, Dubai",
+              "emirate": "Dubai",
+              "poBox": ""
+            },
+            "contact": {
+              "name": "Peter Grant",
+              "title": "HR Manager",
+              "email": "hr@gulfbright.ae",
+              "phone": "+971 50 168 4333"
+            },
+            "startDate": "2026-12-31T19:00:00.000Z",
+            "endDate": "2027-12-30T19:00:00.000Z",
+            "categoryCount": 1,
+            "totalEmployees": "",
+            "eligibleEmployees": "",
+            "lines": [
+              "Medical"
+            ],
+            "previouslyInsured": false,
+            "previousInsurer": "",
+            "previousPolicyEnd": null,
+            "salesAgent": "",
+            "commissionPct": 10,
+            "dependantContribution": {
+              "mode": "%",
+              "value": 0
+            },
+            "census": [],
+            "censusFile": null,
+            "categories": [
+              {
+                "letter": "A",
+                "emirate": "Dubai",
+                "planId": "",
+                "benefits": {
+                  "deductible": "20% max AED 50",
+                  "drugsLimit": "AED 10,000",
+                  "drugsCopay": "10%",
+                  "diagCopay": "10%",
+                  "maternity": "AED 20,000",
+                  "matCopay": "10%",
+                  "dental": "Not covered",
+                  "optical": "Not covered"
+                },
+                "optional": {}
+              }
+            ],
+            "notes": "",
+            "declaration": false,
+            "step": 1,
+            "maxStep": 1,
+            "productGroup": "pg-nextcare",
+            "emirate": "Dubai",
+            "estMembers": 0,
+            "id": "OR-SME-DS2-1226-182-000032",
+            "seq": 32,
+            "updatedAt": "2026-12-17T12:27:16.371Z",
+            "pricing": null,
+            "planSnapshot": {
+              "generated": [
+                {
+                  "id": "nc-gnplus",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan1 GN+",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare GN+",
+                  "annual": null
+                },
+                {
+                  "id": "nc-rn2",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Plan3 RN2",
+                  "provider": "Nextcare",
+                  "coverage": "Nextcare RN2 (clinics only for OP)",
+                  "annual": null
+                },
+                {
+                  "id": "nas-gold",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Gold",
+                  "provider": "NAS",
+                  "coverage": "NAS Gold",
+                  "annual": null
+                },
+                {
+                  "id": "nas-silver",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Advantage Silver",
+                  "provider": "NAS",
+                  "coverage": "NAS Silver",
+                  "annual": null
+                },
+                {
+                  "id": "gm-premier",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Premier",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Premier",
+                  "annual": null
+                },
+                {
+                  "id": "gm-essential",
+                  "category": "A",
+                  "line": "Medical",
+                  "name": "Essential",
+                  "provider": "GlobeMed",
+                  "coverage": "GlobeMed Essential",
+                  "annual": null
+                }
+              ],
+              "finalized": []
+            }
+          },
           {
             "status": "submitted",
             "createdAt": "2026-12-17T05:58:22.548Z",
@@ -6641,14 +7594,14 @@
             ],
             "notes": "",
             "declaration": false,
-            "step": 5,
+            "step": 1,
             "maxStep": 5,
             "productGroup": "pg-nextcare",
             "emirate": "Dubai",
             "estMembers": 25,
             "id": "OR-SME-DS2-1226-182-000020",
             "seq": 20,
-            "updatedAt": "2026-12-10T12:17:54.358Z",
+            "updatedAt": "2026-12-18T11:35:42.780Z",
             "pricing": {
               "members": 25,
               "categories": [
@@ -7335,7 +8288,8 @@
                   "annual": 261053.43249999997
                 }
               ]
-            }
+            },
+            "versionBumped": false
           },
           {
             "status": "draft",
@@ -33997,6 +34951,14 @@
           ]
         },
         "audit": [
+          {
+            "id": "a17975955025000.6908294985697282",
+            "at": "2026-12-18T12:05:02.500Z",
+            "actor": "Muhammad Ali",
+            "role": "broker",
+            "ai": true,
+            "action": "Applied 6 census fixes"
+          },
           {
             "id": "a17969647501260.10858676321034777",
             "at": "2026-12-11T04:52:30.126Z",

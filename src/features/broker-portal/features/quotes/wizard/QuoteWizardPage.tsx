@@ -68,6 +68,8 @@ import {
   StethoscopeIcon,
   UsersIcon,
   WalletIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
 } from '../../../components/icons'
 export function useAssistantContext(e: AssistantContext, t: React.DependencyList) {
   const { setAssistantCtx } = useBroker()
@@ -76,11 +78,11 @@ export function useAssistantContext(e: AssistantContext, t: React.DependencyList
   }, t)
 }
 const wizardSteps = [
-  'Company info',
+  'Company Info',
   'Census',
-  'Plan selection',
-  'Benefits & pricing',
-  'Review & submit',
+  'Plan Selection',
+  'Benefits & Pricing',
+  'Review & Submit',
 ]
 function createQuoteDraft(): QuoteDraft {
   const e = addDays(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1), 0)
@@ -155,6 +157,8 @@ function QuoteWizard() {
   const { state } = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [compareIds, setCompareIds] = React.useState<string[]>([])
+  const [sidePanelCollapsed, setSidePanelCollapsed] = React.useState(false)
+  const [pricingInsightsCollapsed, setPricingInsightsCollapsed] = React.useState(false)
   const navigationType = useNavigationType()
   const prefill = id ? undefined : readQuotePrefill(state)
   const { getQuote, saveQuote, submitQuote, quotes, t, activeUserKey } = useBroker()
@@ -327,7 +331,9 @@ function QuoteWizard() {
   }, [draft, dirty, persistDraft])
   const navigationBlocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
-      (dirty || submittingRef.current) && !canLeave.current && currentLocation.pathname !== nextLocation.pathname,
+      (dirty || submittingRef.current) &&
+      !canLeave.current &&
+      currentLocation.pathname !== nextLocation.pathname,
   )
   const pricing = React.useMemo(() => calculateQuotePricing(draft), [draft])
   useAssistantContext({ page: 'wizard', draft: draft, pricing: pricing }, [draft, pricing])
@@ -419,7 +425,9 @@ function QuoteWizard() {
       submittingRef.current = false
       setSubmitting(false)
       notify(
-        error instanceof Error ? error.message : 'The quote could not be saved. Your draft is still available.',
+        error instanceof Error
+          ? error.message
+          : 'The quote could not be saved. Your draft is still available.',
         'error',
       )
       return
@@ -438,7 +446,7 @@ function QuoteWizard() {
       <EmptyState
         title="Quote not found"
         body="It may have been archived or the link is wrong."
-        action={<Button onClick={() => navigate('/quotes')}>{'Back to quotes'}</Button>}
+        action={<Button onClick={() => navigate('/quotes')}>{'Back to Quotes'}</Button>}
       />
     )
   const StepComponent = [CompanyStep, CensusStep, PlanStep, PricingStep, ReviewStep][step]
@@ -515,7 +523,7 @@ function QuoteWizard() {
         stepName={t(wizardSteps[step])}
         extra={
           <Button variant="ghost" icon={SaveIcon} onClick={() => persistDraft(draft)}>
-            {t('Save as draft')}
+            {t('Save as Draft')}
           </Button>
         }
         onContinue={step < 4 ? continueWizard : submitWizard}
@@ -524,14 +532,14 @@ function QuoteWizard() {
           submitting
             ? 'Submitting quote…'
             : step === 1
-            ? 'Continue to plans'
-            : step === 2
-              ? 'Continue to benefits'
-              : step === 3
-                ? 'Continue to review'
-                : step < 4
-                  ? t('Continue')
-                  : t('Submit quote')
+              ? 'Continue to Plans'
+              : step === 2
+                ? 'Continue to Benefits'
+                : step === 3
+                  ? 'Continue to Review'
+                  : step < 4
+                    ? t('Continue')
+                    : t('Submit Quote')
         }
         note={
           saving ? 'Saving…' : savedAt ? `Auto-saved · ${relativeTime(savedAt)}` : 'Autosave on'
@@ -540,11 +548,11 @@ function QuoteWizard() {
     </div>
   )
   const breadcrumbSteps = [
-    id ? 'Company info' : 'Create quote',
+    id ? 'Company Info' : 'Create Quote',
     'Census',
     'Plans',
-    'Benefits & pricing',
-    'Review & submit',
+    'Benefits & Pricing',
+    'Review & Submit',
   ]
   return (
     <div
@@ -616,16 +624,16 @@ function QuoteWizard() {
           }
           title={
             step === 4
-              ? t('Review & submit')
+              ? t('Review & Submit')
               : step === 3
-                ? t('Benefits & pricing')
+                ? t('Benefits & Pricing')
                 : step === 2
-                  ? t('Plan selection')
+                  ? t('Plan Selection')
                   : draft.id
                     ? draft.newVersion
                       ? `New version ${(draft.version ?? 1) + (draft.versionBumped ? 0 : 1)}`
-                      : draft.company || 'Continue quote'
-                    : t('Create quote')
+                      : draft.company || 'Continue Quote'
+                    : t('Create Quote')
           }
           subtitle={
             draft.id
@@ -699,108 +707,153 @@ function QuoteWizard() {
           </ul>
         </Dialog>
         {step === 3 ? (
-          <PricingStep draft={draft} update={editDraft} footer={actionBar} />
+          <PricingStep
+            draft={draft}
+            update={editDraft}
+            footer={actionBar}
+            insightsCollapsed={pricingInsightsCollapsed}
+            onToggleInsights={() => setPricingInsightsCollapsed((collapsed) => !collapsed)}
+          />
         ) : (
-          <div className="quote-wizard-columns">
-            <div className="quote-wizard-main-column">
-              <StepComponent
-                recommendationsTarget={planRecommendationsTarget}
-                uploads={uploads}
-                onUploadsChange={(uploadedPlans: UploadedPlan[]) => editDraft({ uploadedPlans })}
-                compareIds={compareIds}
-                onCompareChange={setCompareIds}
-                onCompareOpen={(category) => changeComparison(category, compareIds)}
-                draft={draft}
-                update={editDraft}
-                showErrors={!!showErrorsByStep[step]}
-                pricing={pricing}
-                goTo={goToStep}
-              />
-              {actionBar}
+          <>
+            <div className="quote-sidepanel-control-row">
+              <span>Quote summary, guidance, and review actions</span>
+              <Button
+                size="sm"
+                variant="secondary"
+                icon={sidePanelCollapsed ? ChevronLeftIcon : ChevronRightIcon}
+                aria-expanded={!sidePanelCollapsed}
+                aria-controls="quote-context-panel"
+                onClick={() => setSidePanelCollapsed((collapsed) => !collapsed)}
+              >
+                {sidePanelCollapsed
+                  ? 'Show quote summary and guidance'
+                  : 'Hide quote summary and guidance'}
+              </Button>
             </div>
             <div
-              className={
-                step === 1
-                  ? 'census-right-column'
-                  : step === 2
-                    ? 'quote-plan-rail'
-                    : step === 4
-                      ? 'review-rail'
-                      : 'min-w-0 space-y-4 lg:self-start'
-              }
+              className={`quote-wizard-columns${sidePanelCollapsed ? ' is-side-panel-collapsed' : ''}`}
             >
-              {step === 1 && <CensusFixes draft={draft} update={editDraft} />}
-              {step === 2 && <div ref={setPlanRecommendationsTarget} />}
-              <QuoteSummary
-                sticky={step !== 2 && step !== 4}
-                live={step === 1}
-                title={t('Your quote so far')}
-                cover={{ icon: BuildingComplexIcon, label: 'Cover for', value: draft.company }}
-                premium={{
-                  label: step === 4 ? 'Total annual premium' : 'Premium range (annual)',
-                  value: hasSelectedPlan
-                    ? step === 4
-                      ? formatAed(selectedAnnual)
-                      : `${formatAed(roundToThousands(selectedAnnual * 0.95), { dp: 0 })} – ${formatNumber(roundToThousands(selectedAnnual * 1.05))}`
-                    : '',
-                  note: hasSelectedPlan
-                    ? `Estimate for selected plans: ${formatAed(selectedAnnual, { dp: 0 })} incl. Basmah fee and VAT.`
-                    : 'Fills in once you add a census and choose plans.',
-                }}
-                rows={[
-                  {
-                    icon: UsersIcon,
-                    label: 'Employees',
-                    value: draft.census.length
-                      ? `${employeeCount} (${draft.census.length} lives)`
-                      : '',
-                  },
-                  {
-                    icon: CalendarDaysIcon,
-                    label: 'Effective date',
-                    value: draft.startDate ? formatDate(draft.startDate) : '',
-                  },
-                  {
-                    icon: LayersIcon,
-                    label: 'Categories',
-                    value: draft.categoryCount ? String(draft.categoryCount) : '',
-                  },
-                  { icon: StethoscopeIcon, label: 'TPA', value: selectedTpas.join(', ') },
-                  {
-                    icon: ShieldCheckIcon,
-                    label: 'Plans',
-                    value: draft.categories.some((L) => L.planId)
-                      ? draft.categories
-                          .map((L) => {
-                            var J
-                            return `${L.letter}: ${((J = getPlan(L.planId)) == null ? undefined : J.name) ?? '—'}`
-                          })
-                          .join(' · ')
-                      : '',
-                  },
-                  {
-                    icon: WalletIcon,
-                    label: 'Est. monthly',
-                    value: hasSelectedPlan ? formatAed(selectedAnnual / 12, { dp: 0 }) : '',
-                  },
-                ]}
-              />
-              {step === 1 && <CensusSidebar draft={draft} />}
-              {step === 4 && (
-                <>
-                  <ReviewChecks draft={draft} pricing={pricing} goTo={goToStep} />
-                  <section className="wf-card review-quick-actions" aria-label="Review actions">
-                    <Button onClick={submitWizard} disabled={submitting || saving}>
-                      {submitting ? 'Submitting quote…' : 'Submit quote'}
-                    </Button>
-                    <Button variant="secondary" icon={SaveIcon} onClick={() => persistDraft(draft)}>
-                      Save as draft
-                    </Button>
-                  </section>
-                </>
-              )}
+              <div className="quote-wizard-main-column">
+                <StepComponent
+                  recommendationsTarget={planRecommendationsTarget}
+                  uploads={uploads}
+                  onUploadsChange={(uploadedPlans: UploadedPlan[]) => editDraft({ uploadedPlans })}
+                  compareIds={compareIds}
+                  onCompareChange={setCompareIds}
+                  onCompareOpen={(category) => changeComparison(category, compareIds)}
+                  draft={draft}
+                  update={editDraft}
+                  showErrors={!!showErrorsByStep[step]}
+                  pricing={pricing}
+                  goTo={goToStep}
+                />
+                {actionBar}
+              </div>
+              <div
+                aria-label="Quote context side panel"
+                aria-hidden={sidePanelCollapsed}
+                className={`quote-wizard-side-panel${sidePanelCollapsed ? ' is-collapsed' : ''}`}
+                inert={sidePanelCollapsed}
+              >
+                <div id="quote-context-panel" className="quote-wizard-side-panel-content">
+                  <div
+                    className={
+                      step === 1
+                        ? 'census-right-column'
+                        : step === 2
+                          ? 'quote-plan-rail'
+                          : step === 4
+                            ? 'review-rail'
+                            : 'min-w-0 space-y-4 lg:self-start'
+                    }
+                  >
+                    {step === 1 && <CensusFixes draft={draft} update={editDraft} />}
+                    {step === 2 && <div ref={setPlanRecommendationsTarget} />}
+                    <QuoteSummary
+                      sticky={step !== 2 && step !== 4}
+                      live={step === 1}
+                      title={t('Your Quote So Far')}
+                      cover={{
+                        icon: BuildingComplexIcon,
+                        label: 'Cover for',
+                        value: draft.company,
+                      }}
+                      premium={{
+                        label: step === 4 ? 'Total annual premium' : 'Premium range (annual)',
+                        value: hasSelectedPlan
+                          ? step === 4
+                            ? formatAed(selectedAnnual)
+                            : `${formatAed(roundToThousands(selectedAnnual * 0.95), { dp: 0 })} – ${formatNumber(roundToThousands(selectedAnnual * 1.05))}`
+                          : '',
+                        note: hasSelectedPlan
+                          ? `Estimate for selected plans: ${formatAed(selectedAnnual, { dp: 0 })} incl. Basmah fee and VAT.`
+                          : 'Fills in once you add a census and choose plans.',
+                      }}
+                      rows={[
+                        {
+                          icon: UsersIcon,
+                          label: 'Employees',
+                          value: draft.census.length
+                            ? `${employeeCount} (${draft.census.length} lives)`
+                            : '',
+                        },
+                        {
+                          icon: CalendarDaysIcon,
+                          label: 'Effective date',
+                          value: draft.startDate ? formatDate(draft.startDate) : '',
+                        },
+                        {
+                          icon: LayersIcon,
+                          label: 'Categories',
+                          value: draft.categoryCount ? String(draft.categoryCount) : '',
+                        },
+                        { icon: StethoscopeIcon, label: 'TPA', value: selectedTpas.join(', ') },
+                        {
+                          icon: ShieldCheckIcon,
+                          label: 'Plans',
+                          value: draft.categories.some((L) => L.planId)
+                            ? draft.categories
+                                .map((L) => {
+                                  var J
+                                  return `${L.letter}: ${((J = getPlan(L.planId)) == null ? undefined : J.name) ?? '—'}`
+                                })
+                                .join(' · ')
+                            : '',
+                        },
+                        {
+                          icon: WalletIcon,
+                          label: 'Est. monthly',
+                          value: hasSelectedPlan ? formatAed(selectedAnnual / 12, { dp: 0 }) : '',
+                        },
+                      ]}
+                    />
+                    {step === 1 && <CensusSidebar draft={draft} />}
+                    {step === 4 && (
+                      <>
+                        <ReviewChecks draft={draft} pricing={pricing} goTo={goToStep} />
+                        <section
+                          className="wf-card review-quick-actions"
+                          aria-label="Review actions"
+                        >
+                          <Button onClick={submitWizard} disabled={submitting || saving}>
+                            {submitting ? 'Submitting quote…' : 'Submit Quote'}
+                          </Button>
+                          <Button
+                            variant="secondary"
+                            icon={SaveIcon}
+                            onClick={() => persistDraft(draft)}
+                          >
+                            Save as Draft
+                          </Button>
+                        </section>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
       <ConfirmDialog
@@ -812,7 +865,7 @@ function QuoteWizard() {
         danger
         confirmLabel="Leave without saving"
         title="Leave this quote?"
-        body="You have unsaved changes. If you leave now they will be lost. Use “Save as draft” to keep them."
+        body="You have unsaved changes. If you leave now they will be lost. Use “Save as Draft” to keep them."
         onConfirm={() => {
           var L
           return (L = navigationBlocker.proceed) == null ? undefined : L.call(navigationBlocker)

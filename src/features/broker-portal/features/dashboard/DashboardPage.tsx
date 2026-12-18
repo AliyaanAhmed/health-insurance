@@ -1,11 +1,11 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { DashboardLoader } from '../../../../components/ui/DashboardLoader'
 import { ErrorState } from '../../components/ui/Feedback'
 import { useDemoView } from '../../hooks/useDemoView'
 import { useBroker } from '../../state/BrokerProvider'
 import type { BrokerQuote } from '../../state/BrokerProvider'
 import { ActionRequired } from './components/ActionRequired/ActionRequired'
-import { CreateQuoteDrawer } from './components/CreateQuoteDrawer/CreateQuoteDrawer'
 import { DashboardGreeting } from './components/DashboardGreeting/DashboardGreeting'
 import { DashboardMetrics } from './components/DashboardMetrics/DashboardMetrics'
 import { DashboardNav } from '../../components/shared/DashboardNav/DashboardNav'
@@ -18,10 +18,11 @@ import type { DashboardFilter, FollowUp } from './dashboardModel'
 import dashboardStyles from './dashboardStyles'
 
 type Drawer =
-  { kind: 'create' } | { kind: 'quote'; quote: BrokerQuote } | { kind: 'action'; action: FollowUp }
+  { kind: 'quote'; quote: BrokerQuote } | { kind: 'action'; action: FollowUp }
 
 export function DashboardPage() {
   const { broker, quotes } = useBroker()
+  const navigate = useNavigate()
   const { state, retry } = useDemoView(0)
   const [filter, setFilter] = useState<DashboardFilter>('all')
   const [query, setQuery] = useState('')
@@ -47,7 +48,7 @@ export function DashboardPage() {
   return (
     <div className="modern-broker-dashboard">
       <style>{dashboardStyles}</style>
-      <DashboardNav onCreate={() => setDrawer({ kind: 'create' })} />
+      <DashboardNav onCreate={() => navigate('/quotes/type')} />
       <div id="broker-content" tabIndex={-1} className="bd-workspace">
         <DashboardGreeting
           name={broker.name.split(' ')[0]}
@@ -82,7 +83,6 @@ export function DashboardPage() {
           </>
         )}
       </div>
-      {drawer?.kind === 'create' && <CreateQuoteDrawer onClose={closeDrawer} />}
       {drawer?.kind === 'quote' && (
         <QuotePreviewDrawer quote={drawer.quote} onClose={closeDrawer} />
       )}

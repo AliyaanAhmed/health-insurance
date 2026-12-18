@@ -230,7 +230,7 @@ export function QuotesPage() {
         title="Quotes"
         subtitle="All SME group medical quotes for Direct Sales Two"
         actions={
-          <Button icon={PlusIcon} onClick={() => navigate('/quotes/new')}>
+          <Button icon={PlusIcon} onClick={() => navigate('/quotes/type')}>
             {'Create quote'}
           </Button>
         }
@@ -418,7 +418,7 @@ export function QuotesPage() {
             title="No quotes yet"
             body="Create a quote to price SME group medical cover for a client."
             action={
-              <Button icon={PlusIcon} onClick={() => navigate('/quotes/new')}>
+              <Button icon={PlusIcon} onClick={() => navigate('/quotes/type')}>
                 {'Create your first quote'}
               </Button>
             }

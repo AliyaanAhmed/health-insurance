@@ -706,7 +706,7 @@ export function CensusStep({ draft, update, showErrors = false }: QuoteStepProps
         <div className="census-manual-mode-bar">
           <div>
             <span className="census-pill">Manual entry</span>
-            <h2>Manual census entry</h2>
+            <h2>Manual Census Entry</h2>
             <p>Enter each employee and dependant. Your rows are saved as you work.</p>
           </div>
           <button

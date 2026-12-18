@@ -141,7 +141,7 @@ export function PlanComparisonPage({
       <style>{styles}</style>
       <header className="compare-header">
         <div className="compare-heading">
-          <Button size="sm" variant="secondary" icon={ArrowLeftIcon} onClick={onBack}>Back to plans</Button>
+          <Button size="sm" variant="secondary" icon={ArrowLeftIcon} onClick={onBack}>Back to Plans</Button>
           <div>
             <p className="compare-eyebrow">{category ? `${draft?.company || 'Draft quote'} · Category ${category.letter} (${members} lives)` : 'Plans library'}</p>
             <h1>Compare plans</h1>
@@ -172,7 +172,7 @@ export function PlanComparisonPage({
       {aiPrefs.plans !== false && compared.length > 1 && (
         <section className="census-ai-summary compare-ai" aria-label="AI comparison summary">
           <div className="compare-ai-heading">
-            <div className="compare-controls"><span className="compare-pill"><SparklesIcon aria-hidden /> AI Summary</span><h2>Key differences in plain words</h2></div>
+            <div className="compare-controls"><span className="compare-pill"><SparklesIcon aria-hidden /> AI Summary</span><h2>Key Differences in Plain Words</h2></div>
             <div className="compare-controls">
               <Button size="sm" variant="secondary" icon={RefreshCwIcon} onClick={() => {
                 setFocus((value) => (value + 1) % summaryFocus.length)
@@ -244,10 +244,10 @@ export function PlanComparisonPage({
         </section>
       ) : <p className="compare-card compare-empty">Go back to the plan deck and choose plans to compare.</p>}
       <footer className="compare-card compare-footer">
-        <Button size="sm" variant="secondary" icon={ArrowLeftIcon} onClick={onBack}>Back to plans</Button>
+        <Button size="sm" variant="secondary" icon={ArrowLeftIcon} onClick={onBack}>Back to Plans</Button>
         {category && onContinue && <div className="compare-controls">
           <span>Selected for Category {category.letter}: <strong>{selected ? nameOf(selected) : '—'}</strong></span>
-          <Button size="sm" iconRight={ArrowRightIcon} onClick={onContinue}>Continue to benefits</Button>
+          <Button size="sm" iconRight={ArrowRightIcon} onClick={onContinue}>Continue to Benefits</Button>
         </div>}
       </footer>
     </section>

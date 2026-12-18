@@ -15,7 +15,7 @@ const stepIcons = [
   SlidersHorizontalIcon,
   FileTextIcon,
 ]
-const stepSubtitles = ['Company details', 'Members', 'TPA & tiers', '& pricing', 'Submit quote']
+const stepSubtitles = ['Company Details', 'Members', 'TPA & Tiers', '& Pricing', 'Submit Quote']
 
 export function QuoteWizardProgress({
   labels,
@@ -78,7 +78,7 @@ export function QuoteWizardProgress({
                   </span>
                   <span className="quote-step-title">{title}</span>
                   <span className="quote-step-subtitle">
-                    {active ? 'In progress' : stepSubtitles[index]}
+                    {active ? 'In Progress' : stepSubtitles[index]}
                   </span>
                 </button>
               </li>

@@ -17,7 +17,7 @@ export function PricingTotals({
   return (
     <section className="pricing-surface pricing-totals" aria-label="Pricing breakdown">
       <header className="pricing-card-heading">
-        <h2>Pricing breakdown</h2>
+        <h2>Pricing Breakdown</h2>
         <span>
           Category {category} · {lives} lives
         </span>

@@ -10,7 +10,7 @@ import planStyles from './components/PlanDeck/styles/plans.css?inline'
 import { PlanCard } from './components/PlanDeck/PlanCard'
 import { Alert, Badge } from '../../../components/ui/Feedback'
 import { Button } from '../../../components/ui/Button'
-import { CheckIcon } from '../../../components/icons'
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from '../../../components/icons'
 import { calculatePricing } from '../../../model/pricing'
 import { formatAed, formatDate, formatPercent } from '../../../lib/formatters'
 import * as React from 'react'
@@ -59,7 +59,7 @@ export function OptionalBenefits({
     return (
       <div className="space-y-4">
         <style>{planStyles}</style>
-        <Alert type="info" title="Indicative only">
+        <Alert type="info" title="Indicative Only">
           {
             'Group life is quoted separately by underwriting and isn’t included in the medical premium in this prototype.'
           }
@@ -70,7 +70,7 @@ export function OptionalBenefits({
             return (
               <PlanCard
                 key={l.v}
-                plan={{ name: l.name, tpaLabel: 'Group life', tier: 'Add-on' }}
+                plan={{ name: l.name, tpaLabel: 'Group Life', tier: 'Add-on' }}
                 selected={c}
                 description={l.desc}
                 specs={[
@@ -196,7 +196,13 @@ export function PricingStep({
   draft,
   update,
   footer,
-}: QuoteStepProps & { footer?: React.ReactNode }) {
+  insightsCollapsed = false,
+  onToggleInsights,
+}: QuoteStepProps & {
+  footer?: React.ReactNode
+  insightsCollapsed?: boolean
+  onToggleInsights?: () => void
+}) {
   const [letter, setLetter] = React.useState(draft.categories[0]?.letter ?? 'A')
   const [section, setSection] = React.useState('benefits')
   const [revision, setRevision] = React.useState(0)
@@ -268,7 +274,22 @@ export function PricingStep({
           </small>
         </div>
       </dl>
-      <div className="pricing-layout">
+      <div className="pricing-insights-control">
+        <span>AI summary and pricing breakdown</span>
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={insightsCollapsed ? ChevronLeftIcon : ChevronRightIcon}
+          aria-expanded={!insightsCollapsed}
+          aria-controls="pricing-context-panel"
+          onClick={onToggleInsights}
+        >
+          {insightsCollapsed
+            ? 'Show AI summary and pricing breakdown'
+            : 'Hide AI summary and pricing breakdown'}
+        </Button>
+      </div>
+      <div className={`pricing-layout${insightsCollapsed ? ' is-context-collapsed' : ''}`}>
         <div className="pricing-editor">
           <section
             className="pricing-surface pricing-settings"
@@ -319,7 +340,13 @@ export function PricingStep({
           </section>
           {footer}
         </div>
-        <aside className="pricing-rail" aria-label="Pricing suggestions and live breakdown">
+        <aside
+          id="pricing-context-panel"
+          className="pricing-rail pricing-context-panel"
+          aria-label="Pricing suggestions and live breakdown"
+          aria-hidden={insightsCollapsed}
+          inert={insightsCollapsed}
+        >
           <PricingSuggestions
             pricing={pricing}
             draft={draft}

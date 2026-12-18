@@ -14,7 +14,7 @@ export function CensusSidebar({ draft }: { draft: QuoteDraft }) {
   return (
       <section className="census-card census-statistics" aria-label="Census statistics">
         <header className="census-stat-header">
-          <h2><UsersIcon aria-hidden /> Census statistics</h2>
+          <h2><UsersIcon aria-hidden /> Census Statistics</h2>
           <span className="census-pill">{summary.total} lives</span>
         </header>
         <div className="census-stat-age">
@@ -43,7 +43,7 @@ export function CensusSidebar({ draft }: { draft: QuoteDraft }) {
           ))}
         </div>
         <section className="census-stat-relations">
-          <h3>Relation breakdown</h3>
+          <h3>Relation Breakdown</h3>
           <dl>
             {Object.entries(summary.relation).map(([relation, count]) => (
               <div key={relation}>

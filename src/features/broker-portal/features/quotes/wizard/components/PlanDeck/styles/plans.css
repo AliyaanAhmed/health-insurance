@@ -4,6 +4,16 @@
 .quote-plan-rail > div:empty { display: none; }
 .quote-plan-rail aside { position: static; }
 .plan-surface { min-width: 0; border: 1px solid var(--health-border); border-radius: 20px; background: white; box-shadow: 0 1px 2px #103b360d; }
+.plan-coverage { margin: 0; padding: 16px; }
+.modern-broker-dashboard .plan-coverage h2 { margin-bottom: 12px; }
+.plan-coverage-options { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plan-coverage-options > button { height: 100%; }
+@container (min-width: 900px) {
+  .plan-coverage-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (max-width: 430px) {
+  .plan-coverage-options { grid-template-columns: minmax(0, 1fr); }
+}
 .plan-filters { display: grid; gap: 14px; padding: 16px; }
 .plan-filter-header, .plan-filter-status, .plan-card-price, .plan-card-links, .plan-compare, .plan-recommendations-head {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px;

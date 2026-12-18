@@ -27,6 +27,12 @@
   gap: 4px;
   color: var(--health-muted);
 }
+.bd-greeting-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 @media (min-width: 640px) {
   .bd-greeting {
     flex-direction: row;

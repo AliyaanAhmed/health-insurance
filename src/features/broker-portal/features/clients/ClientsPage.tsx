@@ -123,7 +123,7 @@ export function ClientsPage() {
         title="Clients"
         subtitle="Companies you have quoted, grouped by trade licence"
         actions={
-          <Button icon={PlusIcon} onClick={() => navigate('/quotes/new')}>
+          <Button icon={PlusIcon} onClick={() => navigate('/quotes/type')}>
             New client quote
           </Button>
         }

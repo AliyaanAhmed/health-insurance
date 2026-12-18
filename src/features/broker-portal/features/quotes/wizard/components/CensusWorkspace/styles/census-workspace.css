@@ -177,9 +177,21 @@
   gap: 6px 9px;
 }
 .census-stat-header,
-.census-stat-age { justify-content: space-between; flex-wrap: wrap; }
-.census-stat-header h2 { display: flex; align-items: center; gap: 6px; font-size: 15px; }
-.census-stat-header svg { width: 15px; height: 15px; color: var(--health-primary); }
+.census-stat-age {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.census-stat-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+.census-stat-header svg {
+  width: 15px;
+  height: 15px;
+  color: var(--health-primary);
+}
 .census-stat-age {
   padding: 6px 8px;
   border-radius: 9px;
@@ -187,15 +199,42 @@
   color: var(--health-muted);
   font-size: 11px;
 }
-.census-stat-age > div { display: grid; gap: 2px; }
-.census-age-note { color: var(--health-warning); }
-.census-stat-age strong { font-size: 19px; color: var(--health-ink); font-variant-numeric: tabular-nums; }
-.census-stat-breakdowns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.census-statistics h3 { margin: 0 0 4px; font-size: 11px; font-weight: 650; color: var(--health-muted); }
+.census-stat-age > div {
+  display: grid;
+  gap: 2px;
+}
+.census-age-note {
+  color: var(--health-warning);
+}
+.census-stat-age strong {
+  font-size: 19px;
+  color: var(--health-ink);
+  font-variant-numeric: tabular-nums;
+}
+.census-stat-breakdowns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.census-statistics h3 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--health-muted);
+}
 .census-stat-breakdowns > section,
-.census-stat-relations { padding-block-start: 7px; border-top: 1px solid var(--health-border); }
-.census-stat-group { display: grid; gap: 4px; }
-.census-stat-group-gender { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.census-stat-relations {
+  padding-block-start: 7px;
+  border-top: 1px solid var(--health-border);
+}
+.census-stat-group {
+  display: grid;
+  gap: 4px;
+}
+.census-stat-group-gender {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
 .census-stat-group-gender .census-stat-row {
   padding: 5px 7px;
   background: var(--health-canvas);
@@ -210,9 +249,20 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
-.census-stat-row > span:first-child { overflow-wrap: anywhere; }
-.census-stat-row .census-stat-track { grid-column: 1 / -1; grid-row: 2; height: 4px; }
-.census-stat-relations dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; margin: 0; }
+.census-stat-row > span:first-child {
+  overflow-wrap: anywhere;
+}
+.census-stat-row .census-stat-track {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 4px;
+}
+.census-stat-relations dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 12px;
+  margin: 0;
+}
 .census-stat-relations dl > div {
   display: flex;
   justify-content: space-between;
@@ -220,9 +270,18 @@
   color: var(--health-body);
   font-size: 11px;
 }
-.census-stat-relations dt { overflow-wrap: anywhere; }
-.census-stat-relations dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
-.census-statistics > p { margin: 0; font-size: 11px; }
+.census-stat-relations dt {
+  overflow-wrap: anywhere;
+}
+.census-stat-relations dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.census-statistics > p {
+  margin: 0;
+  font-size: 11px;
+}
 
 /* Manual census entry */
 .census-manual-mode-bar {
@@ -235,8 +294,18 @@
   border-radius: 20px;
   background: #fff;
 }
-.census-manual-mode-bar h2 { margin: 8px 0 0; color: #103b36; font: 700 17px/1.3 'Manrope Variable', sans-serif; }
-.census-manual-mode-bar p { margin: 4px 0 0; color: #526b65; font-size: 13px; }
+.census-manual-mode-bar h2 {
+  margin: 8px 0 0;
+  color: #103b36;
+  font:
+    700 17px/1.3 'Manrope Variable',
+    sans-serif;
+}
+.census-manual-mode-bar p {
+  margin: 4px 0 0;
+  color: #526b65;
+  font-size: 13px;
+}
 .census-switch-upload,
 .census-manual-pill,
 .census-add-row {
@@ -253,10 +322,16 @@
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+  transition:
+    color 140ms ease,
+    background 140ms ease,
+    border-color 140ms ease;
 }
 .census-switch-upload:hover,
-.census-manual-pill:hover { border-color: #08675f; background: #e6f4ee; }
+.census-manual-pill:hover {
+  border-color: #08675f;
+  background: #e6f4ee;
+}
 .census-manual-card {
   min-width: 0;
   overflow: visible;
@@ -273,17 +348,59 @@
   padding: 15px 16px;
   border-bottom: 1px solid #d7e5df;
 }
-.census-manual-card-head h2 { margin: 0; color: #103b36; font: 700 16px/1.35 'Manrope Variable', sans-serif; }
-.census-manual-card-head p { margin: 3px 0 0; color: #526b65; font-size: 12px; }
-.census-manual-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.census-manual-pill { min-height: 34px; padding: 6px 11px; }
+.census-manual-card-head h2 {
+  margin: 0;
+  color: #103b36;
+  font:
+    700 16px/1.35 'Manrope Variable',
+    sans-serif;
+}
+.census-manual-card-head p {
+  margin: 3px 0 0;
+  color: #526b65;
+  font-size: 12px;
+}
+.census-manual-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.census-manual-pill {
+  min-height: 34px;
+  padding: 6px 11px;
+}
 .census-manual-pill svg,
-.census-add-row svg { width: 15px; height: 15px; }
-.census-manual-pill.is-active { border-color: #08675f; background: #08675f; color: #fff; }
-.census-add-row { border-color: #e6f4ee; background: #e6f4ee; color: #08675f; }
-.census-add-row:hover { border-color: #08675f; background: #08675f; color: #fff; }
-.census-manual-table-wrap { width: 100%; overflow-x: auto; padding: 0 12px 10px; }
-.census-manual-table { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0; }
+.census-add-row svg {
+  width: 15px;
+  height: 15px;
+}
+.census-manual-pill.is-active {
+  border-color: #08675f;
+  background: #08675f;
+  color: #fff;
+}
+.census-add-row {
+  border-color: #e6f4ee;
+  background: #e6f4ee;
+  color: #08675f;
+}
+.census-add-row:hover {
+  border-color: #08675f;
+  background: #08675f;
+  color: #fff;
+}
+.census-manual-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0 12px 10px;
+}
+.census-manual-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
 .census-manual-table th {
   height: 40px;
   padding: 8px 5px;
@@ -295,10 +412,23 @@
   white-space: nowrap;
 }
 .census-manual-table th:first-child,
-.census-manual-rownum { width: 34px; text-align: center !important; }
-.census-manual-table th:nth-child(3) { min-width: 145px; }
-.census-manual-cell { padding: 7px 4px; border-bottom: 1px solid #edf2ef; }
-.census-manual-rownum { padding: 7px 4px; color: #526b65; font-size: 12px; font-variant-numeric: tabular-nums; }
+.census-manual-rownum {
+  width: 34px;
+  text-align: center !important;
+}
+.census-manual-table th:nth-child(3) {
+  min-width: 145px;
+}
+.census-manual-cell {
+  padding: 7px 4px;
+  border-bottom: 1px solid #edf2ef;
+}
+.census-manual-rownum {
+  padding: 7px 4px;
+  color: #526b65;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
 .census-manual-input {
   display: flex;
   width: 100%;
@@ -312,14 +442,29 @@
   background: #f8f9fa;
   color: #526b65;
   padding: 0 9px;
-  font: 400 12px/1.3 'Inter Variable', sans-serif;
+  font:
+    400 12px/1.3 'Inter Variable',
+    sans-serif;
   text-align: start;
-  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
 }
-.census-manual-input::placeholder { color: #526b65; opacity: .86; }
-.census-manual-input[inputmode='numeric'] { font-variant-numeric: tabular-nums; }
-.census-manual-input.is-filled { color: #103b36; font-weight: 500; }
-.census-manual-input:hover { background: #fff; }
+.census-manual-input::placeholder {
+  color: #526b65;
+  opacity: 0.86;
+}
+.census-manual-input[inputmode='numeric'] {
+  font-variant-numeric: tabular-nums;
+}
+.census-manual-input.is-filled {
+  color: #103b36;
+  font-weight: 500;
+}
+.census-manual-input:hover {
+  background: #fff;
+}
 .census-manual-input:focus-visible,
 .census-manual-select:has(:popover-open) > .census-manual-input {
   border-color: #08675f;
@@ -327,9 +472,21 @@
   outline-offset: 1px;
   background: #fff;
 }
-.census-manual-input.has-error { border-color: #b42318; background: #fff1ef; color: #b42318; }
-.census-manual-input > svg { width: 14px; height: 14px; flex: 0 0 auto; color: #526b65; }
-.census-manual-select { position: relative; min-width: 98px; }
+.census-manual-input.has-error {
+  border-color: #b42318;
+  background: #fff1ef;
+  color: #b42318;
+}
+.census-manual-input > svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  color: #526b65;
+}
+.census-manual-select {
+  position: relative;
+  min-width: 98px;
+}
 .census-manual-options {
   position: fixed;
   inset: auto;
@@ -344,46 +501,221 @@
   background: #fff;
   box-shadow: 0 8px 22px rgb(16 59 54 / 12%);
 }
-.census-manual-options:popover-open { display: grid; }
-.census-manual-options button { min-height: 32px; border-radius: 8px; color: #244a43; padding: 6px 8px; font-size: 12px; text-align: start; }
+.census-manual-options:popover-open {
+  display: grid;
+}
+.census-manual-options button {
+  min-height: 32px;
+  border-radius: 8px;
+  color: #244a43;
+  padding: 6px 8px;
+  font-size: 12px;
+  text-align: start;
+}
 .census-manual-options button:hover,
-.census-manual-options button[aria-selected='true'] { background: #e6f4ee; color: #08675f; }
-.census-manual-remove { width: 34px; text-align: center; }
-.census-manual-remove button { display: inline-grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: #526b65; }
-.census-manual-remove button:hover { background: #fff1ef; color: #b42318; }
-.census-manual-remove svg { width: 15px; height: 15px; }
-.census-manual-empty { padding: 22px 12px; color: #526b65; font-size: 13px; text-align: center; }
-.census-ai-card > header { padding: 13px 15px 7px; }
-.census-ai-card > header p { margin: 7px 0 0; color: #526b65; font-size: 12px; }
-.census-ai-badge { display: inline-flex; align-items: center; gap: 6px; color: #08675f; font-size: 12px; font-weight: 700; }
-.census-ai-badge svg { width: 15px; height: 15px; }
-.census-ai-card > ul { display: grid; gap: 8px; margin: 0; padding: 8px 15px 14px; list-style: none; }
-.census-ai-card > ul > li { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-top: 1px solid rgb(8 103 95 / 12%); padding-top: 8px; }
-.census-ai-card > ul > li > div:first-child { display: grid; gap: 2px; }
-.census-ai-card strong { color: #103b36; font-size: 12px; }
-.census-ai-card li span { color: #526b65; font-size: 11px; }
-.census-issue-actions { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.census-manual-options button[aria-selected='true'] {
+  background: #e6f4ee;
+  color: #08675f;
+}
+.census-manual-remove {
+  width: 34px;
+  text-align: center;
+}
+.census-manual-remove button {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #526b65;
+}
+.census-manual-remove button:hover {
+  background: #fff1ef;
+  color: #b42318;
+}
+.census-manual-remove svg {
+  width: 15px;
+  height: 15px;
+}
+.census-manual-empty {
+  padding: 22px 12px;
+  color: #526b65;
+  font-size: 13px;
+  text-align: center;
+}
+.census-ai-card > header {
+  padding: 13px 15px 7px;
+}
+.census-ai-card > header p {
+  margin: 7px 0 0;
+  color: #526b65;
+  font-size: 12px;
+}
+.census-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #08675f;
+  font-size: 12px;
+  font-weight: 700;
+}
+.census-ai-badge svg {
+  width: 15px;
+  height: 15px;
+}
+.census-ai-card > ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 15px 14px;
+  list-style: none;
+}
+.census-ai-card > ul > li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgb(8 103 95 / 12%);
+  padding-top: 8px;
+}
+.census-ai-card > ul > li > div:first-child {
+  display: grid;
+  gap: 2px;
+}
+.census-ai-card strong {
+  color: #103b36;
+  font-size: 12px;
+}
+.census-ai-card li span {
+  color: #526b65;
+  font-size: 11px;
+}
+.census-issue-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
 .census-issue-actions button,
-.census-issue-actions summary { color: #08675f; font-size: 11px; font-weight: 600; cursor: pointer; }
-.census-issue-actions details { position: relative; }
-.census-issue-actions details p { position: absolute; z-index: 4; inset-inline-end: 0; width: 190px; margin: 5px 0 0; padding: 8px; border: 1px solid #d7e5df; border-radius: 9px; background: #fff; color: #526b65; box-shadow: 0 5px 14px #103b3618; white-space: normal; }
-.census-valid-strip { display: flex; align-items: center; gap: 8px; border: 1px solid #c5e4d3; border-radius: 12px; background: #e6f4ee; color: #16704a; padding: 10px 13px; font-size: 13px; font-weight: 600; }
-.census-valid-strip svg { width: 16px; height: 16px; }
-.census-quote-so-far dl { display: grid; gap: 9px; margin: 12px 0 0; }
-.census-quote-so-far dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.census-quote-so-far dt { color: #526b65; font-size: 12px; }
-.census-quote-so-far dd { margin: 0; color: #103b36; font-size: 12px; font-weight: 600; text-align: end; }
-.census-quote-so-far dd span { color: #526b65; font-weight: 400; }
-.census-stat-track { display: block; width: 100%; height: 6px; overflow: hidden; border-radius: var(--radius-pill); background: #e6efeb; }
-.census-stat-track > span { display: block; height: 100%; border-radius: inherit; background: #08675f; transition: width 180ms ease; }
-.census-ai-summary { padding: 14px; }
-.census-ai-summary > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.census-ai-summary > header > div { display: flex; gap: 4px; }
-.census-ai-summary > header button { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: #08675f; }
-.census-ai-summary > header button:hover { background: #e6f4ee; }
-.census-ai-summary > header button svg { width: 15px; height: 15px; }
-.census-ai-summary ul { display: grid; gap: 7px; margin: 11px 0 0; padding-inline-start: 17px; color: #244a43; font-size: 12px; }
-.census-wizard > .mb-8 { margin-bottom: 16px; }
+.census-issue-actions summary {
+  color: #08675f;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.census-issue-actions details {
+  position: relative;
+}
+.census-issue-actions details p {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 0;
+  width: 190px;
+  margin: 5px 0 0;
+  padding: 8px;
+  border: 1px solid #d7e5df;
+  border-radius: 9px;
+  background: #fff;
+  color: #526b65;
+  box-shadow: 0 5px 14px #103b3618;
+  white-space: normal;
+}
+.census-valid-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #c5e4d3;
+  border-radius: 12px;
+  background: #e6f4ee;
+  color: #16704a;
+  padding: 10px 13px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.census-valid-strip svg {
+  width: 16px;
+  height: 16px;
+}
+.census-quote-so-far dl {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0 0;
+}
+.census-quote-so-far dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.census-quote-so-far dt {
+  color: #526b65;
+  font-size: 12px;
+}
+.census-quote-so-far dd {
+  margin: 0;
+  color: #103b36;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: end;
+}
+.census-quote-so-far dd span {
+  color: #526b65;
+  font-weight: 400;
+}
+.census-stat-track {
+  display: block;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: #e6efeb;
+}
+.census-stat-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #08675f;
+  transition: width 180ms ease;
+}
+.census-ai-summary {
+  padding: 14px;
+}
+.census-ai-summary > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.census-ai-summary > header > div {
+  display: flex;
+  gap: 4px;
+}
+.census-ai-summary > header button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  color: #08675f;
+}
+.census-ai-summary > header button:hover {
+  background: #e6f4ee;
+}
+.census-ai-summary > header button svg {
+  width: 15px;
+  height: 15px;
+}
+.census-ai-summary ul {
+  display: grid;
+  gap: 7px;
+  margin: 11px 0 0;
+  padding-inline-start: 17px;
+  color: #244a43;
+  font-size: 12px;
+}
+.census-wizard > .mb-8 {
+  margin-bottom: 16px;
+}
 .quote-wizard {
   --census-column-layout: minmax(0, 1fr);
   --census-column-gap: 18px;
@@ -397,6 +729,41 @@
   row-gap: var(--census-column-gap);
   align-items: start;
   margin-top: 16px;
+  transition: grid-template-columns 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.quote-sidepanel-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 38px;
+  margin-top: 12px;
+  color: var(--health-muted);
+  font-size: 12px;
+}
+.quote-sidepanel-control-row button {
+  border-radius: 10px;
+}
+.quote-wizard-side-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  max-height: 3000px;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 220ms ease,
+    transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    max-height 300ms ease;
+}
+.quote-wizard-side-panel-content {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
 }
 .census-main-column,
 .census-right-column {
@@ -405,7 +772,9 @@
   gap: 14px;
   min-width: 0;
 }
-.census-roster-card { min-width: 0; }
+.census-roster-card {
+  min-width: 0;
+}
 .census-roster-scroll {
   max-width: 100%;
   max-height: 480px;
@@ -413,28 +782,89 @@
   position: relative;
   isolation: isolate;
 }
-.census-roster-table { width: 100%; min-width: 1300px; }
-.census-roster-table thead { position: sticky; inset-block-start: 0; z-index: 1; }
-.census-roster-table .wf-th { background: var(--health-canvas); }
+.census-roster-table {
+  width: 100%;
+  min-width: 1300px;
+}
+.census-roster-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+.census-roster-table .wf-th {
+  background: var(--health-canvas);
+}
 .modern-broker-dashboard:has(.quote-wizard) > .bd-utility-header {
   position: static;
 }
 @media (min-width: 900px) {
-  .quote-wizard { --census-column-layout: minmax(0, 2.1fr) minmax(230px, 1fr); }
+  .quote-wizard {
+    --census-column-layout: minmax(0, 2.1fr) minmax(230px, 1fr);
+  }
+  .quote-wizard-columns.is-side-panel-collapsed {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0fr);
+  }
 }
-.census-right-column > aside { position: static; min-width: 0; }
-.census-right-column > aside dl > div { padding-block: 7px; }
-.census-right-column > aside dl svg { width: 15px; height: 15px; }
-.census-right-column > aside h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.census-live-indicator { display: inline-flex; align-items: center; gap: 5px; color: var(--health-primary); font-size: 11px; }
-.census-live-indicator::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.census-ai-summary h2 { font-size: 15px; margin-top: 6px; }
-.census-ai-summary p { color: var(--health-body); font-size: 12px; margin-top: 5px; }
+.quote-wizard-columns.is-side-panel-collapsed .quote-wizard-side-panel {
+  max-height: 0;
+  opacity: 0;
+  transform: translateX(12px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote-wizard-columns,
+  .quote-wizard-side-panel {
+    transition: none;
+  }
+}
+.census-right-column > aside {
+  position: static;
+  min-width: 0;
+}
+.census-right-column > aside dl > div {
+  padding-block: 7px;
+}
+.census-right-column > aside dl svg {
+  width: 15px;
+  height: 15px;
+}
+.census-right-column > aside h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.census-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--health-primary);
+  font-size: 11px;
+}
+.census-live-indicator::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.census-ai-summary h2 {
+  font-size: 15px;
+  margin-top: 6px;
+}
+.census-ai-summary p {
+  color: var(--health-body);
+  font-size: 12px;
+  margin-top: 5px;
+}
 .census-method {
   padding: 0;
   gap: 0;
   overflow: hidden;
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 .census-method-art {
   display: grid;
@@ -460,11 +890,20 @@
     border-color: #80b6a9;
     box-shadow: 0 8px 18px rgb(8 103 95 / 12%);
   }
-  .census-method:hover .census-method-art { background-color: #e6f4ee; }
-  .census-method:hover .census-method-illustration { transform: scale(1.08); }
+  .census-method:hover .census-method-art {
+    background-color: #e6f4ee;
+  }
+  .census-method:hover .census-method-illustration {
+    transform: scale(1.08);
+  }
 }
-.census-method-copy { flex: 1; padding: 12px; }
-.census-method-copy h3 { font-size: 14px; }
+.census-method-copy {
+  flex: 1;
+  padding: 12px;
+}
+.census-method-copy h3 {
+  font-size: 14px;
+}
 .census-method-action {
   min-height: 36px;
   border: 0;
@@ -474,8 +913,13 @@
   color: var(--health-primary);
   padding-inline: 12px;
 }
-.census-method-action svg { width: 17px; height: 17px; }
-.census-method-action:hover { background: #e6f4ee; }
+.census-method-action svg {
+  width: 17px;
+  height: 17px;
+}
+.census-method-action:hover {
+  background: #e6f4ee;
+}
 .census-validation-counts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 146px), 1fr));
@@ -494,12 +938,34 @@
   background: white;
   color: var(--health-ink);
 }
-.census-validation-count dt { font-size: 13px; font-weight: 550; line-height: 1.25; }
-.census-validation-count dd { margin: 0; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.census-validation-count.is-valid { background: #e6f4ee; color: #16704a; }
-.census-validation-count.is-error { border-color: #efb7b1; background: #fff1ef; color: #b42318; }
-.census-validation-count.is-warning { border-color: #ead5a9; background: #fff8eb; color: #8a5b12; }
-.census-validation-counts + .census-status-pills { margin-top: -8px; }
+.census-validation-count dt {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.census-validation-count dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.census-validation-count.is-valid {
+  background: #e6f4ee;
+  color: #16704a;
+}
+.census-validation-count.is-error {
+  border-color: #efb7b1;
+  background: #fff1ef;
+  color: #b42318;
+}
+.census-validation-count.is-warning {
+  border-color: #ead5a9;
+  background: #fff8eb;
+  color: #8a5b12;
+}
+.census-validation-counts + .census-status-pills {
+  margin-top: -8px;
+}
 .census-status-pills {
   display: flex;
   flex-wrap: wrap;
@@ -516,12 +982,30 @@
   border-radius: 16px;
   font-size: 12px;
 }
-.census-status-pill svg { width: 13px; height: 13px; }
-.census-status-error { color: #b42318; background: #fff1ef; }
-.census-status-warning { color: #8a5b12; background: #fff8eb; }
-.census-status-error span:first-of-type { font-weight: 650; }
-.census-status-pill button { padding: 1px 4px; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
-.quote-wizard-actions > div { border-radius: 18px; }
+.census-status-pill svg {
+  width: 13px;
+  height: 13px;
+}
+.census-status-error {
+  color: #b42318;
+  background: #fff1ef;
+}
+.census-status-warning {
+  color: #8a5b12;
+  background: #fff8eb;
+}
+.census-status-error span:first-of-type {
+  font-weight: 650;
+}
+.census-status-pill button {
+  padding: 1px 4px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.quote-wizard-actions > div {
+  border-radius: 18px;
+}
 .quote-wizard .quote-wizard-actions > div {
   grid-column: 1;
   min-width: 0;
@@ -529,42 +1013,107 @@
   box-shadow: 0 4px 14px rgb(16 59 54 / 6%);
 }
 .quote-wizard-actions button,
-.census-file-fixes button { border-radius: var(--radius-pill); }
+.census-file-fixes button {
+  border-radius: var(--radius-pill);
+}
 @media (max-width: 639px) {
-  .quote-wizard-actions > div { justify-content: space-between; gap: 6px; padding: 8px; }
-  .quote-wizard-actions button { min-width: 0; padding-inline: 10px; }
-  .quote-wizard-actions button:last-child { margin-inline-start: auto; }
+  .quote-wizard-actions > div {
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px;
+  }
+  .quote-wizard-actions button {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  .quote-wizard-actions button:last-child {
+    margin-inline-start: auto;
+  }
 }
 .census-file-fixes > ul,
-.census-inline-review { max-height: 330px; overflow: auto; }
-.census-file-fixes .census-grow { min-width: 0; }
-.census-inline-review { display: grid; gap: 8px; padding: 12px; }
-.census-inline-review > section { border: 1px solid var(--health-border); border-radius: 12px; overflow: hidden; }
-.census-inline-review h3 { margin: 0; padding: 8px 12px; background: #f6faf8; font-size: 13px; }
-.census-inline-review table { width: 100%; }
-.census-inline-review th { width: 50%; text-align: start; padding: 6px 12px; font-size: 12px; }
-.census-inline-review th span { display: block; color: var(--health-error); font-weight: 400; }
-.census-inline-review td { padding: 6px 12px; }
-.census-inline-review :is(input, select) { min-width: 0; border-radius: 12px; }
-.census-upload-file > div > div:first-child { flex-wrap: wrap; }
-.census-upload-file > div > div:first-child > .min-w-0 { min-width: min(170px, 100%); }
-.census-right-column { align-self: start; }
+.census-inline-review {
+  max-height: 330px;
+  overflow: auto;
+}
+.census-file-fixes .census-grow {
+  min-width: 0;
+}
+.census-inline-review {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+.census-inline-review > section {
+  border: 1px solid var(--health-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.census-inline-review h3 {
+  margin: 0;
+  padding: 8px 12px;
+  background: #f6faf8;
+  font-size: 13px;
+}
+.census-inline-review table {
+  width: 100%;
+}
+.census-inline-review th {
+  width: 50%;
+  text-align: start;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.census-inline-review th span {
+  display: block;
+  color: var(--health-error);
+  font-weight: 400;
+}
+.census-inline-review td {
+  padding: 6px 12px;
+}
+.census-inline-review :is(input, select) {
+  min-width: 0;
+  border-radius: 12px;
+}
+.census-upload-file > div > div:first-child {
+  flex-wrap: wrap;
+}
+.census-upload-file > div > div:first-child > .min-w-0 {
+  min-width: min(170px, 100%);
+}
+.census-right-column {
+  align-self: start;
+}
 @media (prefers-reduced-motion: reduce) {
   .census-method,
   .census-method-art,
-  .census-method-art > svg.census-method-illustration { transition: none; }
+  .census-method-art > svg.census-method-illustration {
+    transition: none;
+  }
   .census-method:hover,
-  .census-method:hover .census-method-illustration { transform: none; }
-  :is(.census-ai-card, .census-ai-summary) { animation: none; }
-  .census-stat-track > span { transition: none; }
+  .census-method:hover .census-method-illustration {
+    transform: none;
+  }
+  :is(.census-ai-card, .census-ai-summary) {
+    animation: none;
+  }
+  .census-stat-track > span {
+    transition: none;
+  }
 }
 @media (max-width: 620px) {
   .census-methods {
     grid-template-columns: 1fr;
   }
   .census-manual-mode-bar,
-  .census-manual-card-head { align-items: flex-start; flex-direction: column; }
-  .census-manual-actions { width: 100%; justify-content: space-between; }
+  .census-manual-card-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .census-manual-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 /* Keep actions in the main content flow, independent of the side rail height. */

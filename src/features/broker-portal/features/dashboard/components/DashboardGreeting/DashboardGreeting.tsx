@@ -1,4 +1,5 @@
-import { CalendarDaysIcon, CloseIcon, FunnelIcon } from '../../../../components/icons'
+import { Link } from 'react-router-dom'
+import { CalendarDaysIcon, CloseIcon, FunnelIcon, PlusIcon } from '../../../../components/icons'
 import { useState } from 'react'
 import { filterLabel } from '../../dashboardModel'
 import type { DashboardFilter } from '../../dashboardModel'
@@ -30,15 +31,21 @@ export function DashboardGreeting({
           {dateLabel}
         </p>
       </div>
-      {filter !== 'all' && (
-        <div className="bd-tag">
-          <FunnelIcon aria-hidden />
-          Status: {filterLabel(filter)}
-          <button type="button" onClick={onClear} aria-label="Clear active filter">
-            <CloseIcon aria-hidden />
-          </button>
-        </div>
-      )}
+      <div className="bd-greeting-actions">
+        {filter !== 'all' && (
+          <div className="bd-tag">
+            <FunnelIcon aria-hidden />
+            Status: {filterLabel(filter)}
+            <button type="button" onClick={onClear} aria-label="Clear active filter">
+              <CloseIcon aria-hidden />
+            </button>
+          </div>
+        )}
+        <Link className="bd-primary" to="/quotes/type">
+          <PlusIcon aria-hidden />
+          Create quote
+        </Link>
+      </div>
     </section>
   )
 }

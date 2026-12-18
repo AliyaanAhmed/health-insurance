@@ -35,7 +35,7 @@ export function ReviewApplication({
   const sections = [
     {
       id: 'company',
-      title: 'Company info',
+      title: 'Company Info',
       summary: `${draft.company} · ${draft.categoryCount} ${draft.categoryCount === 1 ? 'category' : 'categories'} · ${draft.commissionPct}% commission`,
       icon: BuildingComplexIcon,
       step: 0,

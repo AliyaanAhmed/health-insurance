@@ -1,3 +1,4 @@
+import { buildBrokerAiSnapshot } from './brokerAiSnapshot'
 import type { BrokerQuote } from '../state/BrokerProvider'
 import { getPlan } from '../data/planCatalog'
 import { restoreDates } from '../state/brokerPersistence'
@@ -224,6 +225,7 @@ function quotePayload(
     aur_inquiry_type: 1,
     statuscode: 751820006,
     aur_customer_data: JSON.stringify({
+      aiSnapshot: buildBrokerAiSnapshot(quote),
       schemaVersion: 1,
       recordType: 'BrokerGroupQuote',
       brokerQuoteId: quote.id,
@@ -364,6 +366,7 @@ export async function syncBrokerInquiryDetails(quoteId: string) {
     'aur_plan@odata.bind': `/aur_plans(${plan.id})`,
     aur_customer_data: JSON.stringify({
       ...saved,
+      aiSnapshot: buildBrokerAiSnapshot(saved.quote as BrokerQuote),
       plan: { id: plan.id, name: plan.name, vat: premium.vatPercent },
       selectedPlans: plans,
       currency: saved.currency ?? 'AED',

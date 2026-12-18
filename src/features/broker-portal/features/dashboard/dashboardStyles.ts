@@ -7,6 +7,7 @@ import navigationStyles from '../../components/shared/DashboardNav/styles/naviga
 import popoverStyles from '../../components/shared/DashboardPopover/styles/popover.css?inline'
 import pipelineStyles from './components/QuotePipeline/styles/pipeline.css?inline'
 import recentQuoteStyles from './components/RecentQuotes/styles/recent-quotes.css?inline'
+import quoteTypeStyles from '../quotes/wizard/quoteType.css?inline'
 
 const dashboardStyles = [
   baseStyles,
@@ -18,6 +19,7 @@ const dashboardStyles = [
   drawerStyles,
   greetingStyles,
   metricStyles,
+  quoteTypeStyles,
 ].join('\n')
 
 export default dashboardStyles

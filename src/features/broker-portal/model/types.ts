@@ -65,6 +65,7 @@ export interface QuoteAttachment {
 }
 
 export interface QuoteDraft extends PricingDraft {
+  aiSettings?: { planBudget?: string; planPriority?: string; dependantBudget?: string }
   id?: string
   status?: string
   version?: number

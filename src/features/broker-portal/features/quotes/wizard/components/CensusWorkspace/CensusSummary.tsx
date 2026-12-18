@@ -47,7 +47,7 @@ export function CensusSummary({ draft }: { draft: QuoteDraft }) {
       </header>
       <div key={revision} aria-live="polite">
         <span className="sr-only">{revision > 0 ? 'Summary refreshed' : ''}</span>
-        <h2>Census summary</h2>
+        <h2>Census Summary</h2>
         <p>{headline}</p>
         <ul>{bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
       </div>

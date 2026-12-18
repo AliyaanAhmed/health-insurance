@@ -71,7 +71,7 @@ export type BrokerQuote = Omit<
     dataverseDetails?: SavedBrokerDetails
   } & Partial<Pick<QuoteDraft, 'licenceExpiry' | 'website' | 'regEmirate' | 'totalEmployees' |
     'eligibleEmployees' | 'lines' | 'previousPolicyEnd' | 'censusFile' | 'censusValidationStarted' |
-    'declaration' | 'lifeOption' | 'uploadedPlans' | 'planSnapshot'>>
+    'declaration' | 'lifeOption' | 'uploadedPlans' | 'planSnapshot' | 'aiSettings'>>
 type QuoteInput = Omit<
   BrokerQuote,
   'id' | 'seq' | 'pricing' | 'status' | 'version' | 'createdAt' | 'updatedAt' | 'attachments'
